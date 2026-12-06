@@ -23,7 +23,7 @@ const sharedStorage = () => {
 
 test('userscript metadata targets HTTPS shims without a broad blob regex include', () => {
     const source = readRepoFile('userscript/Google_AI_Canvas_Exporter.user.js');
-    assert.match(source, /@version\s+5\.0\.11/);
+    assert.match(source, /@version\s+5\.0\.12/);
     assert.match(source, /@match\s+https:\/\/\*\.scf\.usercontent\.goog\/search-sandbox\/shim\.html\*/);
     assert.doesNotMatch(source, /@include\s+\/\^blob:/);
     assert.match(source, /@grant\s+none/);
@@ -183,6 +183,9 @@ test('semantic route transitions remove stale UI and scope subsequent snapshots'
     window.history.pushState({}, '', '/search?udm=50&q=next-thread');
     api.reconcileRoute();
     api.reconcileRoute();
+    assert.equal(api.getUIState().fab, false, 'unchanged previous-route DOM is not new-thread evidence');
+    api.getConversationHost().innerHTML = virtualTwo;
+    api.reconcileRoute();
     assert.equal(api.getUIState().fab, true);
     assert.equal(api.getCachedTurns().length, 1);
     assert.match(api.deriveRouteKey(), /next-thread/);
@@ -245,7 +248,7 @@ test('Markdown conversion matches the golden structure and strips Google UI nois
         srcURL: 'https://example.com/a:b'
     });
     assert.match(frontmatter, /^---\ntitle: "Fixture: \\"quoted\\""\nsource: "https:\/\/example\.com\/a:b"/);
-    assert.match(frontmatter, /\nturns: 1\nexporter: Google AI Canvas Exporter v5\.0\.11\n---/);
+    assert.match(frontmatter, /\nturns: 1\nexporter: Google AI Canvas Exporter v5\.0\.12\n---/);
     dom.window.close();
 });
 
@@ -375,7 +378,7 @@ test('canvas reconstruction preserves v4 compatibility invariants', () => {
         meta: true,
         srcURL: 'https://www.google.com/search?q=canvas'
     });
-    assert.match(output, /Google AI Canvas Exporter v5\.0\.11/);
+    assert.match(output, /Google AI Canvas Exporter v5\.0\.12/);
     assert.match(output, /window\.WidgetHelpers/);
     for (const signature of ['WH.createApp', 'WH.initCanvas', 'WH.initD3', 'WH.initPlot', 'WH.initThree', 'WH.initPhysics']) {
         assert.match(output, new RegExp(signature.replace('.', '\\.')));
@@ -483,7 +486,7 @@ test('Formal Classification mixed-content fixture exports all segments, canvas, 
         turnDates: true,
         srcURL: url
     });
-    assert.match(markdown, /\nturns: 2\nexporter: Google AI Canvas Exporter v5\.0\.11\n---/);
+    assert.match(markdown, /\nturns: 2\nexporter: Google AI Canvas Exporter v5\.0\.12\n---/);
     assert.equal((markdown.match(/You said:/g) || []).length, 2);
     assert.match(markdown, /Splaying the legs mechanically expands the Base of Support/);
     assert.match(markdown, /The stability of your walnut stool is governed by the relationship/);
@@ -547,7 +550,7 @@ test('new Canvas UI exports authored HTML on a canvas-only AI Mode page', () => 
     const html = api.buildCanvasExportHTML(canvas, {
         title: canvas.title, srcURL: url, meta: true, isDark: false, fullVP: false
     });
-    assert.match(html, /Google AI Canvas Exporter v5\.0\.11/);
+    assert.match(html, /Google AI Canvas Exporter v5\.0\.12/);
     assert.match(html, /cdn\.tailwindcss\.com/);
     assert.match(html, /function switchTab\(\)/);
     assert.match(html, /bg-slate-950/);
