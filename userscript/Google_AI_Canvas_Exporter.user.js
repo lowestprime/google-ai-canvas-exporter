@@ -4,7 +4,7 @@
 // @author            lowestprime x Claude Opus 4.6 Max Agent
 // @namespace         https://greasyfork.org/en/users/823161-lowestprime
 // @license           MIT
-// @version           5.0.11
+// @version           5.0.12
 // @match             *://www.google.com/search*
 // @match             *://*.google.com/search*
 // @match             https://*.scf.usercontent.goog/search-sandbox/shim.html*
@@ -16,10 +16,26 @@
 (function () {
     'use strict';
 
+    // Optional diagnostics: change to true, save, reload, then run __GCE_DEBUG__.report().
+    // Only fixed event names, counters and booleans; no content, URLs or identifiers.
+    const DEBUG = false;
     const TAG = '[GCE]';
-    const VERSION = '5.0.11';
+    const VERSION = '5.0.12';
     const INLINE_MESSAGE = 'gce-inline-canvas-v1';
     const MAX_INLINE_HTML = 5_000_000;
+    const DEBUG_EVENTS = new Set([
+        'frame.shim', 'frame.blob', 'frame.forwarded', 'top.ready',
+        'canvas.legacy-source', 'canvas.inline', 'canvas.modern', 'canvas.legacy',
+        'bridge.rejected', 'bridge.shim', 'bridge.blob', 'bridge.preload', 'export.html',
+        'prompt.heading', 'prompt.mixed', 'prompt.container', 'prompt.copy-label', 'prompt.legacy', 'prompt.empty',
+        'date.datetime', 'date.label', 'date.missing', 'route.reset', 'discovery.run',
+        'observer.bind', 'ui.created', 'ui.restored', 'ui.ready', 'ui.waiting', 'ui.off-target'
+    ]);
+    const diagnosticCounts = Object.create(null);
+    function debugEvent(event) {
+        if (!DEBUG || !DEBUG_EVENTS.has(event)) return;
+        diagnosticCounts[event] = Math.min((diagnosticCounts[event] || 0) + 1, 1_000_000_000);
+    }
 
     function isScfOrigin(origin) {
         try {
@@ -46,7 +62,7 @@
         let authoredHTML = '';
         const shim = !location.href.startsWith('blob:');
         const trustedParent = shim ? new URL(location.href).searchParams.get('origin') : '';
-        console.log(TAG, `v${VERSION} sandbox bridge: ${shim ? 'shim' : 'blob'} on ${location.hostname}`);
+        debugEvent(shim ? 'frame.shim' : 'frame.blob');
         // A source-free signal makes actual frame injection distinguishable
         // from a manager merely listing metadata matches in its toolbar.
         window.top.postMessage({ channel: INLINE_MESSAGE, kind: 'bridge-ready',
@@ -104,7 +120,7 @@
                             'https://www.google.com');
                         pendingTop.delete(nonce);
                     }
-                    console.log(TAG, `Inline source forwarded from ${location.hostname}`);
+                    debugEvent('frame.forwarded');
                 }
             }
             if (!data || data.channel !== INLINE_MESSAGE || typeof data.nonce !== 'string' ||
@@ -175,6 +191,9 @@
         prompt: '.ilZyRc.R7mRQb, .Ax52xb',
         mixedPrompt: '.Ax52xb',
         legacyPrompt: '.tonYlb',
+        turnDate: '.L6HOGc, time, .kwdzO, [data-xid="DChuCc"]',
+        promptChrome: 'button, [role="button"], .iMqumd, [aria-hidden="true"], [hidden], ' +
+            'script, style, svg, input, select, textarea, nav, form',
         response: '[data-xid="VpUvz"], [jsname="KFl8ub"].mZJni',
         citation: '.WBgIic',
         canvasIframe: 'iframe[src*="scf.usercontent.goog"], iframe.lQ27pc',
@@ -203,6 +222,11 @@
     const registry = [];
     const turnCache = new Map();
     const snapshotFingerprints = new Map();
+    // At most one turn and canvas signature per live node; weak keys never
+    // retain detached DOM. Ownership survives cache resets across SPA routes.
+    const routeEvidenceOwners = new WeakMap();
+    let anonymousTurnIds = new WeakMap();
+    const anonymousTurnAliases = new Map();
     const debugStats = {
         mutationCallbacks: 0,
         scheduledWork: 0,
@@ -211,11 +235,13 @@
         markdownConversions: 0
     };
     let fabEl = null;
+    let recoveryEl = null;
     let lastBadgeCanvas = -1;
     let lastBadgeTurn = -1;
     let currentRouteKey = '';
     let nextTurnOrder = 0;
     let workTimer = null;
+    let discoveryGeneration = 0;
     let observer = null;
     let canvasObserver = null;
     let sourceObserver = null;
@@ -232,7 +258,31 @@
     const pendingProbeRoots = new Set();
     let scrollListening = false;
 
-    console.log(TAG, `v${VERSION} active on`, location.hostname);
+    debugEvent('top.ready');
+    if (DEBUG) {
+        globalThis.__GCE_DEBUG__ = Object.freeze({ report: getDebugReport });
+        console.info(TAG, `v${VERSION} diagnostics enabled; run __GCE_DEBUG__.report()`);
+    }
+
+    function getDebugReport() {
+        return {
+            version: VERSION,
+            enabled: DEBUG,
+            counters: { ...diagnosticCounts },
+            state: {
+                aiMode: isPotentialAIModeURL(),
+                routeCandidate: isConversationRouteCandidate(),
+                hostConnected: !!getConversationHost()?.isConnected,
+                observerConnected: !!observerRoot?.isConnected,
+                fabConnected: !!fabEl?.isConnected,
+                turns: turnCache.size,
+                datedTurns: [...turnCache.values()].filter(turn => !!turn.timestamp).length,
+                canvases: registry.length,
+                pendingRoots: pendingProbeRoots.size,
+                hydrating: !!hydrationPromise
+            }
+        };
+    }
 
     // ═══════════════════════════════════════════════════════════
     //  UTILITIES
@@ -618,41 +668,95 @@
             .replace(/^You sent:\s*\d+\s+images?\s+and said:\s*/i, '');
     }
 
+    function readPromptText(element) {
+        if (!element || element.closest('[hidden], [aria-hidden="true"]') ||
+            element.matches(SELECTORS.promptChrome)) return '';
+        const clone = element.cloneNode(true);
+        // Clean every prompt path identically; never strip date-looking user text.
+        clone.querySelectorAll(`${SELECTORS.promptChrome}, ${SELECTORS.turnDate}, ` +
+            `${SELECTORS.segmentRoot}, ${SELECTORS.response}`).forEach(node => node.remove());
+        clone.querySelectorAll('br').forEach(node => node.replaceWith(document.createTextNode(' ')));
+        clone.querySelectorAll('p, div, li').forEach(node => node.append(document.createTextNode(' ')));
+        return cleanPromptText(clone.textContent);
+    }
+
     function extractUserText(turnEl) {
         if (!turnEl) return '';
         const prompt = turnEl.matches?.(SELECTORS.prompt) ? turnEl : turnEl.querySelector?.(SELECTORS.prompt);
         if (prompt) {
-            if (prompt.matches(SELECTORS.mixedPrompt)) {
-                const mixedText = prompt.querySelector('.sJvql, .TPpW9')?.textContent || prompt.textContent;
-                const clean = cleanPromptText(mixedText);
-                if (clean) return clean;
-            }
-            const heading = prompt.querySelector('[role="heading"]');
-            if (heading) {
-                const clone = heading.cloneNode(true);
-                clone.querySelectorAll('button, [role="button"], .iMqumd, [aria-hidden="true"]')
-                    .forEach(el => el.remove());
-                const clean = cleanPromptText(clone.textContent);
-                if (clean) return clean;
+            const specific = prompt.matches(SELECTORS.mixedPrompt)
+                ? prompt.querySelector('.sJvql, .TPpW9') : prompt.querySelector('[role="heading"]');
+            const specificText = readPromptText(specific);
+            const clean = specificText || readPromptText(prompt);
+            if (clean) {
+                debugEvent(specificText ? (prompt.matches(SELECTORS.mixedPrompt) ? 'prompt.mixed' : 'prompt.heading')
+                    : 'prompt.container');
+                return clean;
             }
             const copy = prompt.querySelector('button[aria-label^="Copy "]')?.getAttribute('aria-label');
-            if (copy) return cleanPromptText(copy.replace(/^Copy\s+/i, ''));
+            const copyText = copy ? cleanPromptText(copy.replace(/^Copy\s+/i, '')) : '';
+            // Generic control names contain no evidence of the user's prompt.
+            // Visible text (including a literal "prompt") still wins above.
+            if (copyText && !/^(?:(?:this\s+)?(?:prompt|question|message|text|response|answer|code|link)|to clipboard)$/i.test(copyText)) {
+                debugEvent('prompt.copy-label');
+                return copyText;
+            }
         }
         const legacy = turnEl.matches?.(SELECTORS.legacyPrompt) ? turnEl : turnEl.querySelector?.(SELECTORS.legacyPrompt);
-        if (!legacy) return '';
-        const clone = legacy.cloneNode(true);
-        clone.querySelectorAll(
-            'button, [role="button"], .iMqumd, time, .kwdzO, .L6HOGc, ' +
-            '.CKgc1d, [data-xid="pJN44d"], .AsFDjf.Vaqf8d, .Eltaeb'
-        ).forEach(el => el.remove());
-        return cleanPromptText(clone.textContent);
+        const text = readPromptText(legacy);
+        debugEvent(text ? 'prompt.legacy' : 'prompt.empty');
+        return text;
     }
 
-    function extractTurnDate(turnEl) {
-        const dateEl = turnEl?.querySelector('.L6HOGc, time, .kwdzO, [data-xid="DChuCc"]');
-        if (!dateEl) return '';
-        const datetime = dateEl.getAttribute('datetime');
-        return textCompact(datetime || dateEl.textContent || '');
+    function extractTurnDate(turnEl, promptElement = null) {
+        if (!turnEl) return '';
+        const promptSelectors = `${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}`;
+        const prompt = promptElement || (turnEl.matches?.(promptSelectors)
+            ? turnEl : turnEl.querySelector?.(promptSelectors));
+        const scopes = [];
+        // Prompt chrome may live outside a response segment. Walk only its local
+        // wrappers, stopping before a shared host or another turn's prompt.
+        for (let node = prompt; node; node = node.parentElement) {
+            if (node.matches(`${SELECTORS.conversationHost}, ${SELECTORS.turnRoot}, body, html`)) break;
+            const candidates = [...node.querySelectorAll(promptSelectors)];
+            const prompts = candidates.filter(candidate => !candidates.some(other =>
+                other !== candidate && other.contains(candidate)));
+            if (prompts.length > 1) break;
+            scopes.push(node);
+            if (node === turnEl || node.matches(SELECTORS.segmentRoot)) break;
+        }
+        if (turnEl.matches?.(`${SELECTORS.segmentRoot}, ${promptSelectors}, ${SELECTORS.turnDate}`) &&
+            !scopes.includes(turnEl)) scopes.push(turnEl);
+        const responseBlocks = findResponseBlocks(turnEl);
+        for (const scope of scopes) {
+            const candidates = [
+                ...(scope.matches(SELECTORS.turnDate) ? [scope] : []),
+                ...scope.querySelectorAll(SELECTORS.turnDate)
+            ].filter(node => {
+                if (node.closest(`${SELECTORS.response}, pre, code, aside, nav, ` +
+                    `${SELECTORS.modernCanvasSource}, [data-inline-canvas], .emqXtf`)) return false;
+                if (responseBlocks.some(block => block.contains(node))) return false;
+                const owner = node.closest(SELECTORS.segmentRoot);
+                return !scope.matches(SELECTORS.segmentRoot) || owner === scope;
+            });
+            // Prefer the machine value even when a display wrapper precedes it.
+            for (const node of candidates) {
+                const datetime = textCompact(node.getAttribute('datetime'));
+                if (datetime) {
+                    debugEvent('date.datetime');
+                    return datetime;
+                }
+            }
+            for (const node of candidates) {
+                const label = textCompact(node.textContent);
+                if (label) {
+                    debugEvent('date.label');
+                    return label;
+                }
+            }
+        }
+        debugEvent('date.missing');
+        return '';
     }
 
     function isNoiseLink(href, label) {
@@ -817,7 +921,7 @@
             '.N6Axvb, .JslKxc, .Z99Mic, .srOP7c, [data-tpcrb-host], .kWjn6e, ' +
             '[data-xid="m3fCN"], .ofHStc, .qmNpEc, ' +
             '.emqXtf, iframe, [data-inline-canvas], .Lucn7c, .ZAjsj, ' +
-            '.Rpz2Dd[data-sfc-root="ep"], ' +
+            '.Rpz2Dd[data-sfc-root="ep"], .L6HOGc, .kwdzO, [data-xid="DChuCc"], ' +
             '[role="dialog"], [aria-modal="true"], aside, nav, form'
         ).forEach(n => n.remove());
         clone.querySelectorAll('button:not([data-icl-uuid]), input, select, textarea, img, picture, source').forEach(n => n.remove());
@@ -1114,22 +1218,68 @@
         return route.overrides[canvasPreferenceKey(canvas, index)] ?? route.all;
     }
 
-    function snapshotConversationSegment(segment, order) {
+    function claimRouteEvidence(node, kind, fingerprint) {
+        if (!node) return false;
+        const route = currentRouteKey || deriveRouteKey();
+        const owned = routeEvidenceOwners.get(node) || {};
+        const previous = owned[kind];
+        // Navigation can update the URL before Google replaces the old host.
+        // An unchanged node owned by another route is not new-route evidence.
+        // New nodes (even reused IDs), changed content, or returning to the
+        // original route are eligible; no timer releases stale content.
+        if (previous && previous.route !== route && previous.fingerprint === fingerprint) return false;
+        owned[kind] = { route, fingerprint };
+        routeEvidenceOwners.set(node, owned);
+        return true;
+    }
+
+    function snapshotConversationSegment(segment, order, identities = null) {
         const segmentRoot = segment.root;
-        const prompt = extractUserText(segment.promptElement || segmentRoot);
-        const timestamp = extractTurnDate(segment.promptElement?.parentElement || segmentRoot);
+        const prompt = identities?.prompts.get(segmentRoot) ?? extractUserText(segment.promptElement || segmentRoot);
+        const timestamp = extractTurnDate(segmentRoot, segment.promptElement);
         const responseText = segment.responseBlocks.map(getResponseFingerprintText).join('\u241f');
         const canvasRecords = segment.canvasBlocks.map((canvas) => {
             const record = getCanvasRecordForIframe(canvas.iframe);
             return record;
         }).filter(Boolean);
         if (!prompt && !responseText && !canvasRecords.length) return null;
+        // Timestamp-only refreshes do not prove that a different thread loaded.
+        const routeFingerprint = stringHash(`${prompt}\u241f${responseText}`);
+        if (!claimRouteEvidence(segmentRoot, 'turn', routeFingerprint)) return null;
         const stable = segmentRoot?.id || segmentRoot?.getAttribute?.('data-ved')
             || segmentRoot?.querySelector?.('[data-ved]')?.getAttribute('data-ved');
         // Discovery of a previously unknown inline canvas must update, not
         // duplicate, the already-cached text segment.
-        const id = stable ? `dom:${stable}` : `content:${stringHash(`${prompt}\u241f${timestamp}\u241f${responseText}`)}`;
-        const fingerprint = stringHash(`${responseText}\u241f${segmentRoot?.querySelectorAll?.('[data-icl-uuid]').length || 0}\u241f${canvasRecords.map(c => c.title).join('|')}`);
+        const anonymous = anonymousTurnIds.get(segmentRoot);
+        const contentId = `content:${stringHash(`${prompt}\u241f${timestamp}\u241f${responseText}`)}`;
+        let id = stable ? `dom:${stable}` : anonymous?.prompt === prompt ? anonymous.id : '';
+        if (!stable) {
+            if (!id) {
+                // Equal text does not collapse distinct simultaneously mounted
+                // turns. Existing nodes reserve their IDs before new nodes claim aliases.
+                id = [...anonymousTurnAliases.get(contentId) || []].find(candidate =>
+                    !identities?.claimed.has(candidate) &&
+                    (!identities?.reserved.has(candidate) || identities.reserved.get(candidate) === segmentRoot));
+                if (!id) {
+                    id = contentId;
+                    let suffix = 0;
+                    while (turnCache.has(id) || identities?.claimed.has(id) || identities?.reserved.has(id))
+                        id = `${contentId}:${++suffix}`;
+                }
+            }
+            // Keep only the current alias for an updated turn; a recycled node
+            // with a different prompt leaves the earlier genuine turn discoverable.
+            if (anonymous?.id === id && anonymous.contentId !== contentId) {
+                const previous = anonymousTurnAliases.get(anonymous.contentId);
+                previous?.delete(id);
+                if (previous?.size === 0) anonymousTurnAliases.delete(anonymous.contentId);
+            }
+            if (!anonymousTurnAliases.has(contentId)) anonymousTurnAliases.set(contentId, new Set());
+            anonymousTurnAliases.get(contentId).add(id);
+            identities?.claimed.add(id);
+            anonymousTurnIds.set(segmentRoot, { id, prompt, contentId });
+        }
+        const fingerprint = stringHash(`${prompt}\u241f${timestamp}\u241f${responseText}\u241f${segmentRoot?.querySelectorAll?.('[data-icl-uuid]').length || 0}\u241f${canvasRecords.map(c => c.title).join('|')}`);
         const prior = turnCache.get(id);
         if (prior && snapshotFingerprints.get(id) === fingerprint) return { ...prior, order };
         const citationMap = extractCitationMap(segmentRoot);
@@ -1191,10 +1341,24 @@
 
     function captureMountedTurns({ reindex = false, orderStart = 0 } = {}) {
         const mounted = getConversationSegments();
+        if (recoveryEl || document.getElementById('gce-recovery-overlay')) {
+            for (const segment of mounted) {
+                if (!isReviewVisible(segment.root) && routeEvidenceOwners.get(segment.root)?.turn?.route !== currentRouteKey)
+                    markUnconfirmedReviewRoot(segment);
+            }
+        }
+        const identities = { claimed: new Set(), reserved: new Map(), prompts: new Map() };
+        for (const segment of mounted) {
+            const known = anonymousTurnIds.get(segment.root);
+            if (!known) continue;
+            const prompt = extractUserText(segment.promptElement || segment.root);
+            identities.prompts.set(segment.root, prompt);
+            if (known.prompt === prompt) identities.reserved.set(known.id, segment.root);
+        }
         let order = reindex ? orderStart : nextTurnOrder;
         let added = 0;
         for (const segment of mounted) {
-            const snapshot = snapshotConversationSegment(segment, order);
+            const snapshot = snapshotConversationSegment(segment, order, identities);
             if (!snapshot) continue;
             const prior = turnCache.get(snapshot.id);
             if (prior) {
@@ -1328,7 +1492,7 @@
             if (!Array.isArray(parsed)) continue;
             const htmlStr = findHTMLString(parsed);
             if (htmlStr) {
-                console.log(TAG, 'Extracted widget HTML from TgQPHd comment (' + htmlStr.length + ' chars)');
+                debugEvent('canvas.legacy-source');
                 return htmlStr;
             }
         }
@@ -1434,6 +1598,7 @@
         const known = canvasByIframe.get(iframe) || registry.find(record =>
             record.format === 'inline' && record.identity === identity);
         const fingerprint = stringHash(html);
+        if (!claimRouteEvidence(iframe, 'canvas', fingerprint)) return null;
         if (known) {
             if (known.format !== 'inline') return known;
             if (known.fingerprint !== fingerprint) {
@@ -1450,7 +1615,7 @@
             fingerprint, identity, iframe };
         registry.push(record);
         canvasByIframe.set(iframe, record);
-        console.log(TAG, `Canvas registered: "${record.title}" [inline HTML]`);
+        debugEvent('canvas.inline');
         return record;
     }
 
@@ -1526,7 +1691,7 @@
                 }
             } catch (_) { /* Inaccessible/removed frame; fail closed. */ }
         }
-        console.warn(TAG, `Inline preload ignored: no matching live frame (source available: ${!!event.source})`);
+        debugEvent('bridge.rejected');
         return false;
     }
 
@@ -1534,11 +1699,11 @@
         const data = event.data;
         if (data?.channel === INLINE_MESSAGE && data.kind === 'bridge-ready' &&
             isScfOrigin(event.origin) && isConversationRouteCandidate()) {
-            console.info(TAG, `Inline bridge reached Google: ${data.phase === 'shim' ? 'shim' : 'blob'} on ${new URL(event.origin).hostname}`);
+            debugEvent(data.phase === 'shim' ? 'bridge.shim' : 'bridge.blob');
             return false;
         }
         if (data?.channel === INLINE_MESSAGE && data.kind === 'preload' && isScfOrigin(event.origin))
-            console.info(TAG, `Inline preload received: ${typeof data.html === 'string' ? data.html.length : 0} characters, source ${event.source ? 'present' : 'null'}`);
+            debugEvent('bridge.preload');
         if (data?.kind === 'preload') return receiveInlineCanvasPreload(event);
         if (!data || data.channel !== INLINE_MESSAGE || data.kind !== 'source' ||
             typeof data.nonce !== 'string' || typeof data.html !== 'string') return false;
@@ -1577,6 +1742,8 @@
             return { record: null, added: false };
         }
         const fingerprint = stringHash(html);
+        if (!claimRouteEvidence(sourceNode, 'canvas', fingerprint))
+            return { record: null, added: false };
         const known = canvasBySource.get(sourceNode);
         if (known) {
             if (known.fingerprint !== fingerprint) {
@@ -1609,7 +1776,7 @@
         registry.push(record);
         canvasBySource.set(sourceNode, record);
         if (iframe) canvasByIframe.set(iframe, record);
-        console.log(TAG, `Canvas registered: "${title}" [modern HTML]`);
+        debugEvent('canvas.modern');
         return { record, added: true };
     }
 
@@ -1627,6 +1794,8 @@
             return { record: null, added: false };
         }
 
+        if (!claimRouteEvidence(iframe, 'canvas', stringHash(widgetHTML)))
+            return { record: null, added: false };
         taggedIframes.add(iframe);
         const doc = new DOMParser().parseFromString(widgetHTML, 'text/html');
         const title = extractTitle(doc);
@@ -1648,7 +1817,7 @@
         };
         registry.push(record);
         canvasByIframe.set(iframe, record);
-        console.log(TAG, `Canvas registered: "${title}" [${record.type}]`);
+        debugEvent('canvas.legacy');
         return { record, added: true };
     }
 
@@ -1674,7 +1843,158 @@
         return added;
     }
 
+    function removeRecoveryUI() {
+        document.getElementById('gce-recovery-overlay')?.remove();
+        recoveryEl?.remove();
+        recoveryEl = null;
+    }
+
+    function isReviewVisible(root) {
+        if (!root?.isConnected || root.closest('[hidden], [aria-hidden="true"]')) return false;
+        for (let node = root; node; node = node.parentElement) {
+            const style = getComputedStyle(node);
+            if (style.display === 'none' || style.visibility === 'hidden') return false;
+        }
+        return true;
+    }
+
+    function markUnconfirmedReviewRoot(segment) {
+        const prompt = extractUserText(segment.promptElement || segment.root);
+        const response = segment.responseBlocks.map(getResponseFingerprintText).join('\u241f');
+        const owned = routeEvidenceOwners.get(segment.root) || {};
+        owned.turn = { route: null, fingerprint: stringHash(`${prompt}\u241f${response}`) };
+        routeEvidenceOwners.set(segment.root, owned);
+    }
+
+    function refreshVisibleReviewAction() {
+        const panel = document.getElementById('gce-overlay');
+        if (!panel) return;
+        let action = panel.querySelector('#gce-review-visible');
+        if (!visibleReviewSegments().some(item => item.quarantined)) { action?.remove(); return; }
+        if (action) return;
+        action = document.createElement('button');
+        action.id = 'gce-review-visible';
+        action.type = 'button';
+        action.className = 'gce-sa';
+        action.textContent = 'Review remaining visible messages';
+        action.addEventListener('click', openVisibleReview);
+        panel.querySelector('.gce-pf-left')?.appendChild(action);
+    }
+
+    function visibleReviewSegments(segments = getConversationSegments()) {
+        if (!isConversationRouteCandidate() || currentRouteKey !== deriveRouteKey()) return [];
+        return segments.flatMap(segment => {
+            if (!isReviewVisible(segment.root)) return [];
+            const prompt = extractUserText(segment.promptElement || segment.root);
+            const response = segment.responseBlocks.map(getResponseFingerprintText).join('\u241f');
+            if (!prompt || !response || !segment.responseBlocks.length) return [];
+            const fingerprint = stringHash(`${prompt}\u241f${response}`);
+            const owner = routeEvidenceOwners.get(segment.root)?.turn;
+            return [{ segment, prompt, fingerprint,
+                quarantined: !!owner && owner.route !== currentRouteKey && owner.fingerprint === fingerprint }];
+        });
+    }
+
+    function visibleReviewSnapshot() {
+        const mounted = getConversationSegments();
+        const candidates = visibleReviewSegments(mounted);
+        if (!candidates.some(item => item.quarantined)) return null;
+        const turns = candidates.flatMap(item => {
+            const tracker = createCitationTracker(extractCitationMap(item.segment.root),
+                extractFallbackSourceURLs(item.segment.root));
+            const bodyMarkdown = normalizeMarkdown(item.segment.responseBlocks
+                .map(block => aimDomToMarkdown(block, tracker)).join('\n\n'));
+            if (!bodyMarkdown) return [];
+            tracker.addRemainingFallbacks();
+            return [{ ...item, bodyMarkdown,
+                timestamp: extractTurnDate(item.segment.root, item.segment.promptElement),
+                references: [...tracker.refs.entries()].map(([num, ref]) => ({ num, ...ref })) }];
+        });
+        return turns.length ? { route: currentRouteKey, turns, mounted, markdown: buildConversationMarkdown({
+            turns, title: 'Visible messages only', frontmatter: false, turnDates: true
+        }) } : null;
+    }
+
+    function ensureRecoveryControl() {
+        if (!visibleReviewSegments().some(item => item.quarantined)) {
+            removeRecoveryUI();
+            return false;
+        }
+        injectStyles();
+        if (recoveryEl?.isConnected) return true;
+        recoveryEl = document.createElement('button');
+        recoveryEl.id = 'gce-recovery';
+        recoveryEl.className = 'gce-recovery';
+        recoveryEl.textContent = 'Review visible conversation';
+        recoveryEl.addEventListener('click', openVisibleReview);
+        document.body.appendChild(recoveryEl);
+        return true;
+    }
+
+    function openVisibleReview() {
+        document.getElementById('gce-recovery-overlay')?.remove();
+        const preview = visibleReviewSnapshot();
+        if (!preview) { reconcileTargetState(); return; }
+        abortHydration();
+        document.getElementById('gce-overlay')?.remove();
+        const overlay = document.createElement('div');
+        overlay.id = 'gce-recovery-overlay';
+        overlay.className = 'gce-ov';
+        overlay.innerHTML = `<section class="gce-panel" role="dialog" aria-modal="true" aria-labelledby="gce-review-title" aria-describedby="gce-review-description">
+            <header class="gce-ph"><h3 id="gce-review-title">Review visible conversation</h3></header>
+            <div class="gce-body"><p id="gce-review-description">Check these messages before enabling export. Only messages currently loaded on this page are shown; earlier messages and canvases are not included.</p>
+            <textarea id="gce-review-preview" class="gce-prev gce-review-preview" readonly aria-label="Visible messages only"></textarea></div>
+            <footer class="gce-pf"><button type="button" id="gce-review-cancel" class="gce-sb">Cancel</button><button type="button" id="gce-review-confirm" class="gce-eb">Use these messages</button></footer></section>`;
+        overlay.querySelector('#gce-review-preview').value = preview.markdown;
+        const close = () => { overlay.remove(); recoveryEl?.focus(); };
+        overlay.querySelector('#gce-review-cancel').addEventListener('click', close);
+        overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+        overlay.addEventListener('keydown', event => {
+            if (event.key === 'Escape') { event.preventDefault(); close(); }
+            if (event.key !== 'Tab') return;
+            const controls = [...overlay.querySelectorAll('textarea, button')];
+            const first = controls[0], last = controls[controls.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+            else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+        });
+        overlay.querySelector('#gce-review-confirm').addEventListener('click', () => {
+            if (!overlay.isConnected) return;
+            const fresh = visibleReviewSnapshot();
+            const unchanged = fresh && preview.route === fresh.route && preview.markdown === fresh.markdown &&
+                preview.turns.length === fresh.turns.length && preview.turns.every((turn, index) =>
+                    turn.segment.root === fresh.turns[index].segment.root) &&
+                preview.mounted.length === fresh.mounted.length && preview.mounted.every((segment, index) =>
+                    segment.root === fresh.mounted[index].root);
+            if (!unchanged) {
+                close();
+                if (isConversationRouteCandidate()) scheduleDiscovery(document.documentElement);
+                else reconcileTargetState();
+                return;
+            }
+            // User-approved ownership covers exactly the reviewed, unchanged roots.
+            // Cached/unmounted history and canvas sources are never transferred here.
+            resetRouteState(preview.route);
+            const reviewed = new Set(fresh.turns.map(turn => turn.segment.root));
+            for (const segment of fresh.mounted) {
+                if (reviewed.has(segment.root)) continue;
+                // Unshown mounted roots stay unconfirmed during subsequent capture/hydration.
+                markUnconfirmedReviewRoot(segment);
+            }
+            for (const turn of fresh.turns) {
+                const owned = routeEvidenceOwners.get(turn.segment.root) || {};
+                owned.turn = { route: preview.route, fingerprint: turn.fingerprint };
+                routeEvidenceOwners.set(turn.segment.root, owned);
+            }
+            captureMountedTurns();
+            reconcileRoute();
+            if (hasExportableConversation()) openExportPanel();
+        });
+        document.body.appendChild(overlay);
+        overlay.querySelector('#gce-review-cancel').focus();
+    }
+
     function removeExporterUI() {
+        removeRecoveryUI();
         document.getElementById('gce-overlay')?.remove();
         fabEl?.remove();
         fabEl = null;
@@ -1694,6 +2014,8 @@
     }
 
     function stopObserver() {
+        // Invalidate already-queued idle callbacks as well as the debounce timer.
+        discoveryGeneration++;
         observer?.disconnect();
         observer = null;
         observerRoot = null;
@@ -1703,11 +2025,14 @@
     }
 
     function resetRouteState(routeKey = deriveRouteKey()) {
+        debugEvent('route.reset');
         abortHydration();
         stopObserver();
         stopCanvasObserver();
         turnCache.clear();
         snapshotFingerprints.clear();
+        anonymousTurnIds = new WeakMap();
+        anonymousTurnAliases.clear();
         registry.length = 0;
         taggedIframes = new WeakSet();
         canvasByIframe = new WeakMap();
@@ -1750,11 +2075,14 @@
 
     function reconcileTargetState() {
         if (!isConversationRouteCandidate()) {
+            debugEvent('ui.off-target');
             abortHydration();
             stopObserver();
             registry.length = 0;
             turnCache.clear();
             snapshotFingerprints.clear();
+            anonymousTurnIds = new WeakMap();
+            anonymousTurnAliases.clear();
             taggedIframes = new WeakSet();
             canvasByIframe = new WeakMap();
             canvasBySource = new WeakMap();
@@ -1770,6 +2098,8 @@
         if (!host) {
             turnCache.clear();
             snapshotFingerprints.clear();
+            anonymousTurnIds = new WeakMap();
+            anonymousTurnAliases.clear();
             if (!document.querySelector(`${SELECTORS.canvasIframe}, ${SELECTORS.modernCanvasSource}`)) {
                 registry.length = 0;
                 taggedIframes = new WeakSet();
@@ -1782,21 +2112,26 @@
         }
         const verified = hasExportableConversation() || registry.length > 0;
         if (!verified) {
+            debugEvent('ui.waiting');
             abortHydration();
             document.getElementById('gce-overlay')?.remove();
             fabEl?.remove();
             fabEl = null;
-            document.getElementById('gce-styles')?.remove();
+            if (!ensureRecoveryControl()) document.getElementById('gce-styles')?.remove();
             return false;
         }
+        removeRecoveryUI();
+        debugEvent('ui.ready');
         ensureFAB();
         updateFABBadge();
+        refreshVisibleReviewAction();
         return true;
     }
 
     function nodeContainsProbe(node) {
+        const probe = `${SELECTORS.probe}, ${SELECTORS.response}, ${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}`;
         return node?.nodeType === Node.ELEMENT_NODE &&
-            (node.matches?.(SELECTORS.probe) || node.querySelector?.(SELECTORS.probe));
+            (node.matches?.(probe) || node.querySelector?.(probe));
     }
 
     function stopCanvasObserver() {
@@ -1862,16 +2197,26 @@
         });
     }
 
-    function runScheduledDiscovery() {
+    function runScheduledDiscovery(routeKey, generation) {
+        if (generation !== discoveryGeneration) return;
         workTimer = null;
+        if (routeKey !== deriveRouteKey() || (currentRouteKey && routeKey !== currentRouteKey) ||
+            !isConversationRouteCandidate()) {
+            reconcileRoute();
+            return;
+        }
+        debugEvent('discovery.run');
         debugStats.scheduledWork++;
-        const roots = [...pendingProbeRoots];
+        // A queued subtree may have been removed/replaced before idle time.
+        const roots = [...pendingProbeRoots].filter(root => root.isConnected);
         pendingProbeRoots.clear();
         for (const root of roots) scanCanvases(root);
-        if (roots.some(root => root.matches?.(SELECTORS.segmentRoot) || root.querySelector?.(SELECTORS.segmentRoot))) {
+        const host = getConversationHost();
+        const captureProbe = `${SELECTORS.segmentRoot}, ${SELECTORS.response}, ${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}`;
+        if (host && (observerRoot !== host || roots.some(root =>
+            root.matches?.(captureProbe) || root.querySelector?.(captureProbe)))) {
             captureMountedTurns();
         }
-        const host = getConversationHost();
         if (host && observerRoot !== host) startObserver(host);
         reconcileTargetState();
     }
@@ -1879,9 +2224,11 @@
     function scheduleDiscovery(root = document.documentElement) {
         if (root) pendingProbeRoots.add(root);
         clearTimeout(workTimer);
+        const generation = ++discoveryGeneration;
+        const routeKey = currentRouteKey || deriveRouteKey();
         workTimer = setTimeout(() => {
             const idle = window.requestIdleCallback || (callback => setTimeout(callback, 0));
-            idle(runScheduledDiscovery, { timeout: 500 });
+            idle(() => runScheduledDiscovery(routeKey, generation), { timeout: 500 });
         }, 250);
     }
 
@@ -1889,19 +2236,40 @@
         if (!root || observerRoot === root) return;
         stopObserver();
         observerRoot = root;
+        debugEvent('observer.bind');
         observer = new MutationObserver(mutations => {
             debugStats.mutationCallbacks++;
             let relevant = false;
             for (const mutation of mutations) {
                 const targetElement = mutation.target.nodeType === Node.ELEMENT_NODE
                     ? mutation.target : mutation.target.parentElement;
-                const enclosingTurn = targetElement?.closest?.(SELECTORS.segmentRoot);
+                const conversationProbe = `${SELECTORS.segmentRoot}, ${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}, ${SELECTORS.response}`;
+                const enclosingTurn = targetElement?.closest?.(conversationProbe);
                 const hasNearbyCanvas = mutation.addedNodes.length > 0 &&
                     (targetElement?.matches?.(SELECTORS.canvasIframe) || targetElement?.querySelector?.(SELECTORS.canvasIframe));
-                if (mutation.type === 'characterData' && enclosingTurn) {
+                if (mutation.type === 'attributes') {
+                    if (['hidden', 'style', 'aria-hidden'].includes(mutation.attributeName) &&
+                        (enclosingTurn || nodeContainsProbe(targetElement))) {
+                        pendingProbeRoots.add(enclosingTurn || targetElement);
+                        relevant = true;
+                        continue;
+                    }
+                    const metadata = `${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}, ${SELECTORS.turnDate}`;
+                    if (enclosingTurn && (targetElement.matches(metadata) ||
+                        targetElement.closest(`${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}`))) {
+                        pendingProbeRoots.add(enclosingTurn);
+                        relevant = true;
+                    }
+                    continue;
+                }
+                if ((mutation.type === 'characterData' || mutation.removedNodes.length > 0) && enclosingTurn) {
                     pendingProbeRoots.add(enclosingTurn);
                     relevant = true;
                     continue;
+                }
+                if ([...mutation.removedNodes].some(nodeContainsProbe)) {
+                    pendingProbeRoots.add(targetElement);
+                    relevant = true;
                 }
                 for (const node of mutation.addedNodes) {
                     if (nodeContainsProbe(node)) {
@@ -1921,7 +2289,9 @@
         observer.observe(root, {
             childList: true,
             subtree: true,
-            characterData: root !== document.documentElement
+            characterData: root !== document.documentElement,
+            attributes: true,
+            attributeFilter: ['datetime', 'role', 'class', 'data-xid', 'hidden', 'style', 'aria-hidden']
         });
     }
 
@@ -1945,7 +2315,7 @@
             if (isConversationRouteCandidate()) {
                 startObserver(document.documentElement);
                 startCanvasObserver();
-                setTimeout(() => scheduleDiscovery(document.documentElement), 300);
+                scheduleDiscovery(document.documentElement);
             }
             return;
         }
@@ -2114,6 +2484,11 @@
         const s = document.createElement('style');
         s.id = 'gce-styles';
         s.textContent = `
+.gce-recovery{position:fixed;bottom:28px;right:28px;max-width:calc(100vw - 32px);padding:13px 18px;
+  border:1px solid #FFB787;border-radius:14px;background:#29232A;color:#FFD3AF;cursor:pointer;
+  font:600 13px 'Google Sans',Roboto,sans-serif;z-index:2147483646;box-shadow:0 4px 16px #0005}
+.gce-recovery:hover{background:#3A2D33}.gce-review-preview{width:100%;box-sizing:border-box;min-height:240px}
+#gce-review-description{font-size:13px;line-height:1.5;margin:0 0 12px}
 .gce-fab{position:fixed;bottom:28px;right:28px;width:54px;height:54px;border-radius:50%;
   background:linear-gradient(135deg,#5BA3FF,#5292F9,#7C4DFF);border:none;cursor:pointer;
   box-shadow:0 4px 16px rgba(82,146,249,.4),0 2px 8px rgba(0,0,0,.3);z-index:2147483646;
@@ -2216,8 +2591,12 @@
     // ═══════════════════════════════════════════════════════════
 
     function ensureFAB() {
-        if (fabEl) return;
+        if (!document.body) return;
         injectStyles();
+        if (fabEl?.isConnected) return;
+        debugEvent(fabEl ? 'ui.restored' : 'ui.created');
+        lastBadgeCanvas = -1;
+        lastBadgeTurn = -1;
         fabEl = document.createElement('button');
         fabEl.className = 'gce-fab';
         fabEl.title = 'Google AI Canvas Exporter';
@@ -2585,6 +2964,7 @@
 
         document.body.appendChild(ov);
         refreshOpenCanvasPanel();
+        refreshVisibleReviewAction();
         const closePanel = () => {
             abortHydration();
             ov.remove();
@@ -3004,7 +3384,7 @@
 
         parts.push('</body>', '</html>');
         const html = parts.join('\n');
-        console.log(TAG, `Export assembled: "${opts.title}" (${html.length} bytes)`);
+        debugEvent('export.html');
         return html;
     }
 
@@ -3043,6 +3423,7 @@
             VERSION,
             SELECTORS,
             debugStats,
+            getDebugReport,
             isPotentialAIModeURL,
             isConversationRouteCandidate,
             deriveRouteKey,
@@ -3127,6 +3508,9 @@
             };
         }
         window.addEventListener('popstate', scheduleRouteReconcile);
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) scheduleRouteReconcile();
+        });
         installScrollListener();
 
         currentRouteKey = deriveRouteKey();
@@ -3137,10 +3521,14 @@
             if (routeChanged) {
                 discoveryDeadline = isConversationRouteCandidate() ? Number.POSITIVE_INFINITY : 0;
                 reconcileRoute();
-            } else if (observerRoot && observerRoot !== document.documentElement && !document.contains(observerRoot)) {
-                turnCache.clear();
+            } else if (observerRoot && observerRoot !== document.documentElement && !observerRoot.isConnected) {
+                // A reopened thread can replace the complete host before this tick.
+                // Clear detached snapshots, then scan the replacement immediately.
+                resetRouteState(currentRouteKey);
+                reconcileRoute();
+            } else if ((fabEl && (!fabEl.isConnected || !document.getElementById('gce-styles'))) ||
+                (recoveryEl && (!recoveryEl.isConnected || !document.getElementById('gce-styles')))) {
                 reconcileTargetState();
-                startObserver(document.documentElement);
             } else if (!fabEl && !getConversationHost() && Date.now() >= discoveryDeadline) {
                 stopObserver();
             }

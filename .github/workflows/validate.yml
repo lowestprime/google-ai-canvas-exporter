@@ -1,0 +1,74 @@
+name: Validate exporter
+
+on:
+  push:
+    branches:
+      - main
+      - 'codex/**'
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Fixtures and Chromium
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+    env:
+      CI: true
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Prepare validation logs
+        run: mkdir -p test-results
+
+      - name: Install locked test dependencies
+        run: npm ci --ignore-scripts 2>&1 | tee test-results/npm-ci.log
+
+      - name: Check JavaScript syntax
+        run: |
+          node --check userscript/Google_AI_Canvas_Exporter.user.js 2>&1 | tee test-results/syntax.log
+          node --check test/browser-december-validation.mjs 2>&1 | tee -a test-results/syntax.log
+
+      - name: Run automated fixture tests
+        env:
+          NODE_OPTIONS: --test-reporter=tap
+        run: npm test 2>&1 | tee test-results/fixtures.tap
+
+      - name: Validate archived fixtures
+        run: npm run test:fixtures 2>&1 | tee test-results/archived-fixtures.log
+
+      - name: Install Chromium and operating-system dependencies
+        run: npx --no-install playwright install --with-deps chromium 2>&1 | tee test-results/chromium-install.log
+
+      - name: Run Chromium fixtures with production initialization
+        run: npm run --silent test:chromium 2>test-results/chromium-stderr.log | tee test-results/chromium-fixtures.json
+
+      - name: Upload validation evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: exporter-validation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: test-results/
+          if-no-files-found: warn
+          retention-days: 14

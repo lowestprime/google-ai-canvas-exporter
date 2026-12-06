@@ -157,3 +157,7 @@ Manual Chrome and Firefox cases are recorded in `dev_logs/manual_validation_v5.0
 - Live authenticated Chrome AI Mode matrix — BLOCKED by unavailable authenticated browser state.
 - Live Firefox userscript matrix — BLOCKED because no Firefox userscript-manager session is exposed in this environment.
 - `git diff --check` — PASS after final documentation and test updates.
+
+## December 2026 continuation
+
+The December 4–5 regression repair is maintained in `dev_logs/execplan_v5.0.12_december_regressions.md`. The historical results above remain historical; no remote write or publication is authorized for this repair.

@@ -5,9 +5,11 @@
   "scripts": {
     "test": "node --test test/*.test.mjs",
     "test:fixtures": "node test/validate-markdown.mjs",
-    "test:browser-server": "node test/browser-fixture-server.mjs"
+    "test:browser-server": "node test/browser-fixture-server.mjs",
+    "test:chromium": "node test/browser-december-validation.mjs"
   },
   "devDependencies": {
-    "jsdom": "^26.1.0"
+    "jsdom": "^26.1.0",
+    "playwright": "1.62.1"
   }
 }

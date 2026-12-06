@@ -1,8 +1,8 @@
 # Google AI Canvas Exporter
 
-Export Google Search AI Mode conversations as Markdown and verified inline, side-panel, or legacy canvases as HTML. Version 5.0.11 remembers general export checkboxes across sessions when site storage is available, keeps canvas selections specific to each thread, and numbers unnamed inline canvases by page order when available. Conversation exports retain headings, citations, and balanced code fences; long first-prompt filenames are shortened automatically.
+Export Google Search AI Mode conversations as Markdown and verified inline, side-panel, or legacy canvases as HTML. Version 5.0.12 repairs headingless prompt extraction, duplicate turn dates, and conversation reopening, with an explicit review path when navigation leaves message ownership uncertain. It retains v5.0.11's export preferences: it remembers general export checkboxes across sessions when site storage is available, keeps canvas selections specific to each thread, and numbers unnamed inline canvases by page order when available. Conversation exports retain headings, citations, and balanced code fences; long first-prompt filenames are shortened automatically.
 
-The userscript is deliberately fail-closed. It may be installed on broad `google.com/search` URL patterns for userscript-manager compatibility, but it creates no FAB, badge, panel, styles, export action, or long-running observer on an ordinary Search page. Empty AI Mode home also remains inactive. UI appears only on an AI Mode route after a complete prompt/response turn or a successfully extracted canvas is verified. A visible sandbox iframe alone is not counted as an exportable canvas.
+The userscript is deliberately fail-closed. It may be installed on broad `google.com/search` URL patterns for userscript-manager compatibility, but it creates no FAB, badge, panel, styles, export action, or long-running observer on an ordinary Search page. Empty AI Mode home also remains inactive. Normal export UI appears only on an AI Mode route after a complete prompt/response turn or a successfully extracted canvas is verified. If navigation leaves otherwise complete visible messages uncertain, a separate review control requires confirmation before enabling their export. A visible sandbox iframe alone is not counted as an exportable canvas.
 
 ## Background and Motivation
 
@@ -61,8 +61,8 @@ For older canvases, the parent-page branch extracts WidgetHelpers HTML from adja
 
 ## Usage
 
-1. Install only v5.0.11 of the userscript and disable earlier versions. Allow the userscript manager to run it in nested `https://*.scf.usercontent.goog/search-sandbox/shim.html*` frames. A Chrome Beta capture succeeded with Tampermonkey's **UserScripts API** setting; changing the manager-wide mode to Dynamic is **not** required by that observation and may affect other scripts. The older Blob regex `@include` remains removed. Open a real Google AI Mode conversation or canvas page (`udm=50`). Ordinary Google Search pages remain inactive even if they contain an iframe.
-2. Wait for the bottom-right **FAB** to appear after exportable evidence is verified. No FAB on ordinary Search or empty AI Mode home is expected behavior.
+1. Install one copy of the userscript and disable earlier duplicate copies. Allow the userscript manager to run it in nested `https://*.scf.usercontent.goog/search-sandbox/shim.html*` frames. A Chrome Beta capture succeeded with Tampermonkey's **UserScripts API** setting; changing the manager-wide mode to Dynamic is **not** required by that observation and may affect other scripts. The older Blob regex `@include` remains removed. Open a real Google AI Mode conversation or canvas page (`udm=50`). Ordinary Google Search pages remain inactive even if they contain an iframe.
+2. Wait for the bottom-right **FAB** to appear after exportable evidence is verified. If **Review visible conversation** appears instead, inspect the shown messages and choose **Use these messages** only if they belong to the intended conversation. The review includes currently loaded messages, not earlier unmounted history or canvases. No exporter UI on ordinary Search or empty AI Mode home is expected behavior.
 3. Read the badge as the canvas count when canvases exist, otherwise as the cached conversation-segment count. The green dot means a complete text conversation snapshot exists.
 4. Click the FAB. Conversation hydration starts automatically and the panel reports segment, prompt, text-response, canvas, character, and completion counts.
 5. Review the complete raw Markdown and safely rendered side-by-side preview, plus the verified canvas cards and editable filenames. Authored inline titles are preferred; when Google's source has only a generic title, a canvas-specific nearby heading or distinct `Interactive Canvas N` label is used, never `AI Mode replied:`. Long prompt-derived thread filenames are compacted to topic words plus parenthesized acronyms; the full thread title and custom filename editing remain intact. Canvas default names and batch downloads are collision-safe. A warning identifies any visible inline preview whose source could not be captured; it is not silently counted. The preview switches to one column on narrow screens.
@@ -70,7 +70,39 @@ For older canvases, the parent-page branch extracts WidgetHelpers HTML from adja
 
 If the hydration safety cap is reached, every cached turn remains exportable and the panel/result is explicitly labeled partial.
 
-Modern side canvases are exported as authored. Inline exports preserve the authored module, CSS, font/CDN references, and responsive layout while removing Google sandbox transport scripts and CSP. The initial React `#root` may be empty; its authored module populates it when the export opens. Legacy canvases use the existing reconstruction pipeline. Exports are standalone files, but CDN-hosted scripts, fonts, images, and API calls in the authored canvas still require network access unless already cached or embedded. Open exported HTML only if you trust the canvas code; local HTML retains its JavaScript behavior. If the manager cannot inject into the nested HTTPS shim early enough, inline export remains unavailable; the panel reports that limitation and does not create a fake download. The script logs source-free `bridge-ready` and `preload` signals on the Google page to distinguish injection from capture failures.
+Modern side canvases are exported as authored. Inline exports preserve the authored module, CSS, font/CDN references, and responsive layout while removing Google sandbox transport scripts and CSP. The initial React `#root` may be empty; its authored module populates it when the export opens. Legacy canvases use the existing reconstruction pipeline. Exports are standalone files, but CDN-hosted scripts, fonts, images, and API calls in the authored canvas still require network access unless already cached or embedded. Open exported HTML only if you trust the canvas code; local HTML retains its JavaScript behavior. If the manager cannot inject into the nested HTTPS shim early enough, inline export remains unavailable; the panel reports that limitation and does not create a fake download. Optional diagnostics count `bridge-ready` and `preload` signals on the Google page to distinguish injection from capture failures. Diagnostics are disabled by default; see below.
+
+## December 2026 fixes
+
+Version 5.0.12 addresses the [December 4–5 report](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322):
+
+- Prompt extraction works without a heading role or English copy-button label. Shared cleanup excludes controls and date metadata while preserving authored dates and times. Generic labels such as `Copy prompt` cannot become invented prompt text.
+- Turn dates stay with their own turn and refresh when metadata changes. Separate simultaneously mounted anonymous turns remain separate, including identical text with equal or missing dates.
+- Buttons and observers recover after conversation hosts are replaced. Stale route content cannot silently enter another conversation's export. An uncertain visible conversation can be reviewed and confirmed without reloading; changed content or navigation invalidates that confirmation.
+- Existing preferences, citations, code formatting, and inline/side/legacy canvas export remain supported.
+
+### Optional private diagnostics
+
+Change the near-top `const DEBUG = false;` to `const DEBUG = true;` in the installed userscript, save, reload, and reproduce the problem. Run this in the userscript's top-page developer-console context:
+
+```js
+JSON.stringify(__GCE_DEBUG__.report(), null, 2)
+```
+
+Share only the returned JSON if needed. It contains the version, fixed event counters, and state flags/counts; it excludes conversation text, DOM, titles, URLs, dates, identifiers, source hashes, and exception text. Counters count observations rather than unique turns. No report is uploaded or stored automatically. If your manager isolates script globals, select its top-page execution context. Set `DEBUG` back to `false` and reload when finished.
+
+### Reproduce validation
+
+```bash
+npm ci --ignore-scripts
+npm test
+npm run test:fixtures
+node --check userscript/Google_AI_Canvas_Exporter.user.js
+npx --no-install playwright install --with-deps chromium
+npm run --silent test:chromium > chromium-fixtures.json
+```
+
+Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runner uses local synthetic pages and an isolated context, not a Google account. See the [v5.0.12 validation record](dev_logs/manual_validation_v5.0.12.md) for the tested revision, pending results, and live checks.
 
 ## Export Options
 
