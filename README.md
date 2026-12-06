@@ -102,7 +102,7 @@ npx --no-install playwright install --with-deps chromium
 npm run --silent test:chromium > chromium-fixtures.json
 ```
 
-Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runner uses local synthetic pages and an isolated context, not a Google account. See the [v5.0.12 validation record](dev_logs/manual_validation_v5.0.12.md) for the tested revision, pending results, and live checks.
+Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runner uses local synthetic pages and an isolated context, not a Google account. See the [v5.0.12 validation record](dev_logs/manual_validation_v5.0.12.md) for the tested revision, **114/114 JSDOM tests, 3/3 archived captures, 38/38 Chromium assertions**, and remaining live checks.
 
 ## Export Options
 

@@ -4,7 +4,7 @@
 
 Restore prompt extraction after removal of the heading role, exclude timestamp chrome from prompts, keep per-turn metadata local and refreshable, recover export UI after conversations remount, and provide optional diagnostics without conversation content. Deliver the corrected userscript, patch, reproducible tests and evidence-bounded results.
 
-The initial request authorized local investigation and repair only. After reviewing that checkpoint, the user explicitly authorized publication and a Greasy Fork response. The active plan now includes a release branch/PR, validation in GitHub Actions, and publication after the required checks pass. Final test results, tested source hash, CI links and publication links are **pending** until observed; prior local-only restrictions are historical context, not the current authorization state.
+The initial request authorized local investigation and repair only. After reviewing that checkpoint, the user explicitly authorized publication and a Greasy Fork response. The active plan now includes a release branch/PR, validation in GitHub Actions, and publication after the required checks pass. The expanded test suite and controlled Chromium CI pass; prior local-only restrictions are historical context, not the current authorization state. Publication proceeds through PR #5 and the site release forms.
 
 ## Evidence read
 
@@ -44,10 +44,12 @@ Retain baseline and initial-checkpoint evidence. Run the complete expanded Node/
 ## Current completion fields
 
 - Final combined Node/JSDOM suite: **114/114 passed; 0 failed; 0 skipped**.
-- Final archive/syntax: **3/3 archived cases passed; syntax and whitespace passed**. Patch reconstruction: **PENDING** final packaging.
-- GitHub Actions run and controlled Chromium result: **PENDING**.
+- Final archive/syntax: **3/3 archived cases passed; syntax and whitespace passed**. Patch reconstruction: see release-kit `patch-verification.json`.
+- GitHub Actions and controlled Chromium: [passing run](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/47639661974), **38/38 assertions**, Chromium **151.0.7922.34**; source commit `1471e7c07e433b1a90903f7369a8c54887595eff`.
 - Final tested userscript SHA-256: `859f1227667b1798aa5daf0fd9179df1b8b76af1de5811c43e0c0f57df8bf543`.
-- Release commit/tag, GitHub release and Greasy Fork publication/reply: **PENDING**.
+- Release integration: [PR #5](https://github.com/lowestprime/google-ai-canvas-exporter/pull/5); final publication is recorded in GitHub Releases and the Greasy Fork version history/discussion.
 - Authenticated Google AI Mode / userscript-manager verification: **NOT PERFORMED**.
 
 - Expanded release gate: all **114/114** Node/JSDOM tests and **3/3** archived cases passed. The 14 recovery tests include stale confirmation, hidden-root insertion/presence, observer races and later-visible review. Source syntax and whitespace checks passed; remote Chromium CI follows.
+
+- GitHub Actions completed successfully: 114/114 Node/JSDOM tests, 3/3 archived cases, 38/38 production-initialization Chromium fixture assertions. Retained exact browser JSON and downloaded artifact; no live Google session or actual userscript manager was accessed.

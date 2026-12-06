@@ -6,7 +6,7 @@ source: https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter
 
 # Changelog
 
-## Version 5.0.12 — release validation in progress
+## Version 5.0.12
 2026-12-06
 
 The December 4–5 discussion reports missing buttons when existing conversations reopen, intermittent turn dates, loss of the prompt heading role, and duplicated timestamps after a broad text-cloning workaround. The report supplies symptoms, not a December Google DOM capture.
@@ -18,9 +18,9 @@ The December 4–5 discussion reports missing buttons when existing conversation
 - Add an off-by-default DEBUG flag and source-free report. Replace title-bearing console logs with fixed event counters. No production dependency, new userscript grant, or diagnostic upload/storage is introduced.
 - Add extraction, lifecycle, privacy, anonymous-identity, generic-Copy and recovery-review regression coverage. Pin Playwright as a development dependency and provide read-only GitHub Actions validation with retained TAP, archive-fixture and controlled Chromium evidence.
 
-**Validation status:** the final local Node/JSDOM suite passes **114/114**, and **3/3** historical capture checks pass. GitHub Actions Chromium results are pending. The earlier 88/88 JSDOM run and blocked local Chromium launch are retained as an initial checkpoint, not the result of this expanded revision. Authenticated Google AI Mode and actual Chrome/Firefox userscript-manager checks remain unperformed. See `dev_logs/manual_validation_v5.0.12.md`.
+**Validation status:** the final local Node/JSDOM suite passes **114/114**, and **3/3** historical capture checks pass. The [GitHub Actions Chromium run](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/47639661974) passes **38/38** assertions with Chromium **151.0.7922.34**. The earlier 88/88 JSDOM run and blocked local Chromium launch are retained as an initial checkpoint, not the result of this expanded revision. Authenticated Google AI Mode and actual Chrome/Firefox userscript-manager checks remain unperformed. See `dev_logs/manual_validation_v5.0.12.md`.
 
-The initial request permitted local repair only. The user subsequently explicitly authorized publication; branch/CI/release and Greasy Fork publication results will be recorded after they are observed. See `dev_logs/execplan_v5.0.12_december_regressions.md`.
+The repair and release workflow are tracked in [PR #5](https://github.com/lowestprime/google-ai-canvas-exporter/pull/5). See `dev_logs/execplan_v5.0.12_december_regressions.md`.
 
 ---
 

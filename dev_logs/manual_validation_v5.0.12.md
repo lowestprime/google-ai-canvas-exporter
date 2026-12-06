@@ -1,6 +1,6 @@
 # Google AI Canvas Exporter v5.0.12 — repair and release validation
 
-**Current status:** publication is explicitly authorized. The expanded local release suite passes **114/114 tests**, and all three archived-page checks pass. Controlled GitHub Actions Chromium results and publication links are **pending final verification**. Authenticated Google AI Mode and actual Chrome/Firefox userscript-manager verification remain **not performed**.
+**Validation:** **114/114 Node/JSDOM tests**, **3/3 historical capture checks**, and **38/38 controlled Chromium assertions** passed. The tested userscript SHA-256 is `859f1227667b1798aa5daf0fd9179df1b8b76af1de5811c43e0c0f57df8bf543`. Authenticated Google AI Mode and actual Chrome/Firefox userscript-manager verification remain **not performed**.
 
 **Prepared:** December 6, 2026 (America/Los_Angeles). **Patch base:** `f60bfdca7bb7e3b4e2dc3e871cfb3ba73b3a8af7`. The earlier 88-test run and source hash belong to the initial local-only checkpoint described below; they are not final results for the expanded release revision.
 
@@ -8,7 +8,7 @@
 
 At the initial December 6 inspection, [repository](https://github.com/lowestprime/google-ai-canvas-exporter) main was the requested September 28 commit, version 5.0.11. Both other v5.0.11 development branches had the same userscript blob (`947e895269a8f38c4b312162100260d57c312e93`), and read-only API checks found no open PRs, tags or GitHub releases. Those observations describe that checkpoint, not remote state after publication work begins.
 
-The user initially requested local repair without remote modification. After the initial repair/test deliverable, the user explicitly authorized publication and a Greasy Fork response. Release and reply links must be recorded only after the corresponding actions are observed.
+The user initially requested local repair without remote modification. After the initial repair/test deliverable, the user explicitly authorized publication and a Greasy Fork response. Publication is tracked through [PR #5](https://github.com/lowestprime/google-ai-canvas-exporter/pull/5), GitHub Releases and the Greasy Fork version history/discussion.
 
 The public [discussion](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322) was read in a browser after direct retrieval failed:
 
@@ -82,19 +82,18 @@ All 88 tests were JSDOM tests, including production-initialization/timer/observe
 
 ### Current expanded release revision
 
-The release adds 12 anonymous-identity/generic-Copy cases plus the navigation/recovery-review cases and subsequent review fixes. Do not reuse the initial count or hash for this revision.
+The release adds 12 anonymous-identity/generic-Copy cases and 14 navigation/recovery-review cases, including subsequent review fixes. Do not reuse the initial count or hash for this revision.
 
 | Check | Current result |
 |---|---|
 | Final combined Node/JSDOM suite | **114/114 passed; 0 failed; 0 skipped** |
 | Final archive validator, syntax and whitespace checks | **3/3 archived cases passed; syntax and whitespace passed** |
-| Final patch reconstruction | **PENDING final packaging** |
+| Final patch reconstruction | Recorded in release-kit `patch-verification.json` |
 | Pinned test dependency/lock installation | Passed locally; independent clean `npm ci --ignore-scripts` installed Playwright 1.62.1 |
 | CI workflow YAML/permissions/shell checks | Passed locally |
-| GitHub Actions run URL and commit | **PENDING** |
-| Controlled Chromium fixture assertions/browser version | **PENDING remote CI** |
+| GitHub Actions run URL and commit | [Passing PR run](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/47639661974), source commit `1471e7c07e433b1a90903f7369a8c54887595eff` |
+| Controlled Chromium fixture assertions/browser version | **38/38 passed**; Chromium **151.0.7922.34**, Node **v24.22.3**, Playwright **1.62.1** |
 | Final tested userscript SHA-256 | `859f1227667b1798aa5daf0fd9179df1b8b76af1de5811c43e0c0f57df8bf543` |
-| GitHub release / Greasy Fork publication / reply links | **PENDING** |
 | Authenticated Google AI Mode and actual Chrome/userscript manager | **NOT PERFORMED** |
 | Actual Firefox userscript manager | **NOT PERFORMED** |
 
@@ -152,6 +151,10 @@ Use Chrome/Chromium with the normal userscript manager and separately Firefox. R
 - Generic English Copy labels are rejected, while informative legacy labels remain supported. A Google layout that exposes no real prompt content or informative label cannot supply that missing prompt.
 - Playwright is test-only. The distributed script retains `@grant none`, its existing source-origin/nonce checks, preference behavior and authored canvas dependencies.
 
-## 7. Final evidence to retain
+## 7. Retained release evidence
 
-The final kit/release should include the corrected userscript, complete patch, updated report, SHA-256 manifest, new tests/browser runner, and the final combined/archive/browser logs. Keep initial-checkpoint evidence distinguishable from the new run. The latest `final-tests.tap` must be read for its actual count; it must not be described as the 88-test checkpoint after replacement. The Chromium JSON binds its result to the tested source hash. Add final patch-reconstruction evidence and verified CI/publication URLs before marking the release complete.
+The release kit contains the corrected userscript, complete patch against the pinned base, this report, SHA-256 manifest, regression tests, final local TAP/archive logs, and the downloaded GitHub Actions evidence ZIP. The CI archive is identified by SHA-256 `978a7ff339c5ee5e5fd624ef2984dc1fed5613376b516eb2ec5adbef0e411a3b`.
+
+[`validation_v5.0.12_chromium.json`](validation_v5.0.12_chromium.json) retains the browser JSON from the passing CI job: 38 named assertions, actual browser/source versions, zero page/console errors, one locally fulfilled synthetic navigation, and zero requests continued to the network. It explicitly records that no user session, live Google, or userscript manager was exercised. The production script was injected after the fixture loaded, so this is not a document-start injection test.
+
+The initial 88-test kit remains a historical checkpoint. Final source, patch and test artifacts use the expanded release results above; a setup failure or older source hash must not be substituted for them.
