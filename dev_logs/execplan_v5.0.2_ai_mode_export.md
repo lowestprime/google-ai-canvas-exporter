@@ -160,4 +160,4 @@ Manual Chrome and Firefox cases are recorded in `dev_logs/manual_validation_v5.0
 
 ## December 2026 continuation
 
-The December 4–5 regression repair is maintained in `dev_logs/execplan_v5.0.12_december_regressions.md`. The historical results above remain historical; no remote write or publication is authorized for this repair.
+The December 4–5 repair and its initial local-only checkpoint are maintained in `dev_logs/execplan_v5.0.12_december_regressions.md`. The user subsequently authorized publication, and v5.0.12 was released. The December 6 follow-up for active-conversation button/cache loss and hydration is maintained in `dev_logs/execplan_v5.0.13_active_conversation_regressions.md`; the current user instruction explicitly authorizes investigation, repair, validation, GitHub/Greasy Fork publication and a discussion reply. The earlier results and authorization limits above describe their historical checkpoints, not the current task.

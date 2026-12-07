@@ -1,0 +1,108 @@
+{
+  "evidenceType": "archived Google DOM attribute equality plus independently retrieved primary Chromium source",
+  "generatedAtUTC": "2026-12-07T01:09:03.543313+00:00",
+  "liveGoogleVerified": false,
+  "note": "Archived snapshots corroborate mtid/thread identifier association. They do not by themselves show changes over time. Values, complete URLs and conversation text are deliberately omitted from this summary.",
+  "primarySource": {
+    "url": "https://chromium.googlesource.com/chromium/src/+/4238709bc0e7cdbb53b5bf3d52f72b783fcab841/chrome/browser/contextual_tasks/contextual_tasks_ui_unittest.cc",
+    "commit": "4238709bc0e7cdbb53b5bf3d52f72b783fcab841",
+    "test": "TaskDetailsUpdated",
+    "finding": "The test maps mtid to thread_id and mstk to turn_id, then changes the turn_id while retaining the thread_id and task_id. This supports treating a changed turn token as distinct from a changed thread identifier.",
+    "scope": "Chromium source semantics, not an observed replay of the reporter Google session."
+  },
+  "captures": [
+    {
+      "file": "dev_artifacts/Fix_Chrome_Beta_Download_Location_Single_File_Export.html",
+      "sha256": "4cda3e36805740da8b731bbd619cac8fd3adad345aee5431adf536260e6f18be",
+      "savedPageURLHasMtid": true,
+      "uniqueSessionThreadIds": 1,
+      "allSessionThreadIdsMatchURLMtid": true,
+      "sidebarThreadButtonCount": 10,
+      "sidebarButtonMatchesURLMtid": true,
+      "matchingSidebarButtonHasRecognizedSelectionFlag": false,
+      "marker": {
+        "anonymizedStartTag": "<div data-session-thread-id=\"<thread-id>\" style=\"display:none\">",
+        "insideSelectedConversationHost": true,
+        "ancestorSelectorsFromHost": [
+          "div[jsname=\"coFSxe\"]",
+          "div[data-xid=\"Lr04i\"]",
+          "div[data-xid=\"aim-mars-turn-root\"]",
+          "div[jsname=\"RH7zg\"]",
+          "div#aim-chrome-initial-inline-async-container",
+          "div",
+          "div"
+        ]
+      }
+    },
+    {
+      "file": "dev_artifacts/Single_File_Export_Formal_Classification_of_Fine_Hardwood_Furniture_Google_Search_07042026_114124_AM-PST.html",
+      "sha256": "62f226c67854f770b4bf95a2f82a2db1b8cfefddd2864f421eaa0dd1d5431cd5",
+      "savedPageURLHasMtid": true,
+      "uniqueSessionThreadIds": 1,
+      "allSessionThreadIdsMatchURLMtid": true,
+      "sidebarThreadButtonCount": 10,
+      "sidebarButtonMatchesURLMtid": true,
+      "matchingSidebarButtonHasRecognizedSelectionFlag": false,
+      "marker": {
+        "anonymizedStartTag": "<div data-session-thread-id=\"<thread-id>\" style=\"display:none\">",
+        "insideSelectedConversationHost": true,
+        "ancestorSelectorsFromHost": [
+          "div[jsname=\"coFSxe\"]",
+          "div[data-xid=\"Lr04i\"]",
+          "div[data-xid=\"aim-mars-turn-root\"]",
+          "div[jsname=\"RH7zg\"]",
+          "div#aim-chrome-initial-inline-async-container",
+          "div",
+          "div"
+        ]
+      }
+    },
+    {
+      "file": "dev_artifacts/genetic_pharmacological_precision_medicine.html",
+      "sha256": "244f203c88b38f5feb056d326a0a3c8205172b87372f273b51c2af6c06f57c4c",
+      "savedPageURLHasMtid": true,
+      "uniqueSessionThreadIds": 1,
+      "allSessionThreadIdsMatchURLMtid": true,
+      "sidebarThreadButtonCount": 10,
+      "sidebarButtonMatchesURLMtid": true,
+      "matchingSidebarButtonHasRecognizedSelectionFlag": false,
+      "marker": {
+        "anonymizedStartTag": "<div data-session-thread-id=\"<thread-id>\" style=\"display:none\">",
+        "insideSelectedConversationHost": true,
+        "ancestorSelectorsFromHost": [
+          "div[jsname=\"coFSxe\"]",
+          "div[data-xid=\"Lr04i\"]",
+          "div[data-xid=\"aim-mars-turn-root\"]",
+          "div[jsname=\"RH7zg\"]",
+          "div#aim-chrome-initial-inline-async-container",
+          "div",
+          "div"
+        ]
+      }
+    },
+    {
+      "file": "dev_artifacts/kratom_pharmacology.html",
+      "sha256": "30e74993f086aea2ea5040354c2f746a73b29cd7a675827ef739d29fdc9bc709",
+      "savedPageURLHasMtid": true,
+      "uniqueSessionThreadIds": 1,
+      "allSessionThreadIdsMatchURLMtid": true,
+      "sidebarThreadButtonCount": 10,
+      "sidebarButtonMatchesURLMtid": false,
+      "matchingSidebarButtonHasRecognizedSelectionFlag": false,
+      "marker": {
+        "anonymizedStartTag": "<div data-session-thread-id=\"<thread-id>\" style=\"display:none\">",
+        "insideSelectedConversationHost": true,
+        "ancestorSelectorsFromHost": [
+          "div[jsname=\"coFSxe\"]",
+          "div[data-xid=\"pJN44d\"]",
+          "div#ipjOhd[data-xid=\"nmPE2b\"]",
+          "div[data-xid=\"Lr04i\"]",
+          "div.pvj2db",
+          "div#n0k4Ie[data-xid=\"VpUvz\"]",
+          "div"
+        ]
+      }
+    }
+  ],
+  "markerBoundary": "The marker is intentionally hidden and may remain mounted during navigation. Its presence alone does not establish that unchanged DOM belongs to a newly requested thread; URL and ownership/continuation guards remain necessary."
+}

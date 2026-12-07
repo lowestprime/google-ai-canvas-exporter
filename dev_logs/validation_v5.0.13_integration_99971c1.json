@@ -1,0 +1,140 @@
+{
+  "verificationType": "synthetic JSDOM behavioral and operation-count audit",
+  "liveGoogleVerified": false,
+  "browserVerified": false,
+  "userscriptManagerVerified": false,
+  "note": "Operation counts are deterministic fixture observations; no browser speed or latency claim is made.",
+  "generatedAtUTC": "2026-12-07T01:16:59.933Z",
+  "source": {
+    "ref": "current worktree",
+    "version": "5.0.13",
+    "sha256": "99971c1a3318be0364876c1733bf54bc76858ce6f1895df3e3eae834411bad39"
+  },
+  "runtime": {
+    "node": "v24.22.3",
+    "jsdom": "26.1.0"
+  },
+  "stateTokenContinuity": {
+    "before": {
+      "route": "mtid:same-thread",
+      "prompts": [
+        "First question"
+      ],
+      "fab": true,
+      "recovery": false,
+      "badge": "1"
+    },
+    "afterTokenChange": {
+      "route": "mtid:same-thread",
+      "prompts": [
+        "First question"
+      ],
+      "fab": true,
+      "recovery": false,
+      "badge": "1"
+    },
+    "afterFollowUp": {
+      "route": "mtid:same-thread",
+      "prompts": [
+        "First question",
+        "Follow up question"
+      ],
+      "fab": true,
+      "recovery": false,
+      "badge": "2"
+    },
+    "hydration": {
+      "partial": false,
+      "turns": 2
+    },
+    "afterHydration": {
+      "route": "mtid:same-thread",
+      "prompts": [
+        "First question",
+        "Follow up question"
+      ],
+      "fab": true,
+      "recovery": false,
+      "badge": "2"
+    }
+  },
+  "descendantViewport": {
+    "geometry": {
+      "clientHeight": 400,
+      "scrollHeight": 2000,
+      "initialTop": 1600
+    },
+    "hydration": {
+      "partial": false,
+      "turns": 2
+    },
+    "viewportScrollWrites": 7,
+    "restoredTop": 1600,
+    "cachedPrompts": [
+      "first prompt",
+      "last prompt"
+    ]
+  },
+  "changingViewport": {
+    "hydration": {
+      "partial": false,
+      "turns": 3
+    },
+    "innerViewportScrollWrites": 7,
+    "restoredOuterTop": 300,
+    "restoredInnerTop": 1600,
+    "cachedPrompts": [
+      "first prompt",
+      "middle prompt",
+      "last prompt"
+    ]
+  },
+  "anonymousDuplicates": [
+    {
+      "method": "captureMountedTurns",
+      "result": {
+        "added": 2,
+        "nextOrder": 2
+      },
+      "cachedTurns": 2
+    },
+    {
+      "method": "hydrateConversation",
+      "result": {
+        "partial": false,
+        "turns": 2
+      },
+      "cachedTurns": 2
+    }
+  ],
+  "reviewOperationCounts": [
+    {
+      "mountedTurns": 10,
+      "panelOpen": false,
+      "reconciliationCalls": 5,
+      "getComputedStyleCalls": 0,
+      "cloneNodeCalls": 0
+    },
+    {
+      "mountedTurns": 10,
+      "panelOpen": true,
+      "reconciliationCalls": 5,
+      "getComputedStyleCalls": 0,
+      "cloneNodeCalls": 0
+    },
+    {
+      "mountedTurns": 50,
+      "panelOpen": false,
+      "reconciliationCalls": 5,
+      "getComputedStyleCalls": 0,
+      "cloneNodeCalls": 0
+    },
+    {
+      "mountedTurns": 50,
+      "panelOpen": true,
+      "reconciliationCalls": 5,
+      "getComputedStyleCalls": 0,
+      "cloneNodeCalls": 0
+    }
+  ]
+}

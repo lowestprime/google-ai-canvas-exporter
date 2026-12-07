@@ -4,7 +4,7 @@
 // @author            lowestprime x Claude Opus 4.6 Max Agent
 // @namespace         https://greasyfork.org/en/users/823161-lowestprime
 // @license           MIT
-// @version           5.0.12
+// @version           5.0.13
 // @match             *://www.google.com/search*
 // @match             *://*.google.com/search*
 // @match             https://*.scf.usercontent.goog/search-sandbox/shim.html*
@@ -20,7 +20,7 @@
     // Only fixed event names, counters and booleans; no content, URLs or identifiers.
     const DEBUG = false;
     const TAG = '[GCE]';
-    const VERSION = '5.0.12';
+    const VERSION = '5.0.13';
     const INLINE_MESSAGE = 'gce-inline-canvas-v1';
     const MAX_INLINE_HTML = 5_000_000;
     const DEBUG_EVENTS = new Set([
@@ -185,6 +185,7 @@
     ]);
     const SELECTORS = Object.freeze({
         conversationHost: '[jsname="coFSxe"], [jsname="guest_container_"]',
+        threadIdentity: '[data-session-thread-id]',
         turn: '.CKgc1d',
         segmentRoot: '.CKgc1d, [data-xid="pJN44d"], .AsFDjf.Vaqf8d, .Eltaeb',
         turnRoot: '[data-xid="aim-mars-turn-root"]',
@@ -239,6 +240,10 @@
     let lastBadgeCanvas = -1;
     let lastBadgeTurn = -1;
     let currentRouteKey = '';
+    let conversationEpoch = 0;
+    let routeIdentity = null;
+    let pendingContinuity = null;
+    let pendingContinuityTimer = null;
     let nextTurnOrder = 0;
     let workTimer = null;
     let discoveryGeneration = 0;
@@ -254,6 +259,11 @@
     let hydrationRestore = null;
     let hydratedRouteKey = '';
     let hydratedTurnCount = -1;
+    let conversationRevision = 0;
+    let hydratedRevision = -1;
+    let hydratedScrollRoot = null;
+    let hydratedHost = null;
+    let hydratedScrollExtent = '';
     let lastHydrationResult = null;
     const pendingProbeRoots = new Set();
     let scrollListening = false;
@@ -455,7 +465,7 @@
     function isConversationRouteCandidate(href = location.href) {
         if (!isPotentialAIModeURL(href)) return false;
         const url = new URL(href, location.href);
-        return !!(getActiveThreadId() || url.searchParams.get('mstk') || url.searchParams.get('mtid')
+        return !!(getActiveThreadId() || url.searchParams.get('mstk') || url.searchParams.get('smstk') || url.searchParams.get('mtid')
             || textCompact(url.searchParams.get('q') || ''));
     }
 
@@ -468,21 +478,153 @@
         return active?.getAttribute('data-thread-id') || '';
     }
 
-    function deriveRouteKey(href = location.href) {
+    function getHostThreadId() {
+        const host = getConversationHost();
+        if (!host) return '';
+        const ids = new Set([...host.querySelectorAll(SELECTORS.threadIdentity)]
+            .map(node => node.getAttribute('data-session-thread-id')).filter(Boolean));
+        return ids.size === 1 ? [...ids][0] : '';
+    }
+
+    function readRouteIdentity(href = location.href) {
         const url = new URL(href, location.href);
-        const threadId = getActiveThreadId();
-        if (threadId) return `thread:${threadId}`;
-        const stateId = url.searchParams.get('mstk') || url.searchParams.get('mtid');
-        if (stateId) return `state:${stateId}`;
         const mode = url.searchParams.get('udm') || 'search';
-        const query = textCompact(url.searchParams.get('q') || '');
-        return `${url.pathname}|${mode}|${query}`;
+        const target = url.pathname === '/search' && mode === '50';
+        const identity = { path: url.pathname, mode, query: textCompact(url.searchParams.get('q') || ''),
+            mtid: target ? url.searchParams.get('mtid') || '' : '',
+            state: target ? url.searchParams.get('mstk') || url.searchParams.get('smstk') || '' : '',
+            thread: target ? getActiveThreadId() : '', session: target ? getHostThreadId() : '' };
+        identity.candidate = target && !!(identity.mtid || identity.thread || identity.query || identity.state);
+        return identity;
+    }
+
+    function rawRouteKey(identity) {
+        // A URL thread ID remains authoritative while a stale sidebar selection lingers.
+        if (identity.mtid) return `mtid:${identity.mtid}`;
+        if (identity.thread) return `thread:${identity.thread}`;
+        return `${identity.path}|${identity.mode}|${identity.query}${identity.state ? `|state:${identity.state}` : ''}`;
+    }
+
+    function sameObservedIdentity(a, b) {
+        return !!a && !!b && a.path === b.path && a.mode === b.mode && a.query === b.query &&
+            a.mtid === b.mtid && a.state === b.state && (!!a.mtid || a.thread === b.thread);
+    }
+
+    function matchesStableIdentity(next) {
+        if (!routeIdentity || !next.candidate) return false;
+        if (next.mtid && routeIdentity.mtid) return next.mtid === routeIdentity.mtid;
+        return !next.mtid && !!next.thread && !!routeIdentity.thread && next.thread === routeIdentity.thread;
+    }
+
+    function conflictsStableIdentity(next) {
+        if (!routeIdentity) return false;
+        const previousThread = routeIdentity.mtid || routeIdentity.session;
+        if (next.mtid && previousThread) return next.mtid !== previousThread;
+        return !next.mtid && !!next.thread && !!routeIdentity.thread && next.thread !== routeIdentity.thread;
+    }
+
+    function acceptRouteIdentity(next) {
+        const previous = routeIdentity;
+        routeIdentity = { observed: next, mtid: next.mtid || routeIdentity?.mtid || '',
+            session: next.session || routeIdentity?.session || '',
+            thread: next.mtid ? routeIdentity?.thread || '' : next.thread || routeIdentity?.thread || '' };
+        // Persist selections under the verified thread before a reload, even
+        // when the open panel retains its original logical ownership key.
+        if (previous && next.mtid && next.mtid !== previous.mtid) canvasRoutePreferences();
+    }
+
+    function deriveRouteKey(href = location.href) {
+        const next = readRouteIdentity(href);
+        if (next.candidate && currentRouteKey && (sameObservedIdentity(next, routeIdentity?.observed) ||
+            matchesStableIdentity(next))) return currentRouteKey;
+        return rawRouteKey(next);
+    }
+
+    function ownedContinuation(host, route = currentRouteKey, requireTrailing = false) {
+        if (!host?.isConnected) return false;
+        let owned = false;
+        let trailing = false;
+        for (const segment of getConversationSegments(host)) {
+            if (!isReviewVisible(segment.root)) continue;
+            const prompt = extractUserText(segment.promptElement || segment.root);
+            if (!prompt) continue;
+            const owner = routeEvidenceOwners.get(segment.root)?.turn;
+            if (owner?.route === route) {
+                const response = segment.responseBlocks.map(getResponseFingerprintText).join('\u241f');
+                if (trailing || owner.fingerprint !== stringHash(`${prompt}\u241f${response}`)) return false;
+                owned = true;
+            } else if (owned) {
+                if (owner && owner.route !== currentRouteKey) return false;
+                trailing = true;
+            } else return false;
+        }
+        return owned && (!requireTrailing || trailing);
+    }
+
+    function clearPendingContinuity() {
+        clearTimeout(pendingContinuityTimer);
+        pendingContinuityTimer = null;
+        pendingContinuity = null;
+    }
+
+    function preservePendingContinuity(next) {
+        const host = getConversationHost();
+        if (!host || !ownedContinuation(host) || (!turnCache.size && !registry.length)) return;
+        clearPendingContinuity();
+        pendingContinuity = { route: currentRouteKey, identity: routeIdentity, host: new WeakRef(host),
+            target: next, turns: new Map(turnCache), fingerprints: new Map(snapshotFingerprints),
+            anonymousIds: anonymousTurnIds, aliases: new Map(anonymousTurnAliases), nextOrder: nextTurnOrder,
+            canvases: [...registry], tagged: taggedIframes, byIframe: canvasByIframe, bySource: canvasBySource };
+        // Expiration discards provisional history; it never authorizes a transfer.
+        pendingContinuityTimer = setTimeout(clearPendingContinuity, 30_000);
+    }
+
+    function restorePendingContinuity(next = readRouteIdentity()) {
+        const prior = pendingContinuity;
+        if (!prior || !sameObservedIdentity(next, prior.target) ||
+            getConversationHost() !== prior.host.deref() || !ownedContinuation(prior.host.deref(), prior.route, true)) return false;
+        const mounted = getConversationSegments();
+        const provisionalRoute = currentRouteKey;
+        const newCanvases = [...registry];
+        resetRouteState(prior.route);
+        routeIdentity = prior.identity;
+        acceptRouteIdentity(next);
+        for (const [id, turn] of prior.turns) turnCache.set(id, turn);
+        for (const [id, fingerprint] of prior.fingerprints) snapshotFingerprints.set(id, fingerprint);
+        anonymousTurnIds = prior.anonymousIds;
+        for (const [id, aliases] of prior.aliases) anonymousTurnAliases.set(id, aliases);
+        nextTurnOrder = prior.nextOrder;
+        registry.push(...prior.canvases);
+        taggedIframes = prior.tagged;
+        canvasByIframe = prior.byIframe;
+        canvasBySource = prior.bySource;
+        for (const segment of mounted) {
+            const owned = routeEvidenceOwners.get(segment.root);
+            if (owned?.turn?.route === provisionalRoute) owned.turn = { ...owned.turn, route: currentRouteKey };
+        }
+        for (const canvas of newCanvases) {
+            if (registry.includes(canvas)) continue;
+            canvas.id = registry.length;
+            registry.push(canvas);
+            if (canvas.iframe) canvasByIframe.set(canvas.iframe, canvas);
+            if (canvas.sourceNode) canvasBySource.set(canvas.sourceNode, canvas);
+            for (const node of [canvas.iframe, canvas.sourceNode]) {
+                const owned = node && routeEvidenceOwners.get(node);
+                if (owned?.canvas?.route === provisionalRoute) owned.canvas = { ...owned.canvas, route: currentRouteKey };
+            }
+        }
+        invalidateHydration();
+        return true;
     }
 
     function getConversationHost() {
         if (!isConversationRouteCandidate()) return null;
-        return document.querySelector(SELECTORS.conversationHost)
-            || document.querySelector(SELECTORS.turnRoot)?.parentElement
+        const hosts = document.querySelectorAll(SELECTORS.conversationHost);
+        // Google can retain the previous host, hidden, beside its replacement.
+        // The normal single-host path needs no visibility/layout reads.
+        if (hosts.length === 1) return hosts[0];
+        if (hosts.length > 1) return [...hosts].find(isReviewVisible) || hosts[0];
+        return document.querySelector(SELECTORS.turnRoot)?.parentElement
             || document.querySelector(SELECTORS.segmentRoot)?.parentElement
             || null;
     }
@@ -1194,10 +1336,32 @@
     }
 
     function canvasRoutePreferences(create = false) {
-        const route = currentRouteKey || deriveRouteKey();
+        const logicalRoute = currentRouteKey || deriveRouteKey();
+        const route = routeIdentity?.mtid ? `mtid:${routeIdentity.mtid}` :
+            routeIdentity?.thread ? `thread:${routeIdentity.thread}` : logicalRoute;
         const key = `${stringHash(route)}-${stringHash(`gce:${route}`)}`;
         const prefs = exportPreferences();
         let entry = prefs.routes.find(item => item.key === key);
+        if (!entry) {
+            // Preserve selections saved before stable thread identity replaced
+            // the per-turn route key, or before this session gained its mtid.
+            // Keep prior records so downgrading remains possible.
+            const url = new URL(location.href);
+            const thread = getActiveThreadId();
+            const state = url.searchParams.get('mstk') || url.searchParams.get('mtid');
+            const legacyRoute = thread ? `thread:${thread}` : state ? `state:${state}` :
+                `${url.pathname}|${url.searchParams.get('udm') || 'search'}|${textCompact(url.searchParams.get('q') || '')}`;
+            const candidates = [logicalRoute];
+            if (deriveRouteKey() === logicalRoute) candidates.push(legacyRoute);
+            const previous = candidates.map(value => `${stringHash(value)}-${stringHash(`gce:${value}`)}`)
+                .filter(value => value !== key).map(value => prefs.routes.find(item => item.key === value)).find(Boolean);
+            if (previous) {
+                entry = { key, all: previous.all, overrides: { ...previous.overrides } };
+                prefs.routes.splice(prefs.routes.indexOf(previous), 1);
+                prefs.routes.push(previous, entry);
+                saveExportPreferences();
+            }
+        }
         if (create) {
             if (entry) prefs.routes.splice(prefs.routes.indexOf(entry), 1);
             else entry = { key, all: true, overrides: Object.create(null) };
@@ -1310,6 +1474,7 @@
         tracker.addRemainingFallbacks();
         const bodyMarkdown = normalizeMarkdown(markdownParts.join('\n\n'));
         if (!bodyMarkdown) return null;
+        invalidateHydration();
         snapshotFingerprints.set(id, fingerprint);
         return {
             id,
@@ -1339,14 +1504,7 @@
         return snapshotConversationSegment(segment, order);
     }
 
-    function captureMountedTurns({ reindex = false, orderStart = 0 } = {}) {
-        const mounted = getConversationSegments();
-        if (recoveryEl || document.getElementById('gce-recovery-overlay')) {
-            for (const segment of mounted) {
-                if (!isReviewVisible(segment.root) && routeEvidenceOwners.get(segment.root)?.turn?.route !== currentRouteKey)
-                    markUnconfirmedReviewRoot(segment);
-            }
-        }
+    function buildTurnIdentities(mounted) {
         const identities = { claimed: new Set(), reserved: new Map(), prompts: new Map() };
         for (const segment of mounted) {
             const known = anonymousTurnIds.get(segment.root);
@@ -1355,6 +1513,18 @@
             identities.prompts.set(segment.root, prompt);
             if (known.prompt === prompt) identities.reserved.set(known.id, segment.root);
         }
+        return identities;
+    }
+
+    function captureMountedTurns({ reindex = false, orderStart = 0 } = {}) {
+        const mounted = getConversationSegments();
+        if (recoveryEl || document.getElementById('gce-recovery-overlay')) {
+            for (const segment of mounted) {
+                if (!isReviewVisible(segment.root) && routeEvidenceOwners.get(segment.root)?.turn?.route !== currentRouteKey)
+                    markUnconfirmedReviewRoot(segment);
+            }
+        }
+        const identities = buildTurnIdentities(mounted);
         let order = reindex ? orderStart : nextTurnOrder;
         let added = 0;
         for (const segment of mounted) {
@@ -1866,11 +2036,26 @@
         routeEvidenceOwners.set(segment.root, owned);
     }
 
+    function hasQuarantinedTurnNodes() {
+        const host = getConversationHost();
+        if (!host) return false;
+        const probe = `${SELECTORS.segmentRoot}, ${SELECTORS.response}, ${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}`;
+        const candidates = host.matches?.(probe) ? [host, ...host.querySelectorAll(probe)] : host.querySelectorAll(probe);
+        for (const root of candidates) {
+            const owner = routeEvidenceOwners.get(root)?.turn;
+            if (owner && owner.route !== currentRouteKey) return true;
+        }
+        return false;
+    }
+
     function refreshVisibleReviewAction() {
         const panel = document.getElementById('gce-overlay');
         if (!panel) return;
         let action = panel.querySelector('#gce-review-visible');
-        if (!visibleReviewSegments().some(item => item.quarantined)) { action?.remove(); return; }
+        if (!hasQuarantinedTurnNodes() || !visibleReviewSegments().some(item => item.quarantined)) {
+            action?.remove();
+            return;
+        }
         if (action) return;
         action = document.createElement('button');
         action.id = 'gce-review-visible';
@@ -1916,7 +2101,7 @@
     }
 
     function ensureRecoveryControl() {
-        if (!visibleReviewSegments().some(item => item.quarantined)) {
+        if (!hasQuarantinedTurnNodes() || !visibleReviewSegments().some(item => item.quarantined)) {
             removeRecoveryUI();
             return false;
         }
@@ -2024,7 +2209,10 @@
         pendingProbeRoots.clear();
     }
 
-    function resetRouteState(routeKey = deriveRouteKey()) {
+    function resetRouteState(routeKey = deriveRouteKey(), { keepPending = false } = {}) {
+        if (!keepPending) clearPendingContinuity();
+        conversationEpoch++;
+        routeIdentity = null;
         debugEvent('route.reset');
         abortHydration();
         stopObserver();
@@ -2076,6 +2264,7 @@
     function reconcileTargetState() {
         if (!isConversationRouteCandidate()) {
             debugEvent('ui.off-target');
+            clearPendingContinuity();
             abortHydration();
             stopObserver();
             registry.length = 0;
@@ -2094,21 +2283,16 @@
             stopCanvasObserver();
             return false;
         }
-        const host = getConversationHost();
-        if (!host) {
-            turnCache.clear();
-            snapshotFingerprints.clear();
-            anonymousTurnIds = new WeakMap();
-            anonymousTurnAliases.clear();
-            if (!document.querySelector(`${SELECTORS.canvasIframe}, ${SELECTORS.modernCanvasSource}`)) {
-                registry.length = 0;
-                taggedIframes = new WeakSet();
-                canvasByIframe = new WeakMap();
-                canvasBySource = new WeakMap();
-                sourceObserver?.disconnect();
-                sourceObserver = null;
-                watchedCanvasSources = new WeakSet();
-            }
+        // A missing/replaced host is a rendering transition, not a conversation switch.
+        // Detached snapshots remain valid until an actual route boundary clears them.
+        // Canvas-only pages still require mounted canvas evidence.
+        if (!getConversationHost() && !turnCache.size &&
+            !document.querySelector(`${SELECTORS.canvasIframe}, ${SELECTORS.modernCanvasSource}`)) {
+            registry.length = 0;
+            taggedIframes = new WeakSet();
+            canvasByIframe = new WeakMap();
+            canvasBySource = new WeakMap();
+            stopCanvasObserver();
         }
         const verified = hasExportableConversation() || registry.length > 0;
         if (!verified) {
@@ -2151,7 +2335,7 @@
                     : mutation.target.parentElement?.closest(SELECTORS.modernCanvasSource);
                 if (source) pendingProbeRoots.add(source);
             }
-            if (pendingProbeRoots.size) scheduleDiscovery(null);
+            if (pendingProbeRoots.size) { invalidateHydration(); scheduleDiscovery(null); }
         });
         sourceObserver.observe(sourceNode, { childList: true, characterData: true, subtree: true });
         watchedCanvasSources.add(sourceNode);
@@ -2189,7 +2373,7 @@
                     }
                 }
             }
-            if (relevant) scheduleDiscovery(null);
+            if (relevant) { invalidateHydration(); scheduleDiscovery(null); }
         });
         canvasObserver.observe(document.documentElement, {
             childList: true, subtree: true,
@@ -2205,6 +2389,7 @@
             reconcileRoute();
             return;
         }
+        if (restorePendingContinuity()) { reconcileRoute(); return; }
         debugEvent('discovery.run');
         debugStats.scheduledWork++;
         // A queued subtree may have been removed/replaced before idle time.
@@ -2223,8 +2408,8 @@
 
     function scheduleDiscovery(root = document.documentElement) {
         if (root) pendingProbeRoots.add(root);
-        clearTimeout(workTimer);
-        const generation = ++discoveryGeneration;
+        if (workTimer !== null) return;
+        const generation = discoveryGeneration;
         const routeKey = currentRouteKey || deriveRouteKey();
         workTimer = setTimeout(() => {
             const idle = window.requestIdleCallback || (callback => setTimeout(callback, 0));
@@ -2235,6 +2420,7 @@
     function startObserver(root) {
         if (!root || observerRoot === root) return;
         stopObserver();
+        invalidateHydration();
         observerRoot = root;
         debugEvent('observer.bind');
         observer = new MutationObserver(mutations => {
@@ -2284,7 +2470,7 @@
                     }
                 }
             }
-            if (relevant) scheduleDiscovery(null);
+            if (relevant) { invalidateHydration(); scheduleDiscovery(null); }
         });
         observer.observe(root, {
             childList: true,
@@ -2296,6 +2482,7 @@
     }
 
     function onPassiveScroll() {
+        if (hydrationPromise) return;
         if (hasExportableConversation()) scheduleDiscovery(getConversationHost() || document.documentElement);
     }
 
@@ -2305,49 +2492,80 @@
         scrollListening = true;
     }
 
-    function reconcileRoute() {
+    function reconcileRoute(navigationKind = 'poll') {
+        const next = readRouteIdentity();
         const hrefChanged = lastLocationHref !== location.href;
-        const routeKey = deriveRouteKey();
-        if (routeKey !== currentRouteKey) {
-            resetRouteState(routeKey);
+        if (!routeIdentity && currentRouteKey === rawRouteKey(next)) acceptRouteIdentity(next);
+        const unchanged = sameObservedIdentity(next, routeIdentity?.observed);
+        const stable = matchesStableIdentity(next);
+        const host = next.candidate ? getConversationHost() : null;
+        const metadata = navigationKind === 'replaceState';
+        const needsProof = metadata && !unchanged && !stable;
+        const upgrade = needsProof && (next.query === routeIdentity?.observed?.query ||
+            (next.mtid && next.mtid === routeIdentity?.session)) && ownedContinuation(host);
+        const weakContinuation = needsProof && !next.mtid && !next.thread && ownedContinuation(host, currentRouteKey, true);
+        const continuation = next.candidate && !conflictsStableIdentity(next) &&
+            (unchanged || stable || upgrade || weakContinuation);
+
+        if (!continuation) {
+            const weakPending = metadata && next.candidate && routeIdentity?.observed?.candidate &&
+                !next.mtid && !next.thread && !routeIdentity.mtid && !routeIdentity.thread &&
+                next.query !== routeIdentity.observed.query;
+            if (weakPending) preservePendingContinuity(next);
+            else clearPendingContinuity();
+            const rawKey = rawRouteKey(next);
+            // A weak metadata alias can return to the original URL through an
+            // explicit navigation. Give that boundary a fresh ownership key.
+            const routeKey = next.candidate && rawKey === currentRouteKey
+                ? `${rawKey}|visit:${conversationEpoch + 1}` : rawKey;
+            resetRouteState(routeKey, { keepPending: weakPending });
+            acceptRouteIdentity(next);
             lastLocationHref = location.href;
-            discoveryDeadline = isConversationRouteCandidate() ? Number.POSITIVE_INFINITY : 0;
-            if (isConversationRouteCandidate()) {
+            discoveryDeadline = next.candidate ? Number.POSITIVE_INFINITY : 0;
+            if (next.candidate) {
                 startObserver(document.documentElement);
                 startCanvasObserver();
                 scheduleDiscovery(document.documentElement);
             }
             return;
         }
+        acceptRouteIdentity(next);
         lastLocationHref = location.href;
-
-        if (!isConversationRouteCandidate()) {
-            reconcileTargetState();
-            stopObserver();
-            stopCanvasObserver();
-            return;
-        }
-
+        restorePendingContinuity(next);
         scanCanvases(document);
         if (getConversationHost()) captureMountedTurns();
         reconcileTargetState();
-
-        const host = getConversationHost();
+        const currentHost = getConversationHost();
         startCanvasObserver();
-        if (host) startObserver(host);
-        else if (isConversationRouteCandidate() || registry.length || Date.now() < discoveryDeadline) {
-            startObserver(document.documentElement);
-        } else if (hrefChanged || Date.now() >= discoveryDeadline) {
-            stopObserver();
-        }
+        if (currentHost) startObserver(currentHost);
+        else if (next.candidate || registry.length || Date.now() < discoveryDeadline) startObserver(document.documentElement);
+        else if (hrefChanged || Date.now() >= discoveryDeadline) stopObserver();
     }
 
-    function getScrollContainer() {
+    function invalidateHydration() {
+        conversationRevision++;
+        lastHydrationResult = null;
+    }
+
+    function getScrollContainer(segments = null) {
         const host = getConversationHost();
-        for (let node = host; node && node !== document.body; node = node.parentElement) {
-            const style = getComputedStyle(node);
-            if (/(auto|scroll)/.test(style.overflowY) && node.scrollHeight > node.clientHeight + 20) return node;
+        const roots = (segments || getConversationSegments(host)).map(segment => segment.root);
+        const candidates = new Map();
+        const checked = new Set();
+        // The viewport can be inside the host. Walk turn ancestors as well as
+        // host ancestors, without searching every element on the page.
+        for (const root of roots.length ? roots : [host]) {
+            for (let node = root; node && node !== document.body; node = node.parentElement) {
+                if (checked.has(node)) continue;
+                checked.add(node);
+                if (node.scrollHeight <= node.clientHeight + 20) continue;
+                if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY)) continue;
+                candidates.set(node, roots.filter(turn => node.contains(turn)).length);
+            }
         }
+        // Prefer the innermost viewport covering the most mounted turns.
+        const best = [...candidates].sort((a, b) => b[1] - a[1])[0];
+        if (best) return best[0];
         return document.scrollingElement || document.documentElement;
     }
 
@@ -2360,109 +2578,218 @@
     }
 
     function getScrollPosition(container) {
-        return container === document.scrollingElement || container === document.documentElement || container === document.body
-            ? window.scrollY : container.scrollTop;
+        return container.scrollTop || (container === document.scrollingElement ||
+            container === document.documentElement || container === document.body ? window.scrollY : 0);
     }
 
-    function waitForMutationQuiet(root, signal, quietMs = 180, maxMs = 900) {
+    function waitForMutationQuiet(root, signal, quietMs = 120, maxMs = 500) {
         return new Promise(resolve => {
-            if (signal.aborted) return resolve();
+            if (signal.aborted) return resolve(false);
             let quietTimer;
-            const finish = () => {
+            let finished = false;
+            const finish = (quiet = false) => {
+                if (finished) return;
+                finished = true;
                 clearTimeout(quietTimer);
                 clearTimeout(maxTimer);
                 quietObserver.disconnect();
-                resolve();
+                signal.removeEventListener('abort', abort);
+                resolve(quiet);
             };
+            const abort = () => finish(false);
             const reset = () => {
                 clearTimeout(quietTimer);
-                quietTimer = setTimeout(finish, quietMs);
+                quietTimer = setTimeout(() => finish(true), quietMs);
             };
             const quietObserver = new MutationObserver(reset);
-            quietObserver.observe(root || document.documentElement, { childList: true, subtree: true });
-            const maxTimer = setTimeout(finish, maxMs);
-            signal.addEventListener('abort', finish, { once: true });
+            quietObserver.observe(root || document.documentElement, {
+                childList: true, characterData: true, subtree: true,
+                attributes: true, attributeFilter: ['datetime', 'hidden', 'aria-hidden']
+            });
+            const maxTimer = setTimeout(() => finish(false), maxMs);
+            signal.addEventListener('abort', abort, { once: true });
             reset();
         });
     }
 
-    function captureHydrationBatch(seen, orderRef) {
+    function captureHydrationBatch(seen, mounted = getConversationSegments()) {
         let added = 0;
-        for (const segment of getConversationSegments()) {
-            const provisional = snapshotConversationSegment(segment, orderRef.value);
+        const identities = buildTurnIdentities(mounted);
+        for (const segment of mounted) {
+            const provisional = snapshotConversationSegment(segment, nextTurnOrder, identities);
             if (!provisional) continue;
-            if (!seen.has(provisional.id)) {
-                seen.add(provisional.id);
-                provisional.order = orderRef.value++;
-            } else {
-                provisional.order = turnCache.get(provisional.id)?.order ?? provisional.order;
-            }
-            if (!turnCache.has(provisional.id)) added++;
+            seen.add(provisional.id);
+            const prior = turnCache.get(provisional.id);
+            provisional.order = prior?.order ?? nextTurnOrder++;
+            if (!prior) added++;
             turnCache.set(provisional.id, provisional);
         }
-        nextTurnOrder = Math.max(nextTurnOrder, orderRef.value);
         return added;
+    }
+
+    function orderHydratedTurns(seen) {
+        // A new sweep can discover an earlier turn after a later one was
+        // cached. Use traversal order, retaining unmounted cached history
+        // beside its preceding observed anchor instead of dropping it.
+        const unmounted = new Map();
+        let anchor = null;
+        for (const turn of getCachedTurns()) {
+            if (seen.has(turn.id)) anchor = turn.id;
+            else {
+                if (!unmounted.has(anchor)) unmounted.set(anchor, []);
+                unmounted.get(anchor).push(turn);
+            }
+        }
+        const ordered = [...(unmounted.get(null) || [])];
+        for (const id of seen) {
+            const turn = turnCache.get(id);
+            if (turn) ordered.push(turn, ...(unmounted.get(id) || []));
+        }
+        ordered.forEach((turn, index) => { turn.order = index; });
+        nextTurnOrder = ordered.length;
     }
 
     async function hydrateConversation(onProgress) {
         if (hydrationPromise) return hydrationPromise;
-        if (hydratedRouteKey === currentRouteKey && hydratedTurnCount === turnCache.size && lastHydrationResult) {
+        const route = currentRouteKey || deriveRouteKey();
+        const epoch = conversationEpoch;
+        const isCurrent = () => conversationEpoch === epoch &&
+            (currentRouteKey || deriveRouteKey()) === route && deriveRouteKey() === route &&
+            isConversationRouteCandidate();
+        if (!isCurrent()) return { partial: true, turns: turnCache.size, reason: 'navigation' };
+        // Refresh mounted responses/dates before considering a previous sweep.
+        captureMountedTurns();
+        const host = getConversationHost();
+        const segments = host ? getConversationSegments(host) : [];
+        if (!host || !segments.length)
+            return { partial: turnCache.size > 0, turns: turnCache.size, reason: 'unmounted' };
+        let container = getScrollContainer(segments);
+        const extent = () => `${container.scrollHeight}:${container.clientHeight || window.innerHeight || 600}`;
+        if (hydratedRouteKey === route && hydratedTurnCount === turnCache.size &&
+            hydratedRevision === conversationRevision && hydratedScrollRoot?.deref() === container &&
+            hydratedHost?.deref() === host &&
+            hydratedScrollExtent === extent() && lastHydrationResult && !lastHydrationResult.partial) {
             onProgress?.({ turns: turnCache.size, steps: 0, added: 0 });
             return lastHydrationResult;
         }
-        const host = getConversationHost();
-        if (!host || !getConversationSegments(host).length) return { partial: false, turns: turnCache.size };
 
         const controller = new AbortController();
         hydrationController = controller;
         const { signal } = controller;
         hydrationPromise = (async () => {
-            const container = getScrollContainer();
             const savedTop = getScrollPosition(container);
+            const savedPositions = new Map([[container, savedTop]]);
             let restored = false;
-            hydrationRestore = () => {
+            const restore = () => {
                 if (restored) return;
                 restored = true;
-                setScrollPosition(container, savedTop);
+                if (!isCurrent()) return;
+                for (const [viewport, position] of [...savedPositions].reverse()) {
+                    if (viewport.isConnected && getScrollPosition(viewport) !== position)
+                        setScrollPosition(viewport, position);
+                }
             };
+            hydrationRestore = restore;
             const started = Date.now();
             const seen = new Set();
-            const orderRef = { value: 0 };
+            let traversedHost = host;
             let stableBottom = 0;
             let lastCount = -1;
+            let lastExtent = '';
             let steps = 0;
+            let viewportChanges = 0;
             let partial = false;
+            let reason = '';
+            let capturedTurns = turnCache.size;
             try {
-                setScrollPosition(container, 0);
-                await waitForMutationQuiet(host, signal);
-                while (!signal.aborted) {
-                    const added = captureHydrationBatch(seen, orderRef);
+                if (savedTop !== 0) setScrollPosition(container, 0);
+                let quiet = await waitForMutationQuiet(host, signal);
+                while (!signal.aborted && isCurrent()) {
+                    const activeHost = getConversationHost();
+                    const mounted = activeHost ? getConversationSegments(activeHost) : [];
+                    if (!activeHost || !mounted.length) {
+                        partial = true;
+                        reason = 'unmounted';
+                        break;
+                    }
+                    const activeViewport = getScrollContainer(mounted);
+                    if (activeViewport !== container || activeHost !== traversedHost) {
+                        if (++viewportChanges > 4 || Date.now() - started >= 30000) {
+                            partial = true;
+                            reason = 'viewport';
+                            break;
+                        }
+                        orderHydratedTurns(seen);
+                        seen.clear();
+                        traversedHost = activeHost;
+                        container = activeViewport;
+                        if (!savedPositions.has(container)) savedPositions.set(container, getScrollPosition(container));
+                        stableBottom = 0;
+                        lastCount = -1;
+                        lastExtent = '';
+                        if (getScrollPosition(container) !== 0) setScrollPosition(container, 0);
+                        quiet = await waitForMutationQuiet(activeHost, signal);
+                        continue;
+                    }
+                    const added = captureHydrationBatch(seen, mounted);
                     reconcileTargetState();
+                    capturedTurns = turnCache.size;
                     onProgress?.({ turns: turnCache.size, steps, added });
+                    if (!isCurrent()) break;
+                    // A progress render can coincide with a host/viewport
+                    // remount, including the final stable-bottom callback.
+                    if (getConversationHost() !== traversedHost || getScrollContainer() !== container) continue;
                     const viewport = Math.max(container.clientHeight || window.innerHeight || 600, 200);
                     const maxTop = Math.max(0, container.scrollHeight - viewport);
                     const top = getScrollPosition(container);
                     const atBottom = top >= maxTop - 4;
-                    if (atBottom && turnCache.size === lastCount && added === 0) stableBottom++;
+                    const currentExtent = extent();
+                    if (atBottom && turnCache.size === lastCount && added === 0 && currentExtent === lastExtent) stableBottom++;
                     else if (atBottom) stableBottom = 1;
                     else stableBottom = 0;
                     lastCount = turnCache.size;
-                    if (stableBottom >= 2) break;
-                    if (++steps >= 200 || Date.now() - started >= 30000) {
-                        partial = true;
+                    lastExtent = currentExtent;
+                    if (stableBottom >= 2) {
+                        partial = !quiet;
+                        if (partial) reason = 'streaming';
                         break;
                     }
-                    setScrollPosition(container, Math.min(maxTop, top + Math.max(1, Math.floor(viewport * 0.75))));
-                    await waitForMutationQuiet(host, signal);
+                    if (++steps >= 200 || Date.now() - started >= 30000) {
+                        partial = true;
+                        reason = 'limit';
+                        break;
+                    }
+                    const nextTop = Math.min(maxTop, top + Math.max(1, Math.floor(viewport * 0.75)));
+                    if (nextTop !== top) setScrollPosition(container, nextTop);
+                    quiet = await waitForMutationQuiet(getConversationHost() || host, signal);
                 }
             } finally {
-                hydrationRestore?.();
-                hydrationRestore = null;
+                if (isCurrent()) orderHydratedTurns(seen);
+                restore();
+                // A cancelled older operation must never restore/clear a newer one.
+                if (hydrationRestore === restore) hydrationRestore = null;
             }
-            const result = { partial: partial || signal.aborted, turns: turnCache.size };
-            if (!signal.aborted) {
-                hydratedRouteKey = currentRouteKey;
+            // Drain our restoration mutations before memoizing; their callbacks
+            // must not make an unchanged second export repeat the entire sweep.
+            await Promise.resolve();
+            if (!signal.aborted && isCurrent()) {
+                captureMountedTurns();
+                capturedTurns = turnCache.size;
+                if (getConversationHost() !== traversedHost || getScrollContainer() !== container) {
+                    partial = true;
+                    reason = 'viewport';
+                }
+            }
+            const cancelled = signal.aborted || !isCurrent();
+            const result = { partial: partial || cancelled, turns: capturedTurns,
+                ...(reason || cancelled ? { reason: cancelled ? 'navigation' : reason } : {}) };
+            if (!cancelled && !result.partial) {
+                hydratedRouteKey = route;
                 hydratedTurnCount = turnCache.size;
+                hydratedRevision = conversationRevision;
+                hydratedScrollRoot = new WeakRef(container);
+                hydratedHost = new WeakRef(traversedHost);
+                hydratedScrollExtent = extent();
                 lastHydrationResult = result;
             }
             return result;
@@ -2876,6 +3203,12 @@
         const ov = document.createElement('div');
         ov.id = 'gce-overlay';
         ov.className = 'gce-ov';
+        const panelEpoch = conversationEpoch;
+        const panelRoute = currentRouteKey || deriveRouteKey();
+        const sameConversation = () => conversationEpoch === panelEpoch &&
+            (currentRouteKey || deriveRouteKey()) === panelRoute && deriveRouteKey() === panelRoute &&
+            isConversationRouteCandidate();
+        const panelActive = () => ov.isConnected && sameConversation();
 
         const now = new Date();
         const exportDate = now.toLocaleDateString('en-US', {
@@ -2973,6 +3306,16 @@
         ov.querySelector('.gce-x').onclick = closePanel;
 
         let hydrationResult = { partial: false, turns: turnCache.size };
+        let hydrationFinished = false;
+        let exporting = false;
+        const hydrationStatus = result => {
+            if (!result.partial) return `Hydration complete: ${result.turns} segment${result.turns === 1 ? '' : 's'} ready.`;
+            const detail = result.reason === 'streaming' ? 'The response is still updating' :
+                result.reason === 'unmounted' ? 'The conversation is temporarily not mounted' :
+                result.reason === 'viewport' ? 'The conversation viewport changed during loading' :
+                result.reason === 'navigation' ? 'Hydration was interrupted' : 'Hydration reached its safety limit';
+            return `${detail}; ${result.turns} cached segments are available as a partial snapshot.`;
+        };
         const updateConversationPanel = (status, { renderPreview = false } = {}) => {
             const currentTurns = getCachedTurns();
             const summary = summarizeConversation(currentTurns);
@@ -2998,7 +3341,8 @@
             renderedEl.innerHTML = renderMarkdownPreview(md);
             const previewMeta = ov.querySelector('#gce-preview-meta');
             if (previewMeta) {
-                const hydrationLabel = hydrationResult.partial ? 'partial hydration' : 'hydration complete';
+                const hydrationLabel = !hydrationFinished ? 'loading history' :
+                    hydrationResult.partial ? 'partial hydration' : 'hydration complete';
                 previewMeta.textContent = `${md.length.toLocaleString()} characters · ` +
                     `${summary.segmentCount} segment${summary.segmentCount === 1 ? '' : 's'} · ` +
                     `${summary.promptCount} prompt${summary.promptCount === 1 ? '' : 's'} · ` +
@@ -3008,19 +3352,19 @@
         };
 
         if (hasConv) {
-            const idle = window.requestIdleCallback || (cb => setTimeout(cb, 0));
-            idle(() => updateConversationPanel('Hydrating the thread to find virtualized segments…'));
+            // Show the verified cache immediately while older virtualized turns load.
+            updateConversationPanel('Loading earlier segments…', { renderPreview: true });
             hydrateConversation(progress => {
-                if (document.body.contains(ov)) {
+                if (panelActive()) {
                     updateConversationPanel(`Hydrating… ${progress.turns} segment${progress.turns === 1 ? '' : 's'} cached`);
                 }
             }).then(result => {
                 hydrationResult = result;
-                if (!document.body.contains(ov)) return;
-                updateConversationPanel(result.partial
-                    ? `Hydration reached its safety limit; ${result.turns} cached segments will be exported as a partial result.`
-                    : `Hydration complete: ${result.turns} segment${result.turns === 1 ? '' : 's'} ready.`,
-                { renderPreview: true });
+                hydrationFinished = true;
+                if (!panelActive()) return;
+                updateConversationPanel(hydrationStatus(result), { renderPreview: true });
+            }).catch(() => {
+                if (panelActive()) updateConversationPanel('History loading could not finish. Close and reopen the exporter to retry.');
             });
         }
 
@@ -3087,80 +3431,94 @@
         }
 
         async function runExport(mode) {
+            if (exporting || !panelActive()) return;
+            exporting = true;
             const exportButton = ov.querySelector('#gce-export-all');
             if (exportButton) exportButton.disabled = true;
-            const srcURL = ov.querySelector('#gce-url')?.value || location.href;
-            const jobs = [];
+            try {
+                let srcURL = location.href;
+                const jobs = [];
 
-            const wantConv = (mode === 'all' || mode === 'conv') && hasExportableConversation() &&
-                (mode !== 'all' || ov.querySelector('#gce-inc-conv')?.checked !== false);
-            if (wantConv) {
-                hydrationResult = await hydrateConversation(progress => {
-                    if (document.body.contains(ov)) {
-                        updateConversationPanel(`Hydrating… ${progress.turns} segment${progress.turns === 1 ? '' : 's'} cached`);
-                    }
-                });
-                const title = ov.querySelector('#gce-thread-title')?.value.trim() || threadTitle;
-                const md = buildConversationMarkdown({
-                    turns: getCachedTurns(),
-                    title,
-                    frontmatter: ov.querySelector('#gce-md-fm')?.checked !== false,
-                    turnDates: ov.querySelector('#gce-md-dates')?.checked !== false,
-                    srcURL
-                });
-                if (md) {
-                    let fname = ov.querySelector('#gce-md-name')?.value.trim() || makeMarkdownFilename(title);
-                    if (!fname.endsWith('.md')) fname += '.md';
-                    jobs.push({ type: 'md', content: md, filename: fname });
-                }
-            }
-
-            const wantCanvas = (mode === 'all' || mode === 'canvas') && registry.length > 0;
-            if (wantCanvas) {
-                const isDark = ov.querySelector('#gce-dark')?.checked !== false;
-                const fullVP = ov.querySelector('#gce-full')?.checked !== false;
-                const meta = ov.querySelector('#gce-html-meta')?.checked !== false;
-                ov.querySelectorAll('.gce-canvas-card').forEach(card => {
-                    const cb = card.querySelector('.gce-canvas-cb');
-                    if (cb && !cb.checked) return;
-                    const idx = parseInt(card.dataset.idx);
-                    const fname = card.querySelector('.gce-canvas-name')?.value.trim() || 'export';
-                    jobs.push({
-                        type: 'html',
-                        canvas: registry[idx],
-                        filename: fname.endsWith('.html') ? fname : fname + '.html',
-                        opts: { title: registry[idx].title, isDark, fullVP, meta, srcURL }
+                const wantConv = (mode === 'all' || mode === 'conv') && hasExportableConversation() &&
+                    (mode !== 'all' || ov.querySelector('#gce-inc-conv')?.checked !== false);
+                if (wantConv) {
+                    hydrationResult = await hydrateConversation(progress => {
+                        if (panelActive()) {
+                            updateConversationPanel(`Hydrating… ${progress.turns} segment${progress.turns === 1 ? '' : 's'} cached`);
+                        }
                     });
-                });
-            }
-
-            if (!jobs.length) {
-                if (exportButton) exportButton.disabled = false;
-                showToast('Nothing selected to export.', true);
-                return;
-            }
-
-            dedupeExportFilenames(jobs);
-            abortHydration();
-            ov.remove();
-            let mdCount = 0, htmlCount = 0;
-            for (let i = 0; i < jobs.length; i++) {
-                const job = jobs[i];
-                if (job.type === 'md') {
-                    downloadBlob(job.content, job.filename, 'text/markdown');
-                    mdCount++;
-                } else {
-                    const html = buildCanvasExportHTML(job.canvas, job.opts);
-                    if (html) { downloadBlob(html, job.filename, 'text/html'); htmlCount++; }
+                    if (!panelActive()) return;
+                    hydrationFinished = true;
+                    srcURL = location.href;
+                    captureMountedTurns();
+                    const title = ov.querySelector('#gce-thread-title')?.value.trim() || threadTitle;
+                    const md = buildConversationMarkdown({
+                        turns: getCachedTurns(),
+                        title,
+                        frontmatter: ov.querySelector('#gce-md-fm')?.checked !== false,
+                        turnDates: ov.querySelector('#gce-md-dates')?.checked !== false,
+                        srcURL
+                    });
+                    if (md) {
+                        let fname = ov.querySelector('#gce-md-name')?.value.trim() || makeMarkdownFilename(title);
+                        if (!fname.endsWith('.md')) fname += '.md';
+                        jobs.push({ type: 'md', content: md, filename: fname });
+                    }
                 }
-                if (i < jobs.length - 1) await new Promise(r => setTimeout(r, 500));
-            }
 
-            const parts = [];
-            if (mdCount) parts.push('conversation');
-            if (htmlCount) parts.push(`${htmlCount} canvas${htmlCount !== 1 ? 'es' : ''}`);
-            const partial = mdCount && hydrationResult.partial ? ' (partial hydration)' : '';
-            showToast(`Exported ${parts.join(' + ')} successfully${partial}.`);
+                const wantCanvas = (mode === 'all' || mode === 'canvas') && registry.length > 0;
+                if (wantCanvas) {
+                    const isDark = ov.querySelector('#gce-dark')?.checked !== false;
+                    const fullVP = ov.querySelector('#gce-full')?.checked !== false;
+                    const meta = ov.querySelector('#gce-html-meta')?.checked !== false;
+                    ov.querySelectorAll('.gce-canvas-card').forEach(card => {
+                        const cb = card.querySelector('.gce-canvas-cb');
+                        if (cb && !cb.checked) return;
+                        const idx = parseInt(card.dataset.idx);
+                        const fname = card.querySelector('.gce-canvas-name')?.value.trim() || 'export';
+                        jobs.push({
+                            type: 'html',
+                            canvas: registry[idx],
+                            filename: fname.endsWith('.html') ? fname : fname + '.html',
+                            opts: { title: registry[idx].title, isDark, fullVP, meta, srcURL }
+                        });
+                    });
+                }
+
+                if (!jobs.length) {
+                    showToast('Nothing selected to export.', true);
+                    return;
+                }
+
+                if (!panelActive()) return;
+                dedupeExportFilenames(jobs);
+                abortHydration();
+                ov.remove();
+                let mdCount = 0, htmlCount = 0;
+                for (let i = 0; i < jobs.length; i++) {
+                    if (!sameConversation()) return;
+                    const job = jobs[i];
+                    if (job.type === 'md') {
+                        downloadBlob(job.content, job.filename, 'text/markdown');
+                        mdCount++;
+                    } else {
+                        const html = buildCanvasExportHTML(job.canvas, job.opts);
+                        if (html) { downloadBlob(html, job.filename, 'text/html'); htmlCount++; }
+                    }
+                    if (i < jobs.length - 1) await new Promise(r => setTimeout(r, 500));
+                }
+
+                const parts = [];
+                if (mdCount) parts.push('conversation');
+                if (htmlCount) parts.push(`${htmlCount} canvas${htmlCount !== 1 ? 'es' : ''}`);
+                const partial = mdCount && hydrationResult.partial ? ' (partial hydration)' : '';
+                showToast(`Exported ${parts.join(' + ')} successfully${partial}.`);
+            } catch (_) {
+                if (panelActive()) showToast('Export could not finish. Close and reopen the exporter to retry.', true);
+            } finally {
+                exporting = false;
+                if (exportButton) exportButton.disabled = false;
+            }
         }
 
         ov.querySelector('#gce-export-all')?.addEventListener('click', () => runExport('all'));
@@ -3494,8 +3852,8 @@
         return;
     }
 
-    function scheduleRouteReconcile() {
-        setTimeout(reconcileRoute, 0);
+    function scheduleRouteReconcile(kind = 'poll') {
+        setTimeout(() => reconcileRoute(kind), 0);
     }
 
     function initializeTopPage() {
@@ -3503,17 +3861,18 @@
             const original = history[method];
             history[method] = function (...args) {
                 const result = original.apply(this, args);
-                scheduleRouteReconcile();
+                scheduleRouteReconcile(method);
                 return result;
             };
         }
-        window.addEventListener('popstate', scheduleRouteReconcile);
+        window.addEventListener('popstate', () => scheduleRouteReconcile('popstate'));
         window.addEventListener('pageshow', event => {
             if (event.persisted) scheduleRouteReconcile();
         });
         installScrollListener();
 
-        currentRouteKey = deriveRouteKey();
+        currentRouteKey = rawRouteKey(readRouteIdentity());
+        acceptRouteIdentity(readRouteIdentity());
         discoveryDeadline = isConversationRouteCandidate() ? Number.POSITIVE_INFINITY : 0;
         reconcileRoute();
         routeTimer = setInterval(() => {
@@ -3521,10 +3880,9 @@
             if (routeChanged) {
                 discoveryDeadline = isConversationRouteCandidate() ? Number.POSITIVE_INFINITY : 0;
                 reconcileRoute();
-            } else if (observerRoot && observerRoot !== document.documentElement && !observerRoot.isConnected) {
-                // A reopened thread can replace the complete host before this tick.
-                // Clear detached snapshots, then scan the replacement immediately.
-                resetRouteState(currentRouteKey);
+            } else if (observerRoot && observerRoot !== document.documentElement && observerRoot !== getConversationHost()) {
+                // Rebind the visible host without erasing detached turns or UI.
+                invalidateHydration();
                 reconcileRoute();
             } else if ((fabEl && (!fabEl.isConnected || !document.getElementById('gce-styles'))) ||
                 (recoveryEl && (!recoveryEl.isConnected || !document.getElementById('gce-styles')))) {

@@ -1,0 +1,25 @@
+{
+  "verificationType": "synthetic JSDOM behavioral and operation-count audit",
+  "liveGoogleVerified": false,
+  "browserVerified": false,
+  "generatedAtUTC": "2026-12-07T01:25:30.021Z",
+  "source": {
+    "ref": "feee6b70135611123fa7566ce4dd9117b2e9c621",
+    "version": "5.0.12",
+    "sha256": "859f1227667b1798aa5daf0fd9179df1b8b76af1de5811c43e0c0f57df8bf543"
+  },
+  "changingHostWithinViewport": {
+    "hydration": {
+      "partial": false,
+      "turns": 2
+    },
+    "hostChanged": true,
+    "viewportScrollWrites": 5,
+    "restoredTop": 600,
+    "cachedPrompts": [
+      "first prompt",
+      "last prompt"
+    ]
+  },
+  "assessment": "Released source misses the middle turn after the host changes at the bottom while the scrolling viewport stays the same."
+}

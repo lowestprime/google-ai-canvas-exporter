@@ -79,9 +79,13 @@ function check(name, callback) {
 async function waitForUI(predicate, arg) {
   await page.waitForFunction(predicate, arg, { timeout: 7000 });
 }
+async function waitForPreviewReady() {
+  await waitForUI(() => document.querySelector('#gce-md-preview')?.value.includes('You said:') &&
+    /hydration complete|partial hydration/.test(document.getElementById('gce-preview-meta')?.textContent || ''));
+}
 async function openPanel() {
   await page.locator('.gce-fab').click();
-  await waitForUI(() => document.querySelector('#gce-md-preview')?.value.includes('You said:'));
+  await waitForPreviewReady();
   return page.locator('#gce-md-preview').inputValue();
 }
 async function closePanel() {
@@ -199,9 +203,12 @@ try {
   check('production Markdown download equals the visible preview', () => assert.equal(downloadedMarkdown, markdown));
   check('download receives a Markdown filename', () => assert.match(download.suggestedFilename(), /\.md$/));
 
-  activeStep = 'replacement host populated before insertion';
+  activeStep = 'different-thread replacement host populated before insertion';
   await page.evaluate(html => {
     window.fixturePreviousFAB = document.querySelector('.gce-fab');
+    // This fixture represents a different conversation. Same-thread host remounts
+    // retain virtualized history and are covered by browser-active-followup.mjs.
+    history.pushState({}, '', '/search?udm=50&q=gce-reopened-fixture&mtid=fixture-reopened-thread&mstk=reopened-token');
     const replacement = document.createElement('main');
     replacement.setAttribute('jsname', 'coFSxe');
     replacement.innerHTML = html;
@@ -213,10 +220,10 @@ try {
     return !!fab?.isConnected && fab !== window.fixturePreviousFAB;
   });
   const replacementBadge = await page.locator('.gce-fab-badge').innerText();
-  check('already-populated replacement host recovers without another reply', () => assert.equal(replacementBadge, '1'));
+  check('already-populated different-thread host activates without another reply', () => assert.equal(replacementBadge, '1'));
   markdown = await openPanel();
   check('replacement conversation is exportable', () => assert.ok(markdown.includes(replacementPrompt)));
-  check('detached host cache cannot leak prior prompts', () => {
+  check('actual thread navigation cannot leak prior prompts', () => {
     assert.ok(!markdown.includes(authoredPrompt));
     assert.ok(!markdown.includes(localizedPrompt));
     assert.equal((markdown.match(/You said:/g) || []).length, 1);
@@ -313,6 +320,7 @@ try {
   check('fresh review excludes the mounted hidden turn', () => assert.ok(!reviewMarkdown.includes(hiddenPrompt)));
   await page.locator('#gce-review-confirm').click();
   await waitForUI(prompt => document.querySelector('#gce-md-preview')?.value.includes(prompt), recoveryPrompt);
+  await waitForPreviewReady();
   await page.waitForTimeout(900);
   await page.locator('#gce-refresh-preview').click();
   markdown = await page.locator('#gce-md-preview').inputValue();

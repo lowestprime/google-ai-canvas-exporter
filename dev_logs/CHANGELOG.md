@@ -1,10 +1,24 @@
 ---
-title: "Google AI Canvas Exporter – Changelog and Version History v1.0.0–5.0.12"
+title: "Google AI Canvas Exporter – Changelog and Version History v1.0.0–5.0.13"
 date: 2026-12-06
 source: https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter
 ---
 
 # Changelog
+
+## Version 5.0.13
+2026-12-06
+
+The [December 6 follow-up](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322#comment-678273) reports a disappearing/flickering button during active conversations, exports retaining only the last turn until reload, and slower hydration. Timestamps are reported correct.
+
+- Distinguish conversation identity from changing turn metadata. Prioritizing the URL's thread identity prevents a changing `mstk` turn token from resetting the same conversation. Retain confirmed in-place continuation and same-thread host-remount history while preserving stale-content isolation on real or unresolved navigation.
+- Select the viewport containing conversation turns, including scrollable descendants, and rebind safely if it or its conversation host changes during the sweep. Merge restarted traversal order with retained unmounted history. Restore connected viewport positions; repeated replacements return a partial result. Refresh mounted content and metadata before reusing a completed sweep. Use the same anonymous identity reservations for ordinary and hydration capture so equal turns remain distinct.
+- Skip full visible-review extraction when no quarantined roots exist, suppress redundant hydration-scroll discovery, and retain explicit partial outcomes when loading or navigation prevents completion.
+- Preserve v5.0.12 canvas deselections across the route-identity upgrade and later turn-token changes, using settings generated through the released panel as a golden fixture. Choices made before or after a verified weak-to-stable identity promotion also survive reload without changing active conversation ownership. Preserve the prior prompt/date, code/citation, canvas and default-off private diagnostics behavior. No production dependency, new grant, diagnostic storage or upload is introduced.
+
+**Validation:** **162/162 Node/JSDOM tests** and **3/3 archived captures** pass, including six viewport/host-refresh cases and five preference-upgrade/promotion cases. [GitHub Actions](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/47729292637) passes both production-initialization Chromium runners: **38/38 December assertions** and **17/17 active-conversation assertions**, Chromium **151.0.7922.34**, with no page/console errors and no intercepted requests continued to the network. [PR #6](https://github.com/lowestprime/google-ai-canvas-exporter/pull/6) contains the repair. Exact source hashes, the independent operation-count audit and archived identity evidence are recorded in [the validation report](manual_validation_v5.0.13.md). The earlier counts below remain historical v5.0.12 results. Authenticated Google and Chrome/Firefox userscript-manager replay remain unperformed. See [the execution plan](execplan_v5.0.13_active_conversation_regressions.md).
+
+---
 
 ## Version 5.0.12
 2026-12-06
