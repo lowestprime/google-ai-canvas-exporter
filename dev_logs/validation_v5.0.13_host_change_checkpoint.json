@@ -1,0 +1,23 @@
+{
+  "verificationType": "synthetic JSDOM hydration review checkpoint",
+  "liveGoogleVerified": false,
+  "browserVerified": false,
+  "source": {
+    "version": "5.0.13 in-progress",
+    "sha256": "56deccb6ff4b56aeb281dd15f5a1b2bb242861fd12980520be174097980afec0"
+  },
+  "fixture": "An outer scrolling viewport (400/1000) contains a host with the first turn. The first hydration progress callback replaces that host with a new host containing a nested viewport (400/2000, top1600). The nested viewport initially contains the last turn and reveals a middle turn when scrolled to0. The old outer viewport stays connected.",
+  "observed": {
+    "result": {
+      "partial": false,
+      "turns": 2
+    },
+    "innerViewportScrollWrites": 0,
+    "cachedPrompts": [
+      "first prompt",
+      "last prompt"
+    ]
+  },
+  "assessment": "False completion: the new viewport was not traversed and the middle fixture turn was missed. This checkpoint must not be described as a final passing result.",
+  "requiredBoundary": "A host or actual viewport replacement must invalidate the current sweep, return an honest partial result or restart safely; completion must not be memoized for the obsolete viewport."
+}

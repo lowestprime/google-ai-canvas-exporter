@@ -1,6 +1,6 @@
 # Google AI Canvas Exporter
 
-Export Google Search AI Mode conversations as Markdown and verified inline, side-panel, or legacy canvases as HTML. Version 5.0.12 repairs headingless prompt extraction, duplicate turn dates, and conversation reopening, with an explicit review path when navigation leaves message ownership uncertain. It retains v5.0.11's export preferences: it remembers general export checkboxes across sessions when site storage is available, keeps canvas selections specific to each thread, and numbers unnamed inline canvases by page order when available. Conversation exports retain headings, citations, and balanced code fences; long first-prompt filenames are shortened automatically.
+Export Google Search AI Mode conversations as Markdown and verified inline, side-panel, or legacy canvases as HTML. Version 5.0.13 repairs active-conversation button/cache loss and history hydration while retaining v5.0.12's prompt and turn-date fixes. General export choices are remembered when site storage is available, canvas selections stay specific to each thread, and unnamed inline canvases use page order when available. Conversation exports preserve headings, citations and balanced code fences; long first-prompt filenames are shortened automatically.
 
 The userscript is deliberately fail-closed. It may be installed on broad `google.com/search` URL patterns for userscript-manager compatibility, but it creates no FAB, badge, panel, styles, export action, or long-running observer on an ordinary Search page. Empty AI Mode home also remains inactive. Normal export UI appears only on an AI Mode route after a complete prompt/response turn or a successfully extracted canvas is verified. If navigation leaves otherwise complete visible messages uncertain, a separate review control requires confirmation before enabling their export. A visible sandbox iframe alone is not counted as an exportable canvas.
 
@@ -34,7 +34,7 @@ For older canvases, the parent-page branch extracts WidgetHelpers HTML from adja
 ### Detection
 
 1. A strict runtime route/evidence gate distinguishes ordinary Search, empty AI Mode home, real conversation threads, and decoded canvases.
-2. A route-scoped observer inspects only relevant added nodes and coalesces discovery into debounced idle work.
+2. A route-scoped observer inspects relevant mutations and coalesces discovery while preserving progress during continuous streaming.
 3. Ordered conversation segments are built from classic `.CKgc1d` turns and newer mixed-content roots such as `[data-xid="pJN44d"]` / `.Eltaeb`. Detached snapshots retain prompts, response blocks, references, and canvas positions when Google unmounts the DOM.
 4. Legacy canvas iframes use the adjacent `TgQPHd`/WidgetHelpers route. Right-hand Canvas panels use the hidden authored-HTML source. Inline widgets use the nested `scf.usercontent.goog/search-sandbox/shim.html` source handoff; blob-frame injection is an optional fallback, not a requirement. A separate lightweight observer covers the right-hand panel while conversation observation stays scoped to the thread; source edits refresh the in-memory record.
 
@@ -42,7 +42,7 @@ For older canvases, the parent-page branch extracts WidgetHelpers HTML from adja
 
 - Prompts come from classic `.ilZyRc.R7mRQb` / `.tonYlb` structures and the mixed-content `.Ax52xb` structure. Responses are the deepest substantive `[data-xid="VpUvz"]` / `[jsname="KFl8ub"]` blocks, not a whole Google UI wrapper.
 - Only verified canvases are associated with segments and appear in Markdown as `> [Interactive Canvas: TITLE]` when inline. An unknown iframe never creates an invented `Interactive Canvas 1` placeholder.
-- Opening the panel starts a bounded top-to-bottom hydration pass. It advances by about 75% of the viewport, waits for DOM quiet, caches newly mounted turns, stops after two stable bottom passes or the 30-second/200-step cap, and restores the original scroll position.
+- Opening the panel starts a bounded top-to-bottom hydration pass through the conversation viewport, including nested scrolling containers. It waits for DOM quiet, caches newly mounted turns, and restores the original scroll position. Interrupted or still-changing content is reported as partial; successful sweeps are reused only while their conversation and viewport evidence remain valid.
 - Google role headings (including newer `[role="heading"][aria-level]` wrappers), paragraph divs, nested lists, tables, fenced/inline code, blockquotes, thematic breaks, and hard breaks are converted to Markdown. Citation markers are separated from preceding prose. Google's code-widget language label becomes the fence info string; its caution/copy UI is omitted. Code containing backticks receives a longer matching fence.
 - `.WBgIic` citation UUIDs are resolved through hidden `TgQPHd` metadata. Saved pages with empty UUID markers use ordered, filtered source records from the same segment. Each cited response gets inline numbered links and one deduplicated `### References` block.
 - Share/feedback controls, the `Shared / 0 files` attachment card, source carousels, policy UI, the inline-widget AI-generated notice, dialogs, sidebars, canvas DOM, favicons, thumbnails, and empty list sentinels are excluded. Google heading cards inside lists become valid list text rather than `- ##` lines. Related-result groups use one primary inline citation while retaining the other source URLs in that turn's References block.
@@ -74,12 +74,12 @@ Modern side canvases are exported as authored. Inline exports preserve the autho
 
 ## December 2026 fixes
 
-Version 5.0.12 addresses the [December 4–5 report](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322):
+Version 5.0.13 addresses the [December 6 follow-up](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322#comment-678273):
 
-- Prompt extraction works without a heading role or English copy-button label. Shared cleanup excludes controls and date metadata while preserving authored dates and times. Generic labels such as `Copy prompt` cannot become invented prompt text.
-- Turn dates stay with their own turn and refresh when metadata changes. Separate simultaneously mounted anonymous turns remain separate, including identical text with equal or missing dates.
-- Buttons and observers recover after conversation hosts are replaced. Stale route content cannot silently enter another conversation's export. An uncertain visible conversation can be reviewed and confirmed without reloading; changed content or navigation invalidates that confirmation.
-- Existing preferences, citations, code formatting, and inline/side/legacy canvas export remain supported.
+- Keep the active thread's button and captured history when turn metadata changes or a confirmed conversation host remounts. Genuine thread switches still isolate old content; uncertain transitions retain the visible-message review.
+- Find nested conversation viewports and follow bounded viewport replacements during hydration, restoring their positions. Refresh changed responses/dates before reusing hydration, and preserve separate identical anonymous turns during traversal.
+- Avoid unnecessary review scans and duplicate discovery work while loading history. Fixture operation counts support the reduced work; live-browser speed has not been measured.
+- Retain headingless/localized prompt extraction, one turn date per message, authored dates in prompts, citations, code formatting and inline/side/legacy canvas support. Saved canvas deselections and general export choices survive the route-identity upgrade and later stable-thread promotion/reload.
 
 ### Optional private diagnostics
 
@@ -100,9 +100,10 @@ npm run test:fixtures
 node --check userscript/Google_AI_Canvas_Exporter.user.js
 npx --no-install playwright install --with-deps chromium
 npm run --silent test:chromium > chromium-fixtures.json
+npm run --silent test:chromium:active > chromium-active-fixtures.json
 ```
 
-Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runner uses local synthetic pages and an isolated context, not a Google account. See the [v5.0.12 validation record](dev_logs/manual_validation_v5.0.12.md) for the tested revision, **114/114 JSDOM tests, 3/3 archived captures, 38/38 Chromium assertions**, and remaining live checks.
+Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runner uses local synthetic pages and an isolated context, not a Google account. See the [v5.0.13 validation record](dev_logs/manual_validation_v5.0.13.md) for the current tested revision, exact results and remaining live checks. The final local suite passes **162/162 Node/JSDOM tests** and **3/3 archived captures**; current-revision Chromium CI remains pending. The [v5.0.12 results](dev_logs/manual_validation_v5.0.12.md) remain historical.
 
 ## Export Options
 

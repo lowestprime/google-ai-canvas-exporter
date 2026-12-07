@@ -1,10 +1,24 @@
 ---
-title: "Google AI Canvas Exporter – Changelog and Version History v1.0.0–5.0.12"
+title: "Google AI Canvas Exporter – Changelog and Version History v1.0.0–5.0.13"
 date: 2026-12-06
 source: https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter
 ---
 
 # Changelog
+
+## Version 5.0.13
+2026-12-06
+
+The [December 6 follow-up](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322#comment-678273) reports a disappearing/flickering button during active conversations, exports retaining only the last turn until reload, and slower hydration. Timestamps are reported correct.
+
+- Distinguish conversation identity from changing turn metadata. Prioritizing the URL's thread identity prevents a changing `mstk` turn token from resetting the same conversation. Retain confirmed in-place continuation and same-thread host-remount history while preserving stale-content isolation on real or unresolved navigation.
+- Select the viewport containing conversation turns, including scrollable descendants, and rebind safely if it or its conversation host changes during the sweep. Merge restarted traversal order with retained unmounted history. Restore connected viewport positions; repeated replacements return a partial result. Refresh mounted content and metadata before reusing a completed sweep. Use the same anonymous identity reservations for ordinary and hydration capture so equal turns remain distinct.
+- Skip full visible-review extraction when no quarantined roots exist, suppress redundant hydration-scroll discovery, and retain explicit partial outcomes when loading or navigation prevents completion.
+- Preserve v5.0.12 canvas deselections across the route-identity upgrade and later turn-token changes, using settings generated through the released panel as a golden fixture. Choices made before or after a verified weak-to-stable identity promotion also survive reload without changing active conversation ownership. Preserve the prior prompt/date, code/citation, canvas and default-off private diagnostics behavior. No production dependency, new grant, diagnostic storage or upload is introduced.
+
+**Validation status:** the final local suite passes **162/162 Node/JSDOM tests** and **3/3 archived captures**, including six viewport/host-refresh cases and five preference-upgrade/promotion cases. The final source hash and independent behavioral/operation-count audit are recorded in the validation report; controlled Chromium CI is pending. The source-pinned behavioral/operation-count audit and archived identity evidence are recorded in [the new validation report](manual_validation_v5.0.13.md). The earlier 114/114 and 38/38 counts below belong to v5.0.12. Authenticated Google and Chrome/Firefox userscript-manager replay remain unperformed. See [the execution plan](execplan_v5.0.13_active_conversation_regressions.md).
+
+---
 
 ## Version 5.0.12
 2026-12-06

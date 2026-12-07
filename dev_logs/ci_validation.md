@@ -18,7 +18,7 @@ the distributed userscript acquires no production dependency or userscript grant
 4. Run the repository's archived-fixture validator.
 5. Explicitly install Chromium and its system dependencies using the pinned
    Playwright CLI.
-6. Run `test/browser-december-validation.mjs` against the production userscript.
+6. Run `test/browser-december-validation.mjs` and `test/browser-active-followup.mjs` against the production userscript.
 7. Upload whatever logs were produced, including when a preceding step failed.
 
 The job has a 15-minute limit. A failed test or browser setup fails the job; piping
@@ -26,8 +26,9 @@ output to `tee` preserves failure through the Bash `pipefail` setting. The brows
 command uses npm's silent option so its output artifact remains valid JSON.
 
 The artifact `exporter-validation-RUN_ID-ATTEMPT` retains logs for 14 days. Its
-`chromium-fixtures.json` records the tested source version and SHA-256, actual
-browser version, named assertion results, intercepted requests, and errors. Use
+`chromium-fixtures.json` and `chromium-active-fixtures.json` record the tested
+source version and SHA-256, actual browser version, named assertion results,
+intercepted requests, and errors. Use
 the recorded source hash and workflow commit when reporting results; do not
 attribute a previous run's counts to a newer revision.
 
@@ -55,10 +56,12 @@ With Node.js 24 and a supported local environment:
 npm ci --ignore-scripts
 node --check userscript/Google_AI_Canvas_Exporter.user.js
 node --check test/browser-december-validation.mjs
+node --check test/browser-active-followup.mjs
 npm test
 npm run test:fixtures
 npx --no-install playwright install --with-deps chromium
 npm run --silent test:chromium > chromium-fixtures.json
+npm run --silent test:chromium:active > chromium-active-fixtures.json
 ```
 
 To use an already-installed Chromium instead, set `CHROMIUM_EXECUTABLE` to its

@@ -5,6 +5,7 @@ import { loadUserscript, readRepoFile } from './load-userscript.mjs';
 // Synthetic DOM fixtures, including production initialization; these are not live Google tests.
 const first = readRepoFile('test/fixtures/virtual-turn-1.html');
 const second = readRepoFile('test/fixtures/virtual-turn-2.html');
+const third = second.replaceAll('virtual-2', 'virtual-3').replaceAll('Second virtual', 'Third virtual');
 const page = (turns = first) => `<!doctype html><html><head></head><body><main jsname="coFSxe">${turns}</main></body></html>`;
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(check, message, timeout = 2000) {
@@ -31,9 +32,10 @@ test('reconcile restores a removed FAB and its style with a complete cached conv
     assert.equal(api.getUIState().badge, '1');
 });
 
-test('production watchdog recaptures an already-populated replacement host without a new reply', async t => {
+test('production watchdog preserves history and the same FAB across an already-populated same-route replacement host', async t => {
     const { document } = fixture(t, page(), { testMode: false });
     await until(() => document.querySelector('.gce-fab'), 'initial complete conversation should activate');
+    const originalFAB = document.querySelector('.gce-fab');
     const replacement = document.createElement('main');
     replacement.setAttribute('jsname', 'coFSxe');
     replacement.innerHTML = second;
@@ -41,10 +43,26 @@ test('production watchdog recaptures an already-populated replacement host witho
     await delay(650); // Pass the host-disconnect watchdog tick before checking recovery.
     await until(() => document.querySelector('.gce-fab'), 'reopened conversation must recover without another mutation');
     assert.equal(document.querySelectorAll('.gce-fab').length, 1);
+    assert.equal(document.querySelector('.gce-fab-badge').textContent, '2');
+    assert.equal(document.querySelector('.gce-fab'), originalFAB);
+    // A distinct third turn verifies observer rebinding, rather than reintroducing a cached first turn.
+    replacement.insertAdjacentHTML('beforeend', third);
+    await until(() => document.querySelector('.gce-fab-badge')?.textContent === '3', 'replacement host must remain observed');
+});
+
+test('a different mtid tears down prior history before a replacement conversation host activates', async t => {
+    const { document, window } = fixture(t, page(), { testMode: false });
+    await until(() => document.querySelector('.gce-fab'), 'initial complete conversation should activate');
+    const originalFAB = document.querySelector('.gce-fab');
+    window.history.pushState({}, '', '/search?udm=50&q=other&mtid=other-thread');
+    await until(() => !document.querySelector('.gce-fab'), 'a real thread boundary must remove the earlier export UI');
+    const replacement = document.createElement('main');
+    replacement.setAttribute('jsname', 'coFSxe');
+    replacement.innerHTML = second;
+    document.querySelector('main').replaceWith(replacement);
+    await until(() => document.querySelector('.gce-fab'), 'the new thread should activate from its own content');
     assert.equal(document.querySelector('.gce-fab-badge').textContent, '1');
-    // The newly attached observer must capture subsequent streaming text as well.
-    replacement.insertAdjacentHTML('beforeend', first);
-    await until(() => document.querySelector('.gce-fab-badge')?.textContent === '2', 'replacement host must remain observed');
+    assert.notEqual(document.querySelector('.gce-fab'), originalFAB);
 });
 
 test('production watchdog repairs a detached FAB and removed style while the host stays mounted', async t => {

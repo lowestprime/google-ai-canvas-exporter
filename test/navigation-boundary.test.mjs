@@ -103,19 +103,28 @@ test('review confirmation is invalid after a route change, including a detached 
     assert.equal(document.querySelector('#gce-overlay'), null);
 });
 
-test('query-to-state and state-token upgrades have accessible recovery without silent adoption', async t => {
+test('same-query replaceState thread promotion preserves verified content and the original FAB', async t => {
     const { document, window } = production(t);
     await until(() => document.querySelector('.gce-fab'), 'initial conversation should activate');
-    for (const next of ['/search?udm=50&q=fixture&mtid=saved-thread', '/search?udm=50&q=fixture&mstk=resolved-state']) {
+    const originalFAB = document.querySelector('.gce-fab');
+    for (const next of ['/search?udm=50&q=fixture&mtid=saved-thread', '/search?udm=50&q=fixture&mtid=saved-thread&mstk=resolved-state']) {
         window.history.replaceState({}, '', next);
-        await until(() => document.querySelector('#gce-recovery'), 'identity upgrade must remain recoverable');
-        assert.equal(document.querySelector('.gce-fab'), null);
-        assert.match(openReview(document), /First virtual prompt/);
-        document.querySelector('#gce-review-confirm').click();
-        await until(() => document.querySelector('.gce-fab'), 'confirmed identity upgrade should recover');
-        await until(() => document.querySelector('#gce-md-preview')?.value.includes('First virtual prompt'), 'confirmed preview should finish hydration');
-        document.querySelector('#gce-overlay .gce-x')?.click();
+        await delay(600);
+        assert.equal(document.querySelector('.gce-fab'), originalFAB);
+        assert.equal(document.querySelector('.gce-fab-badge').textContent, '1');
+        assert.equal(document.querySelector('#gce-recovery'), null);
     }
+});
+
+test('an explicit pushState identity promotion still quarantines retained weak-route DOM', async t => {
+    const { document, window } = production(t);
+    await until(() => document.querySelector('.gce-fab'), 'initial conversation should activate');
+    window.history.pushState({}, '', '/search?udm=50&q=fixture&mtid=different-thread');
+    await until(() => document.querySelector('#gce-recovery'), 'ambiguous navigation must offer local review');
+    assert.equal(document.querySelector('.gce-fab'), null);
+    assert.match(openReview(document), /First virtual prompt/);
+    document.querySelector('#gce-review-cancel').click();
+    assert.equal(document.querySelector('.gce-fab'), null);
 });
 
 test('Back and Forward recover their original nodes and reject the other retained conversation', async t => {
