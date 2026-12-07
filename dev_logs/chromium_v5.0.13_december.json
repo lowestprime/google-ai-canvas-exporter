@@ -1,0 +1,193 @@
+{
+  "verification": "fixture-browser verification",
+  "liveGoogleVerification": false,
+  "userSessionAccessed": false,
+  "userscriptManagerVerification": false,
+  "sourcePath": "userscript/Google_AI_Canvas_Exporter.user.js",
+  "sourceVersion": "5.0.13",
+  "sourceSha256": "ec5e486a5c0574b52f3ee446b2a8c807feb9db008e3c3fb4e6f75ee46e44ea14",
+  "startedAt": "2026-12-07T01:29:53.878Z",
+  "browser": {
+    "engine": "Chromium",
+    "executable": "Playwright-managed Chromium",
+    "version": "151.0.7922.34"
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "timezone": "America/Los_Angeles",
+    "serviceWorkers": "blocked"
+  },
+  "network": {
+    "policy": "Every context request is locally fulfilled or aborted; none is continued to the network.",
+    "intercepted": [
+      {
+        "url": "https://www.google.com/search?udm=50&q=gce-december-fixture",
+        "type": "document",
+        "action": "fulfilled-local-fixture"
+      }
+    ],
+    "webSocketsBlocked": 0,
+    "interceptedCount": 1,
+    "requestsContinuedToNetwork": 0
+  },
+  "assertions": [
+    {
+      "name": "production test hooks remain absent",
+      "status": "passed"
+    },
+    {
+      "name": "one FAB for two synthetic conversation turns",
+      "status": "passed"
+    },
+    {
+      "name": "badge counts both headingless turns",
+      "status": "passed"
+    },
+    {
+      "name": "initial activation requires no history sidebar metadata",
+      "status": "passed"
+    },
+    {
+      "name": "roleless English prompt extracted exactly",
+      "status": "passed"
+    },
+    {
+      "name": "roleless localized prompt extracted without English copy label",
+      "status": "passed"
+    },
+    {
+      "name": "prompt buttons and hidden controls excluded",
+      "status": "passed"
+    },
+    {
+      "name": "first turn metadata occurs exactly once",
+      "status": "passed"
+    },
+    {
+      "name": "second turn metadata occurs exactly once",
+      "status": "passed"
+    },
+    {
+      "name": "authored response time preserved as content",
+      "status": "passed"
+    },
+    {
+      "name": "datetime-only mutation refreshes the cached timestamp",
+      "status": "passed"
+    },
+    {
+      "name": "old timestamp replaced without duplicated turn",
+      "status": "passed"
+    },
+    {
+      "name": "Turn dates off excludes both metadata timestamps",
+      "status": "passed"
+    },
+    {
+      "name": "Turn dates off preserves authored prompt dates and times",
+      "status": "passed"
+    },
+    {
+      "name": "Turn dates off preserves authored response and code dates",
+      "status": "passed"
+    },
+    {
+      "name": "production Markdown download equals the visible preview",
+      "status": "passed"
+    },
+    {
+      "name": "download receives a Markdown filename",
+      "status": "passed"
+    },
+    {
+      "name": "already-populated different-thread host activates without another reply",
+      "status": "passed"
+    },
+    {
+      "name": "replacement conversation is exportable",
+      "status": "passed"
+    },
+    {
+      "name": "actual thread navigation cannot leak prior prompts",
+      "status": "passed"
+    },
+    {
+      "name": "Turn dates choice survives panel reconstruction",
+      "status": "passed"
+    },
+    {
+      "name": "watchdog repairs detached button and styles once",
+      "status": "passed"
+    },
+    {
+      "name": "ordinary Search leaves no exporter UI despite mounted conversation fixture",
+      "status": "passed"
+    },
+    {
+      "name": "empty AI Mode route leaves no exporter UI despite mounted conversation fixture",
+      "status": "passed"
+    },
+    {
+      "name": "returning to the thread restores a usable export panel",
+      "status": "passed"
+    },
+    {
+      "name": "restored route retains only the current conversation",
+      "status": "passed"
+    },
+    {
+      "name": "ambiguous delayed route offers a visible review control",
+      "status": "passed"
+    },
+    {
+      "name": "delayed route keeps the ordinary export FAB inactive",
+      "status": "passed"
+    },
+    {
+      "name": "recovery preview contains loaded text and excludes unmounted cached history",
+      "status": "passed"
+    },
+    {
+      "name": "cancelling recovery leaves the conversation unapproved",
+      "status": "passed"
+    },
+    {
+      "name": "observer discovery cannot export hidden content during pending review",
+      "status": "passed"
+    },
+    {
+      "name": "changed mounted roots invalidate the previous confirmation",
+      "status": "passed"
+    },
+    {
+      "name": "fresh review excludes the mounted hidden turn",
+      "status": "passed"
+    },
+    {
+      "name": "confirmed recovery exports exactly the reviewed visible turn after hydration",
+      "status": "passed"
+    },
+    {
+      "name": "off-target navigation removes export and recovery UI together",
+      "status": "passed"
+    },
+    {
+      "name": "all intercepted requests were fulfilled locally or aborted",
+      "status": "passed"
+    },
+    {
+      "name": "no uncaught page errors",
+      "status": "passed"
+    },
+    {
+      "name": "no browser console errors",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "status": "passed",
+  "finishedAt": "2026-12-07T01:30:01.986Z",
+  "assertionCount": 38,
+  "passedAssertions": 38
+}

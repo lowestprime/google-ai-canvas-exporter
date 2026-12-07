@@ -1,6 +1,6 @@
 # Google AI Canvas Exporter v5.0.13 — active-conversation repair validation
 
-**Local validation:** **162/162 Node/JSDOM tests** and **3/3 archived capture checks passed**, with zero failures, cancellations or skips. The independent behavioral/operation-count audit passes on userscript SHA-256 `ec5e486a5c0574b52f3ee446b2a8c807feb9db008e3c3fb4e6f75ee46e44ea14`. Current-revision controlled Chromium CI and publication verification remain pending; no earlier browser result is attributed to this source.
+**Validation:** **162/162 Node/JSDOM tests**, **3/3 archived capture checks**, **38/38 December Chromium assertions** and **17/17 active-conversation Chromium assertions passed**. Both browser runners used Chromium **151.0.7922.34** and userscript SHA-256 `ec5e486a5c0574b52f3ee446b2a8c807feb9db008e3c3fb4e6f75ee46e44ea14`, with no page/console errors. This report records the prepublication validation of candidate `0589d0a423a02e8ec710bcf0d1f0d0f39b6a2ef6`; final published-source checks are documented in the release artifacts described below.
 
 **Prepared:** December 6, 2026 (America/Los_Angeles). Machine-generated audit timestamps use UTC and therefore show December 7. **Patch base:** `feee6b70135611123fa7566ce4dd9117b2e9c621`, the published v5.0.12 merge.
 
@@ -61,21 +61,29 @@ Five preference cases cover upgrade and identity promotion. Three use golden set
 |---|---|
 | Source-pinned behavioral and operation-count audit | **Passed on the final local hash**; all five behavioral boundaries repaired, normal open-panel review work reduced to zero measured style reads/clones |
 | Viewport/host-replacement cases | **6/6 passed**, included in the complete suite: three viewport-migration cases and three same-viewport host-refresh/order cases |
-| Final complete Node/JSDOM suite | **162/162 passed**; 0 failed, 0 canceled, 0 skipped; 28.309 seconds |
-| Historical capture validator | **3/3 passed** on the final local source: two five-turn captures and one two-prompt/two-response/one-canvas capture |
+| Complete Node/JSDOM suite | **162/162 passed locally and in CI**; 0 failed/canceled/skipped. Local: 28.309 seconds; CI: 29.777 seconds |
+| Historical capture validator | **3/3 passed locally and in CI**: two five-turn captures and one two-prompt/two-response/one-canvas capture |
 | Syntax and whitespace | **Passed** on the final source and local working tree |
 | Canvas preference upgrade compatibility | **5/5 passed**, included in the 162-test total |
 | Local Chromium launch/install | **Blocked before browser validation**: system wrapper lacked its browser; standard Playwright install was blocked by network access. Zero local browser assertions claimed. |
-| Controlled Chromium: original December runner | **Pending current-revision GitHub Actions** |
-| Controlled Chromium: new active-conversation runner | **Pending current-revision GitHub Actions** |
+| Controlled Chromium: original December runner | **38/38 passed**, Chromium **151.0.7922.34**; [retained JSON](chromium_v5.0.13_december.json) |
+| Controlled Chromium: new active-conversation runner | **17/17 passed**, Chromium **151.0.7922.34**; [retained JSON](chromium_v5.0.13_active_followup.json) |
 | Final tested userscript SHA-256 | `ec5e486a5c0574b52f3ee446b2a8c807feb9db008e3c3fb4e6f75ee46e44ea14` |
 | Authenticated live Google + Chrome/userscript manager | **Not performed** |
 | Firefox/userscript manager | **Not performed** |
-| Release/Greasy Fork installed-source verification | **Pending publication** |
+| Final release/Greasy Fork published-source verification | Recorded separately in the release verification report and checksum manifest; see Section 7 |
 
 The final 162-test suite retains the previous 114 cases and adds 37 active-conversation cases, three viewport-migration cases, three same-viewport host-refresh cases and five preference cases. The earlier 157-test/hash-`3189190…` result remains a historical integration checkpoint, not the final source result. The original v5.0.12 record remains [separate](manual_validation_v5.0.12.md), including its 88-test initial checkpoint, final 114-test suite, 38 Chromium assertions and actual source hash. The in-progress host-change failure is retained in [its checkpoint record](validation_v5.0.13_host_change_checkpoint.json); later passing results do not rewrite that finding. The separate same-viewport/changed-host failure is preserved in [its released-source baseline](validation_v5.0.13_same_viewport_baseline.json).
 
-Both Chromium runners use production initialization in a new isolated browser context with synthetic Google URLs fulfilled from local fixture bytes. Other requests are intercepted/aborted, and service workers are blocked. They do not use a Google account or an installed userscript manager. Injection after fixture load also does not prove manager-specific document-start or isolated-world behavior. Each JSON result records the actual browser version, source hash, named assertions and errors; report those exact results after CI completes.
+### Recorded GitHub Actions evidence
+
+Both the [push run](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/47729292637) and [PR run](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/47729294210) completed successfully for [PR #6](https://github.com/lowestprime/google-ai-canvas-exporter/pull/6), candidate commit `0589d0a423a02e8ec710bcf0d1f0d0f39b6a2ef6` and tree `e49df9bbb07618c8e182a408a37da15867cfa601`. Their completed/success states and tested commit were independently rechecked through the GitHub API.
+
+The push-run artifact, ID `16020258209`, was downloaded as `github-actions-47729292637.zip`; its verified SHA-256 is `745fb05eab9f3dc92d64a80756087d469f099006642ac1f343c81f10ad6a9298`. Its TAP log confirms 162 passes, zero failures/cancellations/skips and 29.777 seconds; its archive log confirms all three capture cases. Both retained browser JSONs identify the exact userscript hash above. They record zero uncaught page errors, zero console errors and zero requests continued to the network. The December runner fulfilled one synthetic navigation locally; the active-conversation runner fulfilled three. Neither accessed a user session.
+
+The two runner results total 55 named assertions, while remaining separate records with different coverage. The December runner covers prompt/date cleanup, downloads, off-target gating and visible-review isolation. The active-conversation runner covers repeated turn-token updates without button removal, retained history, same-thread remounts, genuine thread switches, nested virtualized scrolling/order/restoration and canceling an in-progress download.
+
+Both Chromium runners use production initialization in a new isolated browser context with synthetic Google URLs fulfilled from local fixture bytes. Other requests are intercepted/aborted, and service workers are blocked. They do not use a Google account or an installed userscript manager. Injection after fixture load also does not prove manager-specific document-start or isolated-world behavior. Each retained JSON records the actual browser version, source hash, named assertions and errors; these are the results reported above.
 
 ## 4. Reproduce the checks
 
@@ -124,6 +132,8 @@ Diagnostics ship disabled. To collect only the exporter's fixed counters and sta
 
 The report contains version, counts and state flags. It excludes prompts/responses, DOM, titles, URLs, dates, thread identifiers, source hashes and exception strings. It is not automatically uploaded or persisted. A screenshot of a private conversation, copied full page, or complete export is unnecessary for this report.
 
-## 7. Release verification fields
+## 7. Publication verification record
 
-After successful validation/publication, record the source commit, PR, passing Actions run, browser versions and assertion totals, release tag/assets/checksums, Greasy Fork version/source hash, and discussion reply link. Until then these are pending, not completed actions. The execution and evidence history is maintained in [the v5.0.13 plan](execplan_v5.0.13_active_conversation_regressions.md).
+This repository report records prepublication validation of candidate `0589d0a423a02e8ec710bcf0d1f0d0f39b6a2ef6` and the userscript hash above. It does not treat a later documentation-only commit as a different tested userscript.
+
+For the final merge/release commit, release assets and checksums, published Greasy Fork version/source verification and discussion-reply URL, consult the verification report and checksum manifest attached to the v5.0.13 release in [GitHub Releases](https://github.com/lowestprime/google-ai-canvas-exporter/releases). Those artifacts identify the published bytes and external actions separately from this prepublication test record. The implementation and evidence history is maintained in [the v5.0.13 plan](execplan_v5.0.13_active_conversation_regressions.md).
