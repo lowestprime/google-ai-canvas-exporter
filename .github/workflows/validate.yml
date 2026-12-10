@@ -50,6 +50,7 @@ jobs:
           node --check userscript/Google_AI_Canvas_Exporter.user.js 2>&1 | tee test-results/syntax.log
           node --check test/browser-december-validation.mjs 2>&1 | tee -a test-results/syntax.log
           node --check test/browser-active-followup.mjs 2>&1 | tee -a test-results/syntax.log
+          node --check test/browser-history-disabled.mjs 2>&1 | tee -a test-results/syntax.log
 
       - name: Run automated fixture tests
         env:
@@ -67,6 +68,9 @@ jobs:
 
       - name: Run active-conversation Chromium regressions
         run: npm run --silent test:chromium:active 2>test-results/chromium-active-stderr.log | tee test-results/chromium-active-fixtures.json
+
+      - name: Run history-disabled Chromium regressions
+        run: npm run --silent test:chromium:history 2>test-results/chromium-history-stderr.log | tee test-results/chromium-history-fixtures.json
 
       - name: Upload validation evidence
         if: ${{ always() }}

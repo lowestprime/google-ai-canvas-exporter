@@ -1,10 +1,26 @@
 ---
-title: "Google AI Canvas Exporter – Changelog and Version History v1.0.0–5.0.13"
-date: 2026-12-06
+title: "Google AI Canvas Exporter – Changelog and Version History v1.0.0–5.0.14"
+date: 2026-12-10
 source: https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter
 ---
 
 # Changelog
+
+## Version 5.0.14
+2026-12-10
+
+The [December 7 report](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322#comment-678384) supplies the missing condition: conversation history is disabled, and v5.0.13 still retains only one of two or sixteen active turns. Controlled reproductions on the exact released source establish exporter defects without attributing an unverified manager bug.
+
+- Preserve verified appended turns across `pushState`, `replaceState`, polling, capture-before-URL ordering, and response streaming, using retained node/prompt evidence instead of a particular history API method. Keep stable identities and scoped session conflicts meaningful, and preserve detached history only when ownership is corroborated.
+- Reserve per-root snapshot identities even when DOM IDs or `data-ved` repeat. Preserve recycled changed-prompt turns, refresh same-content remounts with corrected dates, and retain the prior in-place prompt-correction behavior.
+- Keep explicit New chat/New thread, thread navigation, Back/Forward, and conflicting conversations isolated. Block late updates from old canvas nodes after explicit boundaries; newly owned canvas nodes remain eligible. Preserve visible-message confirmation and return-route behavior.
+- Install guarded history hooks earlier, preserve native behavior, and keep polling functional when a method is non-writable or a call bypasses the wrapper. No new manager-specific directive, production dependency or privileged grant is introduced.
+- Detect changes beyond 20,000 response characters and refresh delayed link, heading and code-language markup. Keep unchanged Markdown cached. Preserve prior prompt/date, formatting, preference and canvas export support.
+- Expand optional default-off, content-free diagnostics with fixed transition reasons and last-observed counts. Reading a report has no extraction, logging, storage or network side effect.
+
+The [validation record](manual_validation_v5.0.14.md) and [execution plan](execplan_v5.0.14_history_disabled.md) distinguish source-pinned failures, final gates, controlled browser assertions and unperformed live/manager checks. The separate embedded `veil.goog` temporary-thread mode is outside this release's declared support; it is not equated with ordinary history-disabled AI Mode. Ambiguous transitions can still enter temporary recovery until positive ownership evidence appears.
+
+---
 
 ## Version 5.0.13
 2026-12-06

@@ -7,7 +7,8 @@
     "test:fixtures": "node test/validate-markdown.mjs",
     "test:browser-server": "node test/browser-fixture-server.mjs",
     "test:chromium": "node test/browser-december-validation.mjs",
-    "test:chromium:active": "node test/browser-active-followup.mjs"
+    "test:chromium:active": "node test/browser-active-followup.mjs",
+    "test:chromium:history": "node test/browser-history-disabled.mjs"
   },
   "devDependencies": {
     "jsdom": "^26.1.0",

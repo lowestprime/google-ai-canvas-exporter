@@ -24,12 +24,19 @@ const eventNames = new Set([
     'bridge.rejected', 'bridge.shim', 'bridge.blob', 'bridge.preload', 'export.html',
     'prompt.heading', 'prompt.mixed', 'prompt.container', 'prompt.copy-label', 'prompt.legacy', 'prompt.empty',
     'date.datetime', 'date.label', 'date.missing', 'route.reset', 'discovery.run',
-    'observer.bind', 'ui.created', 'ui.restored', 'ui.ready', 'ui.waiting', 'ui.off-target'
+    'observer.bind', 'ui.created', 'ui.restored', 'ui.ready', 'ui.waiting', 'ui.off-target',
+    'history.unavailable', 'route.observe.push', 'route.observe.replace', 'route.observe.poll', 'route.observe.history',
+    'route.continue.stable', 'route.continue.metadata', 'route.continue.append', 'route.continue.navigation',
+    'route.boundary.intent', 'route.boundary.history', 'route.boundary.identity', 'route.boundary.unproven',
+    'route.boundary.off-target', 'route.pending', 'route.restore', 'cache.recycled', 'cache.collision',
+    'canvas.navigation-blocked'
 ]);
 const stateTypes = {
     aiMode: 'boolean', routeCandidate: 'boolean', hostConnected: 'boolean',
     observerConnected: 'boolean', fabConnected: 'boolean', turns: 'number',
-    datedTurns: 'number', canvases: 'number', pendingRoots: 'number', hydrating: 'boolean'
+    datedTurns: 'number', canvases: 'number', pendingRoots: 'number', hydrating: 'boolean',
+    strongIdentity: 'boolean', weakIdentity: 'boolean', pendingContinuity: 'boolean', navigationPending: 'boolean',
+    lastMountedSegments: 'number', lastQuarantinedSegments: 'number', lastRejectedSegments: 'number'
 };
 
 function debugFixture(t, { debug = false, testMode = false, html = privateHTML, url = privateURL } = {}) {
@@ -183,5 +190,33 @@ test('HTML export diagnostics do not log or retain canvas title, source URL or H
     assertPrivate(report, logs);
     assert.equal(report.counters['export.html'], 1);
     assert.equal(logs.length, 1);
+    assertNoIO(io);
+});
+
+test('weak-route diagnostics explain continuity without exposing private identity or mutating reports', t => {
+    const html = privateHTML.replace(/<button data-thread-id=[\s\S]*?<\/button>/, '');
+    const { window, document, api, logs, io } = debugFixture(t, { debug: true, testMode: true, html });
+    api.resetRouteState(api.deriveRouteKey());
+    api.reconcileRoute();
+    const followup = document.querySelector('article').cloneNode(true);
+    followup.setAttribute('data-ved', 'PRIVATE_SECOND_RENDER_SLOT');
+    followup.querySelector('.ilZyRc > div').textContent = `${secrets.prompt} follow-up`;
+    followup.querySelector('p').textContent = `${secrets.response} follow-up with sufficient detail.`;
+    document.querySelector('main').append(followup);
+    api.captureMountedTurns(); // The regression also depends on the observer winning this race.
+    window.history.pushState({}, '', `/search?udm=50&q=${secrets.query}-next&mstk=PRIVATE_ROTATING_TOKEN`);
+    api.reconcileRoute('pushState');
+    const report = window.__GCE_DEBUG__.report();
+    assertPrivate(report, logs);
+    assert.equal(report.state.weakIdentity, true);
+    assert.equal(report.state.strongIdentity, false);
+    assert.equal(report.state.turns, 2);
+    assert.equal(report.state.pendingContinuity, false);
+    assert.equal(report.state.lastMountedSegments, 2);
+    assert.ok(report.counters['route.observe.push'] >= 1);
+    assert.ok(report.counters['route.continue.append'] >= 1);
+    const snapshot = JSON.stringify(report);
+    assert.equal(JSON.stringify(window.__GCE_DEBUG__.report()), snapshot, 'reading a report cannot increment extraction counters');
+    for (const value of ['PRIVATE_SECOND_RENDER_SLOT', 'PRIVATE_ROTATING_TOKEN']) assert.ok(!snapshot.includes(value));
     assertNoIO(io);
 });
