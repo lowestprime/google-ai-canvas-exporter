@@ -1,0 +1,9 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:fixtures
+> node test/validate-markdown.mjs
+
+[PASS] dev_artifacts/Fix_Chrome_Beta_Download_Location_Input_Example.html: 5 ordered turns and clean Markdown
+[PASS] dev_artifacts/Fix_Chrome_Beta_Download_Location_Single_File_Export.html: 5 ordered turns and clean Markdown
+[PASS] dev_artifacts/Single_File_Export_Formal_Classification_of_Fine_Hardwood_Furniture_Google_Search_07042026_114124_AM-PST.html: 2 prompts, 2 responses, 1 canvas, clean Markdown
+[PASS] production userscript fixture validation complete

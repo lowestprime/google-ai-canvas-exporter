@@ -13,3 +13,6 @@
 *.gif binary
 *.webp binary
 *.wacz binary
+# Preserve whitespace emitted by test reporters in the retained v5.0.14 evidence.
+dev_logs/validation_v5.0.14/*.log -whitespace
+dev_logs/validation_v5.0.14/*.tap -whitespace

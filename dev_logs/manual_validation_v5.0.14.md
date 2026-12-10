@@ -75,19 +75,23 @@ The final production source has SHA-256:
 515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34
 ```
 
-The local full suite passes **195/195**, with zero failures, cancellations, skips or todos, in **28.259 seconds**. The three archived captures and fourteen independent audit checks pass on that exact source. The aggregate local evidence is [validation_v5.0.14_local.json](validation_v5.0.14_local.json). Browser execution remains a separate CI gate at this checkpoint.
+The local full suite passes **195/195**, with zero failures, cancellations, skips or todos, in **28.259 seconds**. The three archived captures and fourteen independent audit checks pass on that exact source. The aggregate local evidence is [validation_v5.0.14_local.json](validation_v5.0.14_local.json).
+
+[GitHub Actions run 48650191148](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/48650191148) passes the same 195 Node tests (36.396 seconds on the hosted runner), all three archived captures, and **77/77 controlled Chromium assertions**: 38 existing December checks, 17 active-conversation checks and 22 new history-disabled checks. All three browser records identify Chromium **151.0.7922.34** and the exact userscript hash above, with zero page errors, zero console errors and zero intercepted requests continued to the network. The tested source commit is `b704adc77ce6d452530bf56ab540624685aff9a4`; [PR #7](https://github.com/lowestprime/google-ai-canvas-exporter/pull/7) contains the repair. Subsequent release-record updates leave the production source unchanged.
 
 | Layer | Scope | Status at this checkpoint |
 | --- | --- | --- |
 | Node/JSDOM | Existing extraction, dates, Markdown, lifecycle, hydration, canvases, preferences, privacy and navigation suite; new history-disabled and streaming cases | **195/195 passed** |
 | Archived captures | Existing three historical capture checks | **3/3 passed** |
-| Existing Chromium fixtures | Production initialization, UI, preview, actual downloads, ordinary Search/empty home, existing December and active-conversation cases | CI pending |
-| History-disabled Chromium fixtures | Two/sixteen turns, wrapped/native calls, DOM-first capture, isolated JavaScript world, duplicate/recycled IDs, dates, protected history method, early history capture and navigation separation | CI pending |
+| Existing Chromium fixtures | Production initialization, UI, preview, actual downloads, ordinary Search/empty home, existing December and active-conversation cases | **38/38 + 17/17 passed** |
+| History-disabled Chromium fixtures | Two/sixteen turns, wrapped/native calls, DOM-first capture, isolated JavaScript world, duplicate/recycled IDs, dates, protected history method, early history capture and navigation separation | **22/22 passed** |
 | Independent navigation audit | Same synthetic final conversation across observation order and history mechanisms | **6/6 passed**, final source hash verified |
 | Independent boundary audit | Leading-root/prompt changes, session identity, streaming, date correction, canvas separation, early hooks and visible review | **8/8 passed**, final source hash verified |
 | Static checks | Production, all three browser runners, both auditors, and whitespace errors | **Passed** |
 
 The expanded Node suite adds 27 history-disabled cases, five response-refresh cases and one diagnostic privacy case to the existing 162. An older active-follow-up test was corrected to express actual navigation intent by clicking New chat; its independent stale-DOM push negative remains unchanged. The archived mixed-content panel test now waits, with a five-second bound, for the observed hydration state to leave “loading history” instead of assuming a fixed 900 ms delay is sufficient under parallel load. All its completion and content assertions remain intact. Earlier failing integration checkpoints are retained; the first identified a real prompt-correction compatibility defect, and the second identified this fixed-delay test race.
+
+The [retained evidence directory](validation_v5.0.14/) contains before/after logs, both integration failure checkpoints, the superseded audit snapshots, all three browser JSON reports and the CI job log. [CI provenance](validation_v5.0.14/ci-provenance.json) pins the commit, run, job, artifact and source hash. These committed copies remain available after GitHub Actions' fourteen-day artifact retention expires. A narrowly scoped Git whitespace attribute preserves reporter-emitted whitespace in raw evidence logs; source/test whitespace checks remain enabled.
 
 All controlled Chromium pages are synthetic, with HTTP requests fulfilled locally or blocked, WebSockets blocked, and service workers disabled. Production source is used without enabling the internal test API. The isolated-world case exercises an isolated JavaScript execution context sharing a fixture DOM; it is not an actual userscript-manager extension.
 

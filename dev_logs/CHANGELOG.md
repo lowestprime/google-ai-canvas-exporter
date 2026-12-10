@@ -18,6 +18,8 @@ The [December 7 report](https://greasyfork.org/en/scripts/572688-google-ai-canva
 - Detect changes beyond 20,000 response characters and refresh delayed link, heading and code-language markup. Keep unchanged Markdown cached. Preserve prior prompt/date, formatting, preference and canvas export support.
 - Expand optional default-off, content-free diagnostics with fixed transition reasons and last-observed counts. Reading a report has no extraction, logging, storage or network side effect.
 
+**Validation:** **195/195 Node/JSDOM tests**, **3/3 archived captures**, **14/14 independent audit checks**, and **77/77 controlled Chromium assertions** pass. [GitHub Actions run 48650191148](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/48650191148) verifies Chromium 151.0.7922.34 with zero page/console errors; each browser report pins the production source SHA-256. The released v5.0.13 fails 17 of the 27 new history-disabled checks and all five response-refresh checks. [PR #7](https://github.com/lowestprime/google-ai-canvas-exporter/pull/7) includes the repair and retained evidence.
+
 The [validation record](manual_validation_v5.0.14.md) and [execution plan](execplan_v5.0.14_history_disabled.md) distinguish source-pinned failures, final gates, controlled browser assertions and unperformed live/manager checks. The separate embedded `veil.goog` temporary-thread mode is outside this release's declared support; it is not equated with ordinary history-disabled AI Mode. Ambiguous transitions can still enter temporary recovery until positive ownership evidence appears.
 
 ---

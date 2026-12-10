@@ -94,7 +94,13 @@
       "output": ""
     }
   ],
-  "controlledChromium": "Pending hosted CI at this checkpoint; local browser binary unavailable, standard download blocked.",
+  "controlledChromium": {
+    "scope": "Hosted CI recorded separately from this local result",
+    "evidence": "validation_v5.0.14/ci-provenance.json",
+    "assertions": 77,
+    "passed": 77,
+    "browser": "Chromium 151.0.7922.34"
+  },
   "actualUserscriptManagerExecution": false,
   "authenticatedGoogleExporterExecution": false,
   "privateThreadContentsIncluded": false

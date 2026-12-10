@@ -1,0 +1,222 @@
+{
+  "verification": "controlled Chromium history-disabled fixtures",
+  "liveGoogleVerification": false,
+  "userscriptManagerVerification": false,
+  "scriptCatExtensionVerification": false,
+  "userSessionAccessed": false,
+  "isolatedWorldScope": "CDP isolated JavaScript world sharing synthetic page DOM; not a manager extension",
+  "sourceVersion": "5.0.14",
+  "sourceSha256": "515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34",
+  "startedAt": "2026-12-10T21:22:50.370Z",
+  "browser": {
+    "engine": "Chromium",
+    "version": "151.0.7922.34",
+    "executable": "Playwright-managed Chromium"
+  },
+  "network": {
+    "intercepted": [
+      {
+        "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=main",
+        "action": "fulfilled-local-fixture"
+      },
+      {
+        "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=isolated",
+        "action": "fulfilled-local-fixture"
+      },
+      {
+        "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=identity",
+        "action": "fulfilled-local-fixture"
+      },
+      {
+        "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=protected",
+        "action": "fulfilled-local-fixture"
+      },
+      {
+        "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=early",
+        "action": "fulfilled-local-fixture"
+      }
+    ],
+    "webSocketsBlocked": 0,
+    "requestsContinuedToNetwork": 0
+  },
+  "observations": {
+    "followupCachedCounts": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "documentStartHistory": {
+      "capturedDuringLoading": true,
+      "capturedHookIsCurrent": true,
+      "testAPI": false
+    }
+  },
+  "assertions": [
+    {
+      "group": "history-disabled-main-world",
+      "name": "real conversation evidence activates without stable IDs or test hooks",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-main-world",
+      "name": "two history-disabled turns survive a wrapped pushState follow-up",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-main-world",
+      "name": "all sixteen turns survive wrapped, retained-native and already-captured-tail updates",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-main-world",
+      "name": "proved DOM-first follow-ups keep the original FAB without removal",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-main-world",
+      "name": "the finished preview contains every ordered prompt exactly once",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-main-world",
+      "name": "date-looking authored prose is preserved without invented turn timestamps",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-main-world",
+      "name": "the actual downloaded Markdown contains all sixteen turns",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-main-world",
+      "name": "explicit New thread excludes all sixteen retained old turns",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-isolated-world",
+      "name": "isolated production execution exposes no internal test API",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-isolated-world",
+      "name": "the main-page history functions remain outside the isolated-world wrapper",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-isolated-world",
+      "name": "missed page-world history hooks still preserve both turns",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-isolated-world",
+      "name": "isolated-world production event handlers download both turns",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-identity-and-dates",
+      "name": "duplicate rendered IDs and repeated prompts retain separate responses",
+      "status": "passed"
+    },
+    {
+      "group": "history-disabled-identity-and-dates",
+      "name": "recycling a root retains its former snapshot and adds the distinct new prompt",
+      "status": "passed"
+    },
+    {
+      "group": "protected-history-method",
+      "name": "a protected history method stays intact while production initialization succeeds",
+      "status": "passed"
+    },
+    {
+      "group": "protected-history-method",
+      "name": "history instrumentation preserves native return values and exceptions",
+      "status": "passed"
+    },
+    {
+      "group": "protected-history-method",
+      "name": "native navigation remains discoverable when a history wrapper could not be installed",
+      "status": "passed"
+    },
+    {
+      "group": "document-start-application-history",
+      "name": "fixture application captures navigation during loading without test hooks",
+      "status": "passed"
+    },
+    {
+      "group": "document-start-application-history",
+      "name": "page navigation captured during loading preserves both history-disabled turns",
+      "status": "passed"
+    },
+    {
+      "group": "fixture-boundaries",
+      "name": "all intercepted requests stayed local or were blocked",
+      "status": "passed"
+    },
+    {
+      "group": "fixture-boundaries",
+      "name": "production execution has no uncaught page errors",
+      "status": "passed"
+    },
+    {
+      "group": "fixture-boundaries",
+      "name": "production execution has no console errors",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "status": "passed",
+  "finishedAt": "2026-12-10T21:23:08.103Z",
+  "assertionCount": 22,
+  "passedAssertions": 22,
+  "groups": [
+    {
+      "name": "history-disabled-main-world",
+      "assertions": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    {
+      "name": "history-disabled-isolated-world",
+      "assertions": 4,
+      "passed": 4,
+      "failed": 0
+    },
+    {
+      "name": "history-disabled-identity-and-dates",
+      "assertions": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "name": "protected-history-method",
+      "assertions": 3,
+      "passed": 3,
+      "failed": 0
+    },
+    {
+      "name": "document-start-application-history",
+      "assertions": 2,
+      "passed": 2,
+      "failed": 0
+    },
+    {
+      "name": "fixture-boundaries",
+      "assertions": 3,
+      "passed": 3,
+      "failed": 0
+    }
+  ]
+}

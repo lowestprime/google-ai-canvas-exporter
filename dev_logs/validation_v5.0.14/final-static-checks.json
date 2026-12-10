@@ -1,0 +1,40 @@
+{
+  "sourceSHA256": "515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34",
+  "checks": [
+    {
+      "file": "userscript/Google_AI_Canvas_Exporter.user.js",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "test/browser-december-validation.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "test/browser-active-followup.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "test/browser-history-disabled.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "dev_logs/audit_scriptcat_navigation_v5.0.14.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "file": "dev_logs/audit_confirmed_boundaries_v5.0.14.mjs",
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "check": "git diff --check",
+      "exitCode": 0,
+      "output": ""
+    }
+  ]
+}

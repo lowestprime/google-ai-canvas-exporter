@@ -1,0 +1,2269 @@
+﻿2026-12-10T21:20:22.8035421Z Current runner version: '2.338.2'
+2026-12-10T21:20:22.8062307Z ##[group]Runner Image Provisioner
+2026-12-10T21:20:22.8063229Z Hosted Compute Agent
+2026-12-10T21:20:22.8063940Z Version: 20261111.635
+2026-12-10T21:20:22.8064631Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-10T21:20:22.8065818Z Build Date: 2026-11-11T01:49:01Z
+2026-12-10T21:20:22.8066594Z Worker ID: {95892972-1840-4287-819c-2727cc6dcb8d}
+2026-12-10T21:20:22.8067414Z Region: eastus2
+2026-12-10T21:20:22.8068053Z Cloud: Azure
+2026-12-10T21:20:22.8068638Z ##[endgroup]
+2026-12-10T21:20:22.8070502Z ##[group]Operating System
+2026-12-10T21:20:22.8071280Z Ubuntu
+2026-12-10T21:20:22.8072219Z 24.04.5
+2026-12-10T21:20:22.8072823Z LTS
+2026-12-10T21:20:22.8073406Z ##[endgroup]
+2026-12-10T21:20:22.8074016Z ##[group]Runner Image
+2026-12-10T21:20:22.8074804Z Image: ubuntu-24.04
+2026-12-10T21:20:22.8075457Z Version: 20261129.29.1
+2026-12-10T21:20:22.8076832Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-10T21:20:22.8078420Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-10T21:20:22.8079522Z ##[endgroup]
+2026-12-10T21:20:22.8080703Z ##[group]GITHUB_TOKEN Permissions
+2026-12-10T21:20:22.8083144Z Contents: read
+2026-12-10T21:20:22.8083790Z Metadata: read
+2026-12-10T21:20:22.8084458Z ##[endgroup]
+2026-12-10T21:20:22.8087427Z Secret source: Actions
+2026-12-10T21:20:22.8088525Z Cache mode: write
+2026-12-10T21:20:22.8089578Z Prepare workflow directory
+2026-12-10T21:20:22.8494153Z Prepare all required actions
+2026-12-10T21:20:22.8543674Z Getting action download info
+2026-12-10T21:20:23.2257293Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+2026-12-10T21:20:23.3349873Z Download action repository 'actions/setup-node@v6' (SHA:249970729cb0ef3589644e2896645e5dc5ba9c38)
+2026-12-10T21:20:23.4205409Z Download action repository 'actions/upload-artifact@v5' (SHA:330a01c490aca151604b8cf639adc76d48f6c5d4)
+2026-12-10T21:20:23.6894103Z Complete job name: Fixtures and Chromium
+2026-12-10T21:20:23.7864613Z ##[group]Run actions/checkout@v6
+2026-12-10T21:20:23.7865512Z with:
+2026-12-10T21:20:23.7866007Z   persist-credentials: false
+2026-12-10T21:20:23.7866681Z   repository: lowestprime/google-ai-canvas-exporter
+2026-12-10T21:20:23.7871024Z   token: ***
+2026-12-10T21:20:23.7871708Z   ssh-strict: true
+2026-12-10T21:20:23.7872212Z   ssh-user: git
+2026-12-10T21:20:23.7872706Z   clean: true
+2026-12-10T21:20:23.7873223Z   sparse-checkout-cone-mode: true
+2026-12-10T21:20:23.7873811Z   fetch-depth: 1
+2026-12-10T21:20:23.7874303Z   fetch-tags: false
+2026-12-10T21:20:23.7874814Z   show-progress: true
+2026-12-10T21:20:23.7875318Z   lfs: false
+2026-12-10T21:20:23.7875801Z   submodules: false
+2026-12-10T21:20:23.7876305Z   set-safe-directory: true
+2026-12-10T21:20:23.7876863Z   allow-unsafe-pr-checkout: false
+2026-12-10T21:20:23.7877645Z env:
+2026-12-10T21:20:23.7878082Z   CI: true
+2026-12-10T21:20:23.7878533Z ##[endgroup]
+2026-12-10T21:20:24.0453883Z Syncing repository: lowestprime/google-ai-canvas-exporter
+2026-12-10T21:20:24.0456194Z ##[group]Getting Git version info
+2026-12-10T21:20:24.0457862Z Working directory is '/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter'
+2026-12-10T21:20:24.0459346Z [command]/usr/bin/git version
+2026-12-10T21:20:24.0530164Z git version 2.56.1
+2026-12-10T21:20:24.0554481Z ##[endgroup]
+2026-12-10T21:20:24.0570264Z Temporarily overriding HOME='/home/runner/work/_temp/5b3486e7-5e5a-444f-a2f0-3f2292df1ec2' before making global git config changes
+2026-12-10T21:20:24.0573060Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T21:20:24.0576784Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter
+2026-12-10T21:20:24.0639104Z Deleting the contents of '/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter'
+2026-12-10T21:20:24.0651913Z ##[group]Determining repository object format
+2026-12-10T21:20:24.0662535Z ##[endgroup]
+2026-12-10T21:20:24.0664538Z ##[group]Initializing the repository
+2026-12-10T21:20:24.0666582Z [command]/usr/bin/git init /home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter
+2026-12-10T21:20:24.0775578Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-10T21:20:24.0776752Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-10T21:20:24.0777936Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-10T21:20:24.0778760Z hint: call:
+2026-12-10T21:20:24.0779213Z hint:
+2026-12-10T21:20:24.0779813Z hint: 	git config --global init.defaultBranch <name>
+2026-12-10T21:20:24.0780594Z hint:
+2026-12-10T21:20:24.0781252Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-10T21:20:24.0782582Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-10T21:20:24.0783519Z hint:
+2026-12-10T21:20:24.0784051Z hint: 	git branch -m <name>
+2026-12-10T21:20:24.0784596Z hint:
+2026-12-10T21:20:24.0785727Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-10T21:20:24.0788332Z Initialized empty Git repository in /home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git/
+2026-12-10T21:20:24.0820058Z [command]/usr/bin/git remote add origin https://github.com/lowestprime/google-ai-canvas-exporter
+2026-12-10T21:20:24.0897194Z ##[endgroup]
+2026-12-10T21:20:24.0898495Z ##[group]Disabling automatic garbage collection
+2026-12-10T21:20:24.0902316Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-10T21:20:24.0940846Z ##[endgroup]
+2026-12-10T21:20:24.0942659Z ##[group]Setting up auth
+2026-12-10T21:20:24.0943620Z Removing SSH command configuration
+2026-12-10T21:20:24.0950012Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T21:20:24.1003096Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T21:20:24.1428084Z Removing HTTP extra header
+2026-12-10T21:20:24.1443666Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T21:20:24.1494093Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T21:20:24.1754591Z Removing includeIf entries pointing to credentials config files
+2026-12-10T21:20:24.1762143Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T21:20:24.1809915Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T21:20:24.2072794Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-10T21:20:24.2159998Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git.path /home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:24.2179254Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:24.2232994Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:24.2291112Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:24.2337364Z ##[endgroup]
+2026-12-10T21:20:24.2338513Z ##[group]Fetching the repository
+2026-12-10T21:20:24.2349048Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b704adc77ce6d452530bf56ab540624685aff9a4:refs/remotes/origin/codex/v5.0.14-history-disabled
+2026-12-10T21:20:27.0512297Z From https://github.com/lowestprime/google-ai-canvas-exporter
+2026-12-10T21:20:27.0514426Z  * [new ref]         b704adc77ce6d452530bf56ab540624685aff9a4 -> origin/codex/v5.0.14-history-disabled
+2026-12-10T21:20:27.0524307Z [command]/usr/bin/git branch --list --remote origin/codex/v5.0.14-history-disabled
+2026-12-10T21:20:27.0571393Z   origin/codex/v5.0.14-history-disabled
+2026-12-10T21:20:27.0580689Z [command]/usr/bin/git rev-parse refs/remotes/origin/codex/v5.0.14-history-disabled
+2026-12-10T21:20:27.0615763Z b704adc77ce6d452530bf56ab540624685aff9a4
+2026-12-10T21:20:27.0621791Z ##[endgroup]
+2026-12-10T21:20:27.0622525Z ##[group]Determining the checkout info
+2026-12-10T21:20:27.0623447Z ##[endgroup]
+2026-12-10T21:20:27.0627856Z [command]/usr/bin/git sparse-checkout disable
+2026-12-10T21:20:27.0698977Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-10T21:20:27.0739665Z ##[group]Checking out the ref
+2026-12-10T21:20:27.0744243Z [command]/usr/bin/git checkout --progress --force -B codex/v5.0.14-history-disabled refs/remotes/origin/codex/v5.0.14-history-disabled
+2026-12-10T21:20:27.4994212Z Switched to a new branch 'codex/v5.0.14-history-disabled'
+2026-12-10T21:20:27.4998897Z branch 'codex/v5.0.14-history-disabled' set up to track 'origin/codex/v5.0.14-history-disabled'.
+2026-12-10T21:20:27.5058374Z ##[endgroup]
+2026-12-10T21:20:27.5118797Z [command]/usr/bin/git log -1 --format=%H
+2026-12-10T21:20:27.5160727Z b704adc77ce6d452530bf56ab540624685aff9a4
+2026-12-10T21:20:27.5173552Z ##[group]Removing auth
+2026-12-10T21:20:27.5174697Z Removing SSH command configuration
+2026-12-10T21:20:27.5180402Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T21:20:27.5233284Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T21:20:27.5577038Z Removing HTTP extra header
+2026-12-10T21:20:27.5578004Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T21:20:27.5580521Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T21:20:27.5811104Z Removing includeIf entries pointing to credentials config files
+2026-12-10T21:20:27.5818341Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T21:20:27.5865726Z includeif.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git.path
+2026-12-10T21:20:27.5867017Z includeif.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git/worktrees/*.path
+2026-12-10T21:20:27.5867736Z includeif.gitdir:/github/workspace/.git.path
+2026-12-10T21:20:27.5868429Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T21:20:27.5877087Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git.path
+2026-12-10T21:20:27.5912403Z /home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.5924412Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git.path /home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.5974303Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git/worktrees/*.path
+2026-12-10T21:20:27.6010431Z /home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.6021894Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.6074609Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-10T21:20:27.6109916Z /github/runner_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.6117857Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.6162805Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-10T21:20:27.6201364Z /github/runner_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.6210709Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config
+2026-12-10T21:20:27.6256284Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T21:20:27.6523739Z Removing credentials config '/home/runner/work/_temp/git-credentials-7708ef70-3855-42a5-9311-86a87eed09e7.config'
+2026-12-10T21:20:27.6525166Z ##[endgroup]
+2026-12-10T21:20:27.6792682Z ##[group]Run actions/setup-node@v6
+2026-12-10T21:20:27.6792987Z with:
+2026-12-10T21:20:27.6793197Z   node-version: 24
+2026-12-10T21:20:27.6793419Z   cache: npm
+2026-12-10T21:20:27.6793638Z   check-latest: false
+2026-12-10T21:20:27.6796065Z   token: ***
+2026-12-10T21:20:27.6796311Z   package-manager-cache: true
+2026-12-10T21:20:27.6796577Z env:
+2026-12-10T21:20:27.6796771Z   CI: true
+2026-12-10T21:20:27.6796996Z ##[endgroup]
+2026-12-10T21:20:27.8267108Z Found in cache @ /opt/hostedtoolcache/node/24.22.3/x64
+2026-12-10T21:20:27.8267881Z ##[group]Environment details
+2026-12-10T21:20:28.2392489Z node: v24.22.3
+2026-12-10T21:20:28.2393074Z npm: 11.19.1
+2026-12-10T21:20:28.2393420Z yarn: 1.22.22
+2026-12-10T21:20:28.2394629Z ##[endgroup]
+2026-12-10T21:20:28.2416871Z [command]/opt/hostedtoolcache/node/24.22.3/x64/bin/npm config get cache
+2026-12-10T21:20:28.4083358Z /home/runner/.npm
+2026-12-10T21:20:28.5055496Z Cache hit for: node-cache-Linux-x64-npm-f6b9c2825c30a9d191c3cf65dbd8411d7c14e6d0a8608adbacc4abbaa2f635d8
+2026-12-10T21:20:28.7476509Z Received 6803584 of 6803584 (100.0%), 37.1 MBs/sec
+2026-12-10T21:20:28.7476929Z Cache Size: ~6 MB (6803584 B)
+2026-12-10T21:20:28.7500258Z [command]/usr/bin/tar -xf /home/runner/work/_temp/aab7b7ef-376a-465a-b5aa-82859fa8feb7/cache.tzst -P -C /home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter --use-compress-program unzstd
+2026-12-10T21:20:28.7786851Z Cache restored successfully
+2026-12-10T21:20:28.7795100Z Cache restored from key: node-cache-Linux-x64-npm-f6b9c2825c30a9d191c3cf65dbd8411d7c14e6d0a8608adbacc4abbaa2f635d8
+2026-12-10T21:20:28.7969527Z ##[group]Run mkdir -p test-results
+2026-12-10T21:20:28.7969915Z [36;1mmkdir -p test-results[0m
+2026-12-10T21:20:28.8030358Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:20:28.8030744Z env:
+2026-12-10T21:20:28.8030961Z   CI: true
+2026-12-10T21:20:28.8031177Z ##[endgroup]
+2026-12-10T21:20:28.8171213Z ##[group]Run npm ci --ignore-scripts 2>&1 | tee test-results/npm-ci.log
+2026-12-10T21:20:28.8172041Z [36;1mnpm ci --ignore-scripts 2>&1 | tee test-results/npm-ci.log[0m
+2026-12-10T21:20:28.8216582Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:20:28.8216955Z env:
+2026-12-10T21:20:28.8217163Z   CI: true
+2026-12-10T21:20:28.8217378Z ##[endgroup]
+2026-12-10T21:20:30.2705170Z npm warn deprecated whatwg-encoding@3.1.1: Use @exodus/bytes instead for a more spec-conformant and faster implementation
+2026-12-10T21:20:30.6664778Z 
+2026-12-10T21:20:30.6665714Z added 41 packages, and audited 42 packages in 2s
+2026-12-10T21:20:30.6666100Z 
+2026-12-10T21:20:30.6673693Z 7 packages are looking for funding
+2026-12-10T21:20:30.6674462Z   run `npm fund` for details
+2026-12-10T21:20:30.6699961Z 
+2026-12-10T21:20:30.6700628Z 1 high severity vulnerability
+2026-12-10T21:20:30.6701261Z 
+2026-12-10T21:20:30.6702037Z To address all issues, run:
+2026-12-10T21:20:30.6702640Z   npm audit fix
+2026-12-10T21:20:30.6702875Z 
+2026-12-10T21:20:30.6703087Z Run `npm audit` for details.
+2026-12-10T21:20:30.7188770Z ##[group]Run node --check userscript/Google_AI_Canvas_Exporter.user.js 2>&1 | tee test-results/syntax.log
+2026-12-10T21:20:30.7189572Z [36;1mnode --check userscript/Google_AI_Canvas_Exporter.user.js 2>&1 | tee test-results/syntax.log[0m
+2026-12-10T21:20:30.7190277Z [36;1mnode --check test/browser-december-validation.mjs 2>&1 | tee -a test-results/syntax.log[0m
+2026-12-10T21:20:30.7190922Z [36;1mnode --check test/browser-active-followup.mjs 2>&1 | tee -a test-results/syntax.log[0m
+2026-12-10T21:20:30.7191811Z [36;1mnode --check test/browser-history-disabled.mjs 2>&1 | tee -a test-results/syntax.log[0m
+2026-12-10T21:20:30.7237032Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:20:30.7237401Z env:
+2026-12-10T21:20:30.7237616Z   CI: true
+2026-12-10T21:20:30.7237828Z ##[endgroup]
+2026-12-10T21:20:30.8480953Z ##[group]Run npm test 2>&1 | tee test-results/fixtures.tap
+2026-12-10T21:20:30.8481430Z [36;1mnpm test 2>&1 | tee test-results/fixtures.tap[0m
+2026-12-10T21:20:30.8526914Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:20:30.8527274Z env:
+2026-12-10T21:20:30.8527487Z   CI: true
+2026-12-10T21:20:30.8527742Z   NODE_OPTIONS: --test-reporter=tap
+2026-12-10T21:20:30.8528022Z ##[endgroup]
+2026-12-10T21:20:30.9700677Z 
+2026-12-10T21:20:30.9701127Z > test
+2026-12-10T21:20:30.9701755Z > node --test test/*.test.mjs
+2026-12-10T21:20:30.9702052Z 
+2026-12-10T21:20:31.0542948Z TAP version 13
+2026-12-10T21:20:31.7751460Z # Subtest: stable mtid takes precedence over rotating mstk and follow-up q parameters
+2026-12-10T21:20:31.7770360Z ok 1 - stable mtid takes precedence over rotating mstk and follow-up q parameters
+2026-12-10T21:20:31.7819849Z   ---
+2026-12-10T21:20:31.7820354Z   duration_ms: 183.066017
+2026-12-10T21:20:31.7832268Z   type: 'test'
+2026-12-10T21:20:31.7852548Z   ...
+2026-12-10T21:20:32.6293702Z # Subtest: same-thread follow-up URL rewrite preserves earlier turns and the existing FAB node
+2026-12-10T21:20:32.6295562Z ok 2 - same-thread follow-up URL rewrite preserves earlier turns and the existing FAB node
+2026-12-10T21:20:32.6296456Z   ---
+2026-12-10T21:20:32.6297068Z   duration_ms: 900.344447
+2026-12-10T21:20:32.6297671Z   type: 'test'
+2026-12-10T21:20:32.6312547Z   ...
+2026-12-10T21:20:33.4384604Z # Subtest: a same-query replaceState promotion to mtid preserves connected owned evidence
+2026-12-10T21:20:33.4392016Z ok 3 - a same-query replaceState promotion to mtid preserves connected owned evidence
+2026-12-10T21:20:33.4395970Z   ---
+2026-12-10T21:20:33.4396756Z   duration_ms: 798.141236
+2026-12-10T21:20:33.4397514Z   type: 'test'
+2026-12-10T21:20:33.4440706Z   ...
+2026-12-10T21:20:34.2383635Z # Subtest: same-query mstk rotation without strong identity preserves a replaceState continuation
+2026-12-10T21:20:34.2393047Z ok 4 - same-query mstk rotation without strong identity preserves a replaceState continuation
+2026-12-10T21:20:34.2402244Z   ---
+2026-12-10T21:20:34.2412386Z   duration_ms: 811.618453
+2026-12-10T21:20:34.2422115Z   type: 'test'
+2026-12-10T21:20:34.2482187Z   ...
+2026-12-10T21:20:35.0589544Z # Subtest: weak query-changing continuation requires retained owned prefix and a new trailing turn
+2026-12-10T21:20:35.0596130Z ok 5 - weak query-changing continuation requires retained owned prefix and a new trailing turn
+2026-12-10T21:20:35.0596898Z   ---
+2026-12-10T21:20:35.0597242Z   duration_ms: 843.045248
+2026-12-10T21:20:35.0597625Z   type: 'test'
+2026-12-10T21:20:35.8398503Z   ...
+2026-12-10T21:20:35.8399400Z # Subtest: weak query change with only retained stale DOM remains a navigation boundary
+2026-12-10T21:20:35.8402828Z ok 6 - weak query change with only retained stale DOM remains a navigation boundary
+2026-12-10T21:20:35.8403488Z   ---
+2026-12-10T21:20:35.8403829Z   duration_ms: 780.444881
+2026-12-10T21:20:35.8404097Z   type: 'test'
+2026-12-10T21:20:35.8404353Z   ...
+2026-12-10T21:20:36.6143238Z # Subtest: pushState to a newly identified thread does not silently use weak-route DOM
+2026-12-10T21:20:36.6144355Z ok 7 - pushState to a newly identified thread does not silently use weak-route DOM
+2026-12-10T21:20:36.6145656Z   ---
+2026-12-10T21:20:36.6146219Z   duration_ms: 778.346394
+2026-12-10T21:20:36.6147070Z   type: 'test'
+2026-12-10T21:20:36.6147667Z   ...
+2026-12-10T21:20:37.3995634Z # Subtest: conflicting mtid change cannot be masked by the old selected history button
+2026-12-10T21:20:37.3996498Z ok 8 - conflicting mtid change cannot be masked by the old selected history button
+2026-12-10T21:20:37.3996978Z   ---
+2026-12-10T21:20:37.3997213Z   duration_ms: 778.286053
+2026-12-10T21:20:37.3997527Z   type: 'test'
+2026-12-10T21:20:37.3997752Z   ...
+2026-12-10T21:20:38.3814582Z # Subtest: same-thread complete host replacement retains detached history without a blinking FAB
+2026-12-10T21:20:38.3816494Z ok 9 - same-thread complete host replacement retains detached history without a blinking FAB
+2026-12-10T21:20:38.3817500Z   ---
+2026-12-10T21:20:38.3817864Z   duration_ms: 982.02336
+2026-12-10T21:20:38.3818268Z   type: 'test'
+2026-12-10T21:20:38.3818995Z   ...
+2026-12-10T21:20:39.8647271Z # Subtest: brief same-thread host absence does not destroy cached conversation state
+2026-12-10T21:20:39.8648486Z ok 10 - brief same-thread host absence does not destroy cached conversation state
+2026-12-10T21:20:39.8672663Z   ---
+2026-12-10T21:20:39.8673073Z   duration_ms: 1481.279938
+2026-12-10T21:20:39.8673522Z   type: 'test'
+2026-12-10T21:20:39.8673865Z   ...
+2026-12-10T21:20:40.6053514Z # Subtest: a visible same-thread replacement host wins over a retained hidden host without losing cached turns or the FAB
+2026-12-10T21:20:40.6055289Z ok 11 - a visible same-thread replacement host wins over a retained hidden host without losing cached turns or the FAB
+2026-12-10T21:20:40.6056173Z   ---
+2026-12-10T21:20:40.6056522Z   duration_ms: 742.499636
+2026-12-10T21:20:40.6056981Z   type: 'test'
+2026-12-10T21:20:40.6057336Z   ...
+2026-12-10T21:20:41.2946320Z # Subtest: a real mtid navigation with hidden retained old host exports only the new visible host
+2026-12-10T21:20:41.2950299Z ok 12 - a real mtid navigation with hidden retained old host exports only the new visible host
+2026-12-10T21:20:41.2951411Z   ---
+2026-12-10T21:20:41.2952247Z   duration_ms: 692.162337
+2026-12-10T21:20:41.2952717Z   type: 'test'
+2026-12-10T21:20:41.2953070Z   ...
+2026-12-10T21:20:42.0030122Z # Subtest: URL-first weak continuation restores history only after the same host gains a new trailing turn
+2026-12-10T21:20:42.0031898Z ok 13 - URL-first weak continuation restores history only after the same host gains a new trailing turn
+2026-12-10T21:20:42.0032803Z   ---
+2026-12-10T21:20:42.0033188Z   duration_ms: 706.271533
+2026-12-10T21:20:42.0033850Z   type: 'test'
+2026-12-10T21:20:42.0034393Z   ...
+2026-12-10T21:20:42.7097610Z # Subtest: URL-first weak navigation cannot restore detached history from a replacement host
+2026-12-10T21:20:42.7099804Z ok 14 - URL-first weak navigation cannot restore detached history from a replacement host
+2026-12-10T21:20:42.7100918Z   ---
+2026-12-10T21:20:42.7101482Z   duration_ms: 701.618777
+2026-12-10T21:20:42.7102372Z   type: 'test'
+2026-12-10T21:20:42.7102916Z   ...
+2026-12-10T21:20:43.5193399Z # Subtest: explicit New chat navigation stays a boundary even with a retained prefix and new trailing turn
+2026-12-10T21:20:43.5194975Z ok 15 - explicit New chat navigation stays a boundary even with a retained prefix and new trailing turn
+2026-12-10T21:20:43.5195887Z   ---
+2026-12-10T21:20:43.5196760Z   duration_ms: 801.611333
+2026-12-10T21:20:43.5197270Z   type: 'test'
+2026-12-10T21:20:43.5197679Z   ...
+2026-12-10T21:20:44.9777416Z # Subtest: rewriting an owned prompt and answer cannot prove continuation and carry detached prior history
+2026-12-10T21:20:44.9778906Z ok 16 - rewriting an owned prompt and answer cannot prove continuation and carry detached prior history
+2026-12-10T21:20:44.9779774Z   ---
+2026-12-10T21:20:44.9780125Z   duration_ms: 1471.525247
+2026-12-10T21:20:44.9780537Z   type: 'test'
+2026-12-10T21:20:44.9780884Z   ...
+2026-12-10T21:20:45.7628582Z # Subtest: a hidden host thread marker corroborates matching late mtid promotion after query replacement
+2026-12-10T21:20:45.7630194Z ok 17 - a hidden host thread marker corroborates matching late mtid promotion after query replacement
+2026-12-10T21:20:45.7631045Z   ---
+2026-12-10T21:20:45.7631410Z   duration_ms: 780.237889
+2026-12-10T21:20:45.7632083Z   type: 'test'
+2026-12-10T21:20:45.7632450Z   ...
+2026-12-10T21:20:46.5383407Z # Subtest: a conflicting late mtid cannot inherit a hidden host marker even with the same query
+2026-12-10T21:20:46.5385279Z ok 18 - a conflicting late mtid cannot inherit a hidden host marker even with the same query
+2026-12-10T21:20:46.5386256Z   ---
+2026-12-10T21:20:46.5386823Z   duration_ms: 779.977356
+2026-12-10T21:20:46.5387520Z   type: 'test'
+2026-12-10T21:20:46.5388088Z   ...
+2026-12-10T21:20:47.3150521Z # Subtest: a host marker alone is not authority to merge an otherwise ambiguous changed-query navigation
+2026-12-10T21:20:47.3152083Z ok 19 - a host marker alone is not authority to merge an otherwise ambiguous changed-query navigation
+2026-12-10T21:20:47.3152827Z   ---
+2026-12-10T21:20:47.3153155Z   duration_ms: 778.437263
+2026-12-10T21:20:47.3153536Z   type: 'test'
+2026-12-10T21:20:47.3153858Z   ...
+2026-12-10T21:20:48.1733050Z # Subtest: an explicit push back to a weak alias cannot re-adopt retained stale DOM through a route-key collision
+2026-12-10T21:20:48.1734554Z ok 20 - an explicit push back to a weak alias cannot re-adopt retained stale DOM through a route-key collision
+2026-12-10T21:20:48.1735404Z   ---
+2026-12-10T21:20:48.1735757Z   duration_ms: 860.182126
+2026-12-10T21:20:48.1736162Z   type: 'test'
+2026-12-10T21:20:48.1736518Z   ...
+2026-12-10T21:20:49.1455321Z # Subtest: smstk-only shared AI Mode URLs activate from real turns and preserve same-token updates
+2026-12-10T21:20:49.1456608Z ok 21 - smstk-only shared AI Mode URLs activate from real turns and preserve same-token updates
+2026-12-10T21:20:49.1457327Z   ---
+2026-12-10T21:20:49.1457672Z   duration_ms: 981.769503
+2026-12-10T21:20:49.1458042Z   type: 'test'
+2026-12-10T21:20:49.1458361Z   ...
+2026-12-10T21:20:49.5650100Z # Subtest: an smstk-only shared URL with no actual conversation stays inactive
+2026-12-10T21:20:49.5650959Z ok 22 - an smstk-only shared URL with no actual conversation stays inactive
+2026-12-10T21:20:49.5651379Z   ---
+2026-12-10T21:20:49.5651886Z   duration_ms: 405.479359
+2026-12-10T21:20:49.5652159Z   type: 'test'
+2026-12-10T21:20:49.5652418Z   ...
+2026-12-10T21:20:49.9007571Z # Subtest: initial hydration preserves distinct simultaneous identical anonymous segments
+2026-12-10T21:20:49.9008369Z ok 23 - initial hydration preserves distinct simultaneous identical anonymous segments
+2026-12-10T21:20:49.9008825Z   ---
+2026-12-10T21:20:49.9009058Z   duration_ms: 343.499709
+2026-12-10T21:20:49.9009317Z   type: 'test'
+2026-12-10T21:20:49.9009577Z   ...
+2026-12-10T21:20:50.5164087Z # Subtest: reopening hydration refreshes timestamp and body even when cached turn count is unchanged
+2026-12-10T21:20:50.5165901Z ok 24 - reopening hydration refreshes timestamp and body even when cached turn count is unchanged
+2026-12-10T21:20:50.5166862Z   ---
+2026-12-10T21:20:50.5167428Z   duration_ms: 612.594615
+2026-12-10T21:20:50.5168168Z   type: 'test'
+2026-12-10T21:20:50.5168549Z   ...
+2026-12-10T21:20:51.1183459Z # Subtest: same-count mounted replacement invalidates the hydration memo and discovers the new turn
+2026-12-10T21:20:51.1184902Z ok 25 - same-count mounted replacement invalidates the hydration memo and discovers the new turn
+2026-12-10T21:20:51.1186148Z   ---
+2026-12-10T21:20:51.1186621Z   duration_ms: 600.224065
+2026-12-10T21:20:51.1187019Z   type: 'test'
+2026-12-10T21:20:51.1187350Z   ...
+2026-12-10T21:20:51.7253998Z # Subtest: hydration discovers a descendant conversation viewport and restores its position
+2026-12-10T21:20:51.7255747Z ok 26 - hydration discovers a descendant conversation viewport and restores its position
+2026-12-10T21:20:51.7256523Z   ---
+2026-12-10T21:20:51.7256871Z   duration_ms: 602.129025
+2026-12-10T21:20:51.7257276Z   type: 'test'
+2026-12-10T21:20:51.7257601Z   ...
+2026-12-10T21:20:52.5035010Z # Subtest: same-thread URL rewrite and appended follow-up do not cancel an ongoing virtualized hydration
+2026-12-10T21:20:52.5036803Z ok 27 - same-thread URL rewrite and appended follow-up do not cancel an ongoing virtualized hydration
+2026-12-10T21:20:52.5046509Z   ---
+2026-12-10T21:20:52.5047041Z   duration_ms: 787.294066
+2026-12-10T21:20:52.5047493Z   type: 'test'
+2026-12-10T21:20:52.5047835Z   ...
+2026-12-10T21:20:52.7001123Z # Subtest: a real thread change cancels hydration and cannot approve the previous thread DOM
+2026-12-10T21:20:52.7002204Z ok 28 - a real thread change cancels hydration and cannot approve the previous thread DOM
+2026-12-10T21:20:52.7002669Z   ---
+2026-12-10T21:20:52.7002907Z   duration_ms: 198.718135
+2026-12-10T21:20:52.7003528Z   type: 'test'
+2026-12-10T21:20:52.7003769Z   ...
+2026-12-10T21:20:53.7022096Z # Subtest: characterData-only streaming is not falsely completed before the final observed content
+2026-12-10T21:20:53.7023129Z ok 29 - characterData-only streaming is not falsely completed before the final observed content
+2026-12-10T21:20:53.7023725Z   ---
+2026-12-10T21:20:53.7024045Z   duration_ms: 1002.668575
+2026-12-10T21:20:53.7024426Z   type: 'test'
+2026-12-10T21:20:53.7024744Z   ...
+2026-12-10T21:20:54.9233911Z # Subtest: continuous response streaming advances discovery before the mutation stream stops
+2026-12-10T21:20:54.9235151Z ok 30 - continuous response streaming advances discovery before the mutation stream stops
+2026-12-10T21:20:54.9238245Z   ---
+2026-12-10T21:20:54.9238700Z   duration_ms: 1217.580536
+2026-12-10T21:20:54.9239180Z   type: 'test'
+2026-12-10T21:20:54.9239636Z   ...
+2026-12-10T21:20:55.5147389Z # Subtest: unchanged completed hydration reuses its result without another scroll pass or conversion
+2026-12-10T21:20:55.5148654Z ok 31 - unchanged completed hydration reuses its result without another scroll pass or conversion
+2026-12-10T21:20:55.5149141Z   ---
+2026-12-10T21:20:55.5149369Z   duration_ms: 593.752171
+2026-12-10T21:20:55.5149634Z   type: 'test'
+2026-12-10T21:20:55.5149848Z   ...
+2026-12-10T21:20:56.3047630Z # Subtest: a burst of response/metadata updates is coalesced and retains one accurate cached turn
+2026-12-10T21:20:56.3048983Z ok 32 - a burst of response/metadata updates is coalesced and retains one accurate cached turn
+2026-12-10T21:20:56.3049857Z   ---
+2026-12-10T21:20:56.3050408Z   duration_ms: 762.700358
+2026-12-10T21:20:56.3050998Z   type: 'test'
+2026-12-10T21:20:56.3051473Z   ...
+2026-12-10T21:20:57.2425712Z # Subtest: a pending export cannot download after panel-close
+2026-12-10T21:20:57.2426597Z ok 33 - a pending export cannot download after panel-close
+2026-12-10T21:20:57.2427168Z   ---
+2026-12-10T21:20:57.2427492Z   duration_ms: 944.387911
+2026-12-10T21:20:57.2427905Z   type: 'test'
+2026-12-10T21:20:57.2428210Z   ...
+2026-12-10T21:20:58.4921166Z # Subtest: a pending export cannot download after different-thread
+2026-12-10T21:20:58.4922295Z ok 34 - a pending export cannot download after different-thread
+2026-12-10T21:20:58.4923012Z   ---
+2026-12-10T21:20:58.4923406Z   duration_ms: 935.871427
+2026-12-10T21:20:58.4923881Z   type: 'test'
+2026-12-10T21:20:58.4924269Z   ...
+2026-12-10T21:20:59.2005326Z # Subtest: an ordinary open panel avoids per-turn visibility scans when no review is needed
+2026-12-10T21:20:59.2006507Z ok 35 - an ordinary open panel avoids per-turn visibility scans when no review is needed
+2026-12-10T21:20:59.2007572Z   ---
+2026-12-10T21:20:59.2007899Z   duration_ms: 1055.955199
+2026-12-10T21:20:59.2008286Z   type: 'test'
+2026-12-10T21:20:59.2008609Z   ...
+2026-12-10T21:20:59.2400410Z # Subtest: diagnostics ship disabled with no production debug/test API or console output
+2026-12-10T21:20:59.2402256Z ok 36 - diagnostics ship disabled with no production debug/test API or console output
+2026-12-10T21:20:59.2407856Z   ---
+2026-12-10T21:20:59.2408465Z   duration_ms: 193.141155
+2026-12-10T21:20:59.2409151Z   type: 'test'
+2026-12-10T21:20:59.2409552Z   ...
+2026-12-10T21:20:59.2410298Z # Subtest: enabled production diagnostics expose only a source-free report and fixed banner
+2026-12-10T21:20:59.2411769Z ok 37 - enabled production diagnostics expose only a source-free report and fixed banner
+2026-12-10T21:20:59.2412668Z   ---
+2026-12-10T21:20:59.2413203Z   duration_ms: 74.753258
+2026-12-10T21:20:59.2413790Z   type: 'test'
+2026-12-10T21:20:59.2414349Z   ...
+2026-12-10T21:20:59.2415439Z # Subtest: report snapshots are defensive copies and repeated reads have no logging or IO effects
+2026-12-10T21:20:59.2416925Z ok 38 - report snapshots are defensive copies and repeated reads have no logging or IO effects
+2026-12-10T21:20:59.2417979Z   ---
+2026-12-10T21:20:59.2418569Z   duration_ms: 71.368102
+2026-12-10T21:20:59.2419171Z   type: 'test'
+2026-12-10T21:20:59.2419709Z   ...
+2026-12-10T21:20:59.2421144Z # Subtest: diagnostic event counts cover prompt/date fallbacks and route/UI changes without their content
+2026-12-10T21:20:59.2422961Z ok 39 - diagnostic event counts cover prompt/date fallbacks and route/UI changes without their content
+2026-12-10T21:20:59.2423972Z   ---
+2026-12-10T21:20:59.2424504Z   duration_ms: 46.018021
+2026-12-10T21:20:59.2425100Z   type: 'test'
+2026-12-10T21:20:59.2425642Z   ...
+2026-12-10T21:20:59.2426596Z # Subtest: HTML export diagnostics do not log or retain canvas title, source URL or HTML
+2026-12-10T21:20:59.2427950Z ok 40 - HTML export diagnostics do not log or retain canvas title, source URL or HTML
+2026-12-10T21:20:59.2428841Z   ---
+2026-12-10T21:20:59.2429378Z   duration_ms: 260.037691
+2026-12-10T21:20:59.2429998Z   type: 'test'
+2026-12-10T21:20:59.2430530Z   ...
+2026-12-10T21:20:59.2431833Z # Subtest: weak-route diagnostics explain continuity without exposing private identity or mutating reports
+2026-12-10T21:20:59.2433482Z ok 41 - weak-route diagnostics explain continuity without exposing private identity or mutating reports
+2026-12-10T21:20:59.2434439Z   ---
+2026-12-10T21:20:59.2434984Z   duration_ms: 104.508804
+2026-12-10T21:20:59.2435598Z   type: 'test'
+2026-12-10T21:20:59.2436142Z   ...
+2026-12-10T21:20:59.2437166Z # Subtest: December prompt cleaning: heading strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2438635Z ok 42 - December prompt cleaning: heading strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2439583Z   ---
+2026-12-10T21:20:59.2440126Z   duration_ms: 84.218172
+2026-12-10T21:20:59.2440719Z   type: 'test'
+2026-12-10T21:20:59.2441247Z   ...
+2026-12-10T21:20:59.2442588Z # Subtest: December prompt cleaning: headingless classic strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2444271Z ok 43 - December prompt cleaning: headingless classic strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2445314Z   ---
+2026-12-10T21:20:59.2445877Z   duration_ms: 32.531222
+2026-12-10T21:20:59.2446468Z   type: 'test'
+2026-12-10T21:20:59.2447004Z   ...
+2026-12-10T21:20:59.2448078Z # Subtest: December prompt cleaning: mixed strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2449512Z ok 44 - December prompt cleaning: mixed strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2450442Z   ---
+2026-12-10T21:20:59.2450969Z   duration_ms: 19.056049
+2026-12-10T21:20:59.2451730Z   type: 'test'
+2026-12-10T21:20:59.2452282Z   ...
+2026-12-10T21:20:59.2453316Z # Subtest: December prompt cleaning: legacy strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2455122Z ok 45 - December prompt cleaning: legacy strips UI metadata and preserves authored temporal text
+2026-12-10T21:20:59.2456063Z   ---
+2026-12-10T21:20:59.2456588Z   duration_ms: 23.223565
+2026-12-10T21:20:59.2457146Z   type: 'test'
+2026-12-10T21:20:59.2457850Z   ...
+2026-12-10T21:20:59.2458756Z # Subtest: headingless prompt does not need an English copy-button aria-label
+2026-12-10T21:20:59.2459936Z ok 46 - headingless prompt does not need an English copy-button aria-label
+2026-12-10T21:20:59.2460715Z   ---
+2026-12-10T21:20:59.2461218Z   duration_ms: 36.675371
+2026-12-10T21:20:59.2461995Z   type: 'test'
+2026-12-10T21:20:59.2462543Z   ...
+2026-12-10T21:20:59.2463569Z # Subtest: backward compatibility: classic copy-label fallback still extracts unavailable prompt text
+2026-12-10T21:20:59.2465081Z ok 47 - backward compatibility: classic copy-label fallback still extracts unavailable prompt text
+2026-12-10T21:20:59.2466188Z   ---
+2026-12-10T21:20:59.2466852Z   duration_ms: 13.779261
+2026-12-10T21:20:59.2467520Z   type: 'test'
+2026-12-10T21:20:59.2468052Z   ...
+2026-12-10T21:20:59.2468926Z # Subtest: blank prompt UI and response-only headings do not become user prompts
+2026-12-10T21:20:59.2470159Z ok 48 - blank prompt UI and response-only headings do not become user prompts
+2026-12-10T21:20:59.2471099Z   ---
+2026-12-10T21:20:59.2472096Z   duration_ms: 14.834082
+2026-12-10T21:20:59.2472746Z   type: 'test'
+2026-12-10T21:20:59.2473264Z   ...
+2026-12-10T21:20:59.2474180Z # Subtest: prompt metadata appears once in Markdown and disappears when Turn dates is off
+2026-12-10T21:20:59.2475453Z ok 49 - prompt metadata appears once in Markdown and disappears when Turn dates is off
+2026-12-10T21:20:59.2476367Z   ---
+2026-12-10T21:20:59.2476891Z   duration_ms: 48.813527
+2026-12-10T21:20:59.2477470Z   type: 'test'
+2026-12-10T21:20:59.2477985Z   ...
+2026-12-10T21:20:59.2478927Z # Subtest: nested machine-readable datetime wins over its enclosing display-label wrapper
+2026-12-10T21:20:59.2480284Z ok 50 - nested machine-readable datetime wins over its enclosing display-label wrapper
+2026-12-10T21:20:59.2481151Z   ---
+2026-12-10T21:20:59.2481867Z   duration_ms: 35.783596
+2026-12-10T21:20:59.2482455Z   type: 'test'
+2026-12-10T21:20:59.2482986Z   ...
+2026-12-10T21:20:59.2483968Z # Subtest: display-only metadata is retained as supplied, without inventing a date or timezone
+2026-12-10T21:20:59.2485341Z ok 51 - display-only metadata is retained as supplied, without inventing a date or timezone
+2026-12-10T21:20:59.2486244Z   ---
+2026-12-10T21:20:59.2486775Z   duration_ms: 20.170039
+2026-12-10T21:20:59.2487349Z   type: 'test'
+2026-12-10T21:20:59.2487874Z   ...
+2026-12-10T21:20:59.2488855Z # Subtest: date siblings outside an extra prompt wrapper stay associated with their own turn
+2026-12-10T21:20:59.2490156Z ok 52 - date siblings outside an extra prompt wrapper stay associated with their own turn
+2026-12-10T21:20:59.2491085Z   ---
+2026-12-10T21:20:59.2491840Z   duration_ms: 17.253671
+2026-12-10T21:20:59.2492486Z   type: 'test'
+2026-12-10T21:20:59.2493039Z   ...
+2026-12-10T21:20:59.2494094Z # Subtest: separate legacy prompt container supplies its own date to the following response segment
+2026-12-10T21:20:59.2495566Z ok 53 - separate legacy prompt container supplies its own date to the following response segment
+2026-12-10T21:20:59.2496525Z   ---
+2026-12-10T21:20:59.2497093Z   duration_ms: 14.618316
+2026-12-10T21:20:59.2497687Z   type: 'test'
+2026-12-10T21:20:59.2498236Z   ...
+2026-12-10T21:20:59.2499234Z # Subtest: a date absent from one turn is not borrowed from the next turn via their shared host
+2026-12-10T21:20:59.2500583Z ok 54 - a date absent from one turn is not borrowed from the next turn via their shared host
+2026-12-10T21:20:59.2501480Z   ---
+2026-12-10T21:20:59.2502246Z   duration_ms: 21.448647
+2026-12-10T21:20:59.2502848Z   type: 'test'
+2026-12-10T21:20:59.2503369Z   ...
+2026-12-10T21:20:59.2504177Z # Subtest: response-body time elements are content, not turn metadata
+2026-12-10T21:20:59.2505599Z ok 55 - response-body time elements are content, not turn metadata
+2026-12-10T21:20:59.2506382Z   ---
+2026-12-10T21:20:59.2506982Z   duration_ms: 13.614252
+2026-12-10T21:20:59.2507648Z   type: 'test'
+2026-12-10T21:20:59.2508192Z   ...
+2026-12-10T21:20:59.2509106Z # Subtest: stable DOM turn refreshes its timestamp without duplicating cached turns
+2026-12-10T21:20:59.2510394Z ok 56 - stable DOM turn refreshes its timestamp without duplicating cached turns
+2026-12-10T21:20:59.2511254Z   ---
+2026-12-10T21:20:59.2512070Z   duration_ms: 30.442241
+2026-12-10T21:20:59.2512705Z   type: 'test'
+2026-12-10T21:20:59.2513261Z   ...
+2026-12-10T21:20:59.2514312Z # Subtest: turn without DOM identity does not duplicate when a timestamp appears after first capture
+2026-12-10T21:20:59.2515816Z ok 57 - turn without DOM identity does not duplicate when a timestamp appears after first capture
+2026-12-10T21:20:59.2516782Z   ---
+2026-12-10T21:20:59.2517345Z   duration_ms: 16.851714
+2026-12-10T21:20:59.2517943Z   type: 'test'
+2026-12-10T21:20:59.2518501Z   ...
+2026-12-10T21:20:59.2519436Z # Subtest: stable DOM turn refreshes prompt content even while its answer is unchanged
+2026-12-10T21:20:59.2520703Z ok 58 - stable DOM turn refreshes prompt content even while its answer is unchanged
+2026-12-10T21:20:59.2521983Z   ---
+2026-12-10T21:20:59.2522597Z   duration_ms: 17.077445
+2026-12-10T21:20:59.2523193Z   type: 'test'
+2026-12-10T21:20:59.2523944Z   ...
+2026-12-10T21:20:59.2524861Z # Subtest: a hidden preferred heading falls back to the visible prompt container
+2026-12-10T21:20:59.2526075Z ok 59 - a hidden preferred heading falls back to the visible prompt container
+2026-12-10T21:20:59.2526884Z   ---
+2026-12-10T21:20:59.2527410Z   duration_ms: 7.269844
+2026-12-10T21:20:59.2527965Z   type: 'test'
+2026-12-10T21:20:59.2528495Z   ...
+2026-12-10T21:20:59.2529475Z # Subtest: a preferred mixed-text node within hidden UI does not override visible prompt text
+2026-12-10T21:20:59.2530889Z ok 60 - a preferred mixed-text node within hidden UI does not override visible prompt text
+2026-12-10T21:20:59.2532008Z   ---
+2026-12-10T21:20:59.2532538Z   duration_ms: 7.389084
+2026-12-10T21:20:59.2533112Z   type: 'test'
+2026-12-10T21:20:59.2533626Z   ...
+2026-12-10T21:20:59.2534313Z # Subtest: remounting an anonymous turn after its date arrives does not duplicate the cached snapshot
+2026-12-10T21:20:59.2535293Z ok 61 - remounting an anonymous turn after its date arrives does not duplicate the cached snapshot
+2026-12-10T21:20:59.2535907Z   ---
+2026-12-10T21:20:59.2536283Z   duration_ms: 24.120366
+2026-12-10T21:20:59.2536691Z   type: 'test'
+2026-12-10T21:20:59.2537066Z   ...
+2026-12-10T21:20:59.2537710Z # Subtest: remounting an anonymous turn after its answer streams preserves one updated snapshot
+2026-12-10T21:20:59.2538608Z ok 62 - remounting an anonymous turn after its answer streams preserves one updated snapshot
+2026-12-10T21:20:59.2539230Z   ---
+2026-12-10T21:20:59.2539599Z   duration_ms: 31.496932
+2026-12-10T21:20:59.2540004Z   type: 'test'
+2026-12-10T21:20:59.2540390Z   ...
+2026-12-10T21:20:59.2541045Z # Subtest: separate anonymous turns with equal prompt and answer but distinct dates stay separate
+2026-12-10T21:20:59.2542946Z ok 63 - separate anonymous turns with equal prompt and answer but distinct dates stay separate
+2026-12-10T21:20:59.2543686Z   ---
+2026-12-10T21:20:59.2543993Z   duration_ms: 22.487184
+2026-12-10T21:20:59.2544371Z   type: 'test'
+2026-12-10T21:20:59.2544690Z   ...
+2026-12-10T21:20:59.2545227Z # Subtest: a recycled anonymous DOM node with a different prompt keeps both genuine turns
+2026-12-10T21:20:59.2545902Z ok 64 - a recycled anonymous DOM node with a different prompt keeps both genuine turns
+2026-12-10T21:20:59.2546328Z   ---
+2026-12-10T21:20:59.2546543Z   duration_ms: 16.74278
+2026-12-10T21:20:59.2546794Z   type: 'test'
+2026-12-10T21:20:59.2547018Z   ...
+2026-12-10T21:20:59.2547496Z # Subtest: mixed-response time prose stays out of metadata without a classic response selector
+2026-12-10T21:20:59.2548193Z ok 65 - mixed-response time prose stays out of metadata without a classic response selector
+2026-12-10T21:20:59.2548845Z   ---
+2026-12-10T21:20:59.2549057Z   duration_ms: 14.114336
+2026-12-10T21:20:59.2549299Z   type: 'test'
+2026-12-10T21:20:59.2549505Z   ...
+2026-12-10T21:20:59.2549984Z # Subtest: disabling Turn dates preserves temporal content authored in the prompt and response
+2026-12-10T21:20:59.2550665Z ok 66 - disabling Turn dates preserves temporal content authored in the prompt and response
+2026-12-10T21:20:59.2551082Z   ---
+2026-12-10T21:20:59.2551291Z   duration_ms: 11.944644
+2026-12-10T21:20:59.2551720Z   type: 'test'
+2026-12-10T21:20:59.2552013Z   ...
+2026-12-10T21:20:59.2552455Z # Subtest: userscript metadata targets HTTPS shims without a broad blob regex include
+2026-12-10T21:20:59.2553111Z ok 67 - userscript metadata targets HTTPS shims without a broad blob regex include
+2026-12-10T21:20:59.2553516Z   ---
+2026-12-10T21:20:59.2553720Z   duration_ms: 63.27044
+2026-12-10T21:20:59.2553955Z   type: 'test'
+2026-12-10T21:20:59.2554176Z   ...
+2026-12-10T21:20:59.2554586Z # Subtest: runtime gate fails closed on ordinary Search and empty AI Mode home
+2026-12-10T21:20:59.2555157Z ok 68 - runtime gate fails closed on ordinary Search and empty AI Mode home
+2026-12-10T21:20:59.2555544Z   ---
+2026-12-10T21:20:59.2555748Z   duration_ms: 121.720005
+2026-12-10T21:20:59.2555989Z   type: 'test'
+2026-12-10T21:20:59.2556200Z   ...
+2026-12-10T21:20:59.2556778Z # Subtest: one wrapper containing multiple .CKgc1d nodes exports every real turn
+2026-12-10T21:20:59.2557375Z ok 69 - one wrapper containing multiple .CKgc1d nodes exports every real turn
+2026-12-10T21:20:59.2557748Z   ---
+2026-12-10T21:20:59.2557951Z   duration_ms: 1537.76084
+2026-12-10T21:20:59.2558183Z   type: 'test'
+2026-12-10T21:20:59.2558383Z   ...
+2026-12-10T21:20:59.2558859Z # Subtest: virtualized replacement accumulates detached snapshots and route reset clears them
+2026-12-10T21:20:59.2559560Z ok 70 - virtualized replacement accumulates detached snapshots and route reset clears them
+2026-12-10T21:20:59.2559988Z   ---
+2026-12-10T21:20:59.2560196Z   duration_ms: 60.206118
+2026-12-10T21:20:59.2560429Z   type: 'test'
+2026-12-10T21:20:59.2560629Z   ...
+2026-12-10T21:20:59.2561048Z # Subtest: semantic route transitions remove stale UI and scope subsequent snapshots
+2026-12-10T21:20:59.2562004Z ok 71 - semantic route transitions remove stale UI and scope subsequent snapshots
+2026-12-10T21:20:59.2562425Z   ---
+2026-12-10T21:20:59.2562643Z   duration_ms: 128.545493
+2026-12-10T21:20:59.2562906Z   type: 'test'
+2026-12-10T21:20:59.2563120Z   ...
+2026-12-10T21:20:59.2563588Z # Subtest: bounded hydration walks a virtualized scroll container and restores its position
+2026-12-10T21:20:59.2564274Z ok 72 - bounded hydration walks a virtualized scroll container and restores its position
+2026-12-10T21:20:59.2564689Z   ---
+2026-12-10T21:20:59.2564895Z   duration_ms: 577.279291
+2026-12-10T21:20:59.2565141Z   type: 'test'
+2026-12-10T21:20:59.2565342Z   ...
+2026-12-10T21:20:59.2565779Z # Subtest: Markdown conversion matches the golden structure and strips Google UI noise
+2026-12-10T21:20:59.2566434Z ok 73 - Markdown conversion matches the golden structure and strips Google UI noise
+2026-12-10T21:20:59.2566831Z   ---
+2026-12-10T21:20:59.2567041Z   duration_ms: 35.696946
+2026-12-10T21:20:59.2567279Z   type: 'test'
+2026-12-10T21:20:59.2567490Z   ...
+2026-12-10T21:20:59.2568000Z # Subtest: long first-prompt filenames stay representative and bounded without changing short titles
+2026-12-10T21:20:59.2568743Z ok 74 - long first-prompt filenames stay representative and bounded without changing short titles
+2026-12-10T21:20:59.2569190Z   ---
+2026-12-10T21:20:59.2569402Z   duration_ms: 9.594335
+2026-12-10T21:20:59.2569635Z   type: 'test'
+2026-12-10T21:20:59.2569843Z   ...
+2026-12-10T21:20:59.2570376Z # Subtest: adjacent citations, nested emphasis, and literal code fences remain valid Markdown and preview HTML
+2026-12-10T21:20:59.2571176Z ok 75 - adjacent citations, nested emphasis, and literal code fences remain valid Markdown and preview HTML
+2026-12-10T21:20:59.2572295Z   ---
+2026-12-10T21:20:59.2572520Z   duration_ms: 19.933454
+2026-12-10T21:20:59.2572771Z   type: 'test'
+2026-12-10T21:20:59.2572985Z   ...
+2026-12-10T21:20:59.2573483Z # Subtest: generic response headings and code widgets keep turn dates outside balanced list fences
+2026-12-10T21:20:59.2574219Z ok 76 - generic response headings and code widgets keep turn dates outside balanced list fences
+2026-12-10T21:20:59.2574657Z   ---
+2026-12-10T21:20:59.2574870Z   duration_ms: 23.219341
+2026-12-10T21:20:59.2575110Z   type: 'test'
+2026-12-10T21:20:59.2575318Z   ...
+2026-12-10T21:20:59.2575757Z # Subtest: FAB badge and green-dot semantics distinguish conversation and canvas state
+2026-12-10T21:20:59.2576381Z ok 77 - FAB badge and green-dot semantics distinguish conversation and canvas state
+2026-12-10T21:20:59.2576771Z   ---
+2026-12-10T21:20:59.2576975Z   duration_ms: 66.202772
+2026-12-10T21:20:59.2577205Z   type: 'test'
+2026-12-10T21:20:59.2577409Z   ...
+2026-12-10T21:20:59.2577791Z # Subtest: canvas reconstruction preserves v4 compatibility invariants
+2026-12-10T21:20:59.2578340Z ok 78 - canvas reconstruction preserves v4 compatibility invariants
+2026-12-10T21:20:59.2578688Z   ---
+2026-12-10T21:20:59.2578894Z   duration_ms: 7.371342
+2026-12-10T21:20:59.2579135Z   type: 'test'
+2026-12-10T21:20:59.2579342Z   ...
+2026-12-10T21:20:59.2579924Z # Subtest: canvas discovery retries when the TgQPHd payload arrives after the iframe
+2026-12-10T21:20:59.2580560Z ok 79 - canvas discovery retries when the TgQPHd payload arrives after the iframe
+2026-12-10T21:20:59.2580952Z   ---
+2026-12-10T21:20:59.2581155Z   duration_ms: 1010.518756
+2026-12-10T21:20:59.2581402Z   type: 'test'
+2026-12-10T21:20:59.2581822Z   ...
+2026-12-10T21:20:59.2582258Z # Subtest: observer ignores irrelevant mutations and coalesces relevant additions
+2026-12-10T21:20:59.2582936Z ok 80 - observer ignores irrelevant mutations and coalesces relevant additions
+2026-12-10T21:20:59.2583323Z   ---
+2026-12-10T21:20:59.2583538Z   duration_ms: 1561.28364
+2026-12-10T21:20:59.2583777Z   type: 'test'
+2026-12-10T21:20:59.2583983Z   ...
+2026-12-10T21:20:59.2584541Z # Subtest: Formal Classification mixed-content fixture exports all segments, canvas, references, and full preview
+2026-12-10T21:20:59.2585391Z ok 81 - Formal Classification mixed-content fixture exports all segments, canvas, references, and full preview
+2026-12-10T21:20:59.2585923Z   ---
+2026-12-10T21:20:59.2586134Z   duration_ms: 7708.269713
+2026-12-10T21:20:59.2586374Z   type: 'test'
+2026-12-10T21:20:59.2586588Z   ...
+2026-12-10T21:20:59.2586985Z # Subtest: new Canvas UI exports authored HTML on a canvas-only AI Mode page
+2026-12-10T21:20:59.2587539Z ok 82 - new Canvas UI exports authored HTML on a canvas-only AI Mode page
+2026-12-10T21:20:59.2587904Z   ---
+2026-12-10T21:20:59.2588106Z   duration_ms: 37.836048
+2026-12-10T21:20:59.2588345Z   type: 'test'
+2026-12-10T21:20:59.2588549Z   ...
+2026-12-10T21:20:59.2588977Z # Subtest: export checkbox preferences survive panel reopen and a new page instance
+2026-12-10T21:20:59.2589605Z ok 83 - export checkbox preferences survive panel reopen and a new page instance
+2026-12-10T21:20:59.2589987Z   ---
+2026-12-10T21:20:59.2590195Z   duration_ms: 702.333742
+2026-12-10T21:20:59.2590431Z   type: 'test'
+2026-12-10T21:20:59.2590632Z   ...
+2026-12-10T21:20:59.2591007Z # Subtest: another open tab reloads preferences after a storage event
+2026-12-10T21:20:59.2591674Z ok 84 - another open tab reloads preferences after a storage event
+2026-12-10T21:20:59.2592027Z   ---
+2026-12-10T21:20:59.2592251Z   duration_ms: 684.992526
+2026-12-10T21:20:59.2592505Z   type: 'test'
+2026-12-10T21:20:59.2592726Z   ...
+2026-12-10T21:20:59.2593145Z # Subtest: canvas inclusion persists for one thread without affecting another
+2026-12-10T21:20:59.2593738Z ok 85 - canvas inclusion persists for one thread without affecting another
+2026-12-10T21:20:59.2594115Z   ---
+2026-12-10T21:20:59.2594326Z   duration_ms: 1303.426691
+2026-12-10T21:20:59.2594583Z   type: 'test'
+2026-12-10T21:20:59.2594997Z   ...
+2026-12-10T21:20:59.2595427Z # Subtest: blocked storage retains current-page settings without breaking export UI
+2026-12-10T21:20:59.2596061Z ok 86 - blocked storage retains current-page settings without breaking export UI
+2026-12-10T21:20:59.2596453Z   ---
+2026-12-10T21:20:59.2596659Z   duration_ms: 350.514442
+2026-12-10T21:20:59.2596901Z   type: 'test'
+2026-12-10T21:20:59.2597119Z   ...
+2026-12-10T21:20:59.2597539Z # Subtest: malformed stored preferences cannot change defaults or break the panel
+2026-12-10T21:20:59.2598142Z ok 87 - malformed stored preferences cannot change defaults or break the panel
+2026-12-10T21:20:59.2598531Z   ---
+2026-12-10T21:20:59.2598730Z   duration_ms: 323.328981
+2026-12-10T21:20:59.2598965Z   type: 'test'
+2026-12-10T21:20:59.2599174Z   ...
+2026-12-10T21:20:59.2599557Z # Subtest: AI Mode home ignores stale modern canvas DOM without a thread route
+2026-12-10T21:20:59.2600116Z ok 88 - AI Mode home ignores stale modern canvas DOM without a thread route
+2026-12-10T21:20:59.2600498Z   ---
+2026-12-10T21:20:59.2600705Z   duration_ms: 10.505809
+2026-12-10T21:20:59.2600949Z   type: 'test'
+2026-12-10T21:20:59.2601151Z   ...
+2026-12-10T21:20:59.2601728Z # Subtest: mixed modern canvas and chat count only exportable evidence and clear on navigation
+2026-12-10T21:20:59.2602559Z ok 89 - mixed modern canvas and chat count only exportable evidence and clear on navigation
+2026-12-10T21:20:59.2602987Z   ---
+2026-12-10T21:20:59.2603204Z   duration_ms: 1043.177545
+2026-12-10T21:20:59.2603451Z   type: 'test'
+2026-12-10T21:20:59.2603655Z   ...
+2026-12-10T21:20:59.2604051Z # Subtest: unknown sandbox iframe never creates a fake canvas or placeholder
+2026-12-10T21:20:59.2604617Z ok 90 - unknown sandbox iframe never creates a fake canvas or placeholder
+2026-12-10T21:20:59.2604981Z   ---
+2026-12-10T21:20:59.2605194Z   duration_ms: 18.616604
+2026-12-10T21:20:59.2605432Z   type: 'test'
+2026-12-10T21:20:59.2605638Z   ...
+2026-12-10T21:20:59.2606087Z # Subtest: related-result citation groups use one inline marker and retain all references
+2026-12-10T21:20:59.2606759Z ok 91 - related-result citation groups use one inline marker and retain all references
+2026-12-10T21:20:59.2607164Z   ---
+2026-12-10T21:20:59.2607365Z   duration_ms: 10.24101
+2026-12-10T21:20:59.2607643Z   type: 'test'
+2026-12-10T21:20:59.2607848Z   ...
+2026-12-10T21:20:59.2608344Z # Subtest: modern canvas edits refresh the cached source and invalid revisions withdraw exportability
+2026-12-10T21:20:59.2609082Z ok 92 - modern canvas edits refresh the cached source and invalid revisions withdraw exportability
+2026-12-10T21:20:59.2609517Z   ---
+2026-12-10T21:20:59.2609724Z   duration_ms: 1392.020658
+2026-12-10T21:20:59.2609973Z   type: 'test'
+2026-12-10T21:20:59.2610176Z   ...
+2026-12-10T21:20:59.2610653Z # Subtest: inline sandbox messages register two distinct canvases and refresh a mixed export panel
+2026-12-10T21:20:59.2611387Z ok 93 - inline sandbox messages register two distinct canvases and refresh a mixed export panel
+2026-12-10T21:20:59.2611994Z   ---
+2026-12-10T21:20:59.2612210Z   duration_ms: 401.745352
+2026-12-10T21:20:59.2612451Z   type: 'test'
+2026-12-10T21:20:59.2612668Z   ...
+2026-12-10T21:20:59.2613091Z # Subtest: late inline canvases inherit a thread-specific deselect-all preference
+2026-12-10T21:20:59.2613692Z ok 94 - late inline canvases inherit a thread-specific deselect-all preference
+2026-12-10T21:20:59.2614085Z   ---
+2026-12-10T21:20:59.2614294Z   duration_ms: 345.717785
+2026-12-10T21:20:59.2614532Z   type: 'test'
+2026-12-10T21:20:59.2614744Z   ...
+2026-12-10T21:20:59.2615115Z # Subtest: Canvases Only respects persisted per-canvas checkboxes
+2026-12-10T21:20:59.2615611Z ok 95 - Canvases Only respects persisted per-canvas checkboxes
+2026-12-10T21:20:59.2615943Z   ---
+2026-12-10T21:20:59.2616151Z   duration_ms: 370.206896
+2026-12-10T21:20:59.2616387Z   type: 'test'
+2026-12-10T21:20:59.2616593Z   ...
+2026-12-10T21:20:59.2617053Z # Subtest: anonymous inline canvas names follow page order when sources arrive out of order
+2026-12-10T21:20:59.2617886Z ok 96 - anonymous inline canvas names follow page order when sources arrive out of order
+2026-12-10T21:20:59.2618299Z   ---
+2026-12-10T21:20:59.2618513Z   duration_ms: 23.919972
+2026-12-10T21:20:59.2618757Z   type: 'test'
+2026-12-10T21:20:59.2618960Z   ...
+2026-12-10T21:20:59.2619456Z # Subtest: generic inline React mounts ignore AI Mode chrome and receive unique labels and filenames
+2026-12-10T21:20:59.2620175Z ok 97 - generic inline React mounts ignore AI Mode chrome and receive unique labels and filenames
+2026-12-10T21:20:59.2620603Z   ---
+2026-12-10T21:20:59.2620814Z   duration_ms: 338.10607
+2026-12-10T21:20:59.2621054Z   type: 'test'
+2026-12-10T21:20:59.2621263Z   ...
+2026-12-10T21:20:59.2621792Z # Subtest: inline canvas-only export is fail-closed until source is verified
+2026-12-10T21:20:59.2622381Z ok 98 - inline canvas-only export is fail-closed until source is verified
+2026-12-10T21:20:59.2622749Z   ---
+2026-12-10T21:20:59.2622953Z   duration_ms: 28.934077
+2026-12-10T21:20:59.2623203Z   type: 'test'
+2026-12-10T21:20:59.2623413Z   ...
+2026-12-10T21:20:59.2623885Z # Subtest: inline source bridge rejects spoofed origin, window, route, nonce, and oversized HTML
+2026-12-10T21:20:59.2624580Z ok 99 - inline source bridge rejects spoofed origin, window, route, nonce, and oversized HTML
+2026-12-10T21:20:59.2625001Z   ---
+2026-12-10T21:20:59.2625201Z   duration_ms: 20.239438
+2026-12-10T21:20:59.2625572Z   type: 'test'
+2026-12-10T21:20:59.2625790Z   ...
+2026-12-10T21:20:59.2626215Z # Subtest: direct nested WindowProxy source path works without an outer-frame relay
+2026-12-10T21:20:59.2626843Z ok 100 - direct nested WindowProxy source path works without an outer-frame relay
+2026-12-10T21:20:59.2627241Z   ---
+2026-12-10T21:20:59.2627443Z   duration_ms: 24.500077
+2026-12-10T21:20:59.2627670Z   type: 'test'
+2026-12-10T21:20:59.2627882Z   ...
+2026-12-10T21:20:59.2628264Z # Subtest: HTTPS shim forwards original module HTML before blob navigation
+2026-12-10T21:20:59.2628815Z ok 101 - HTTPS shim forwards original module HTML before blob navigation
+2026-12-10T21:20:59.2629191Z   ---
+2026-12-10T21:20:59.2629399Z   duration_ms: 14.643414
+2026-12-10T21:20:59.2629629Z   type: 'test'
+2026-12-10T21:20:59.2629832Z   ...
+2026-12-10T21:20:59.2630251Z # Subtest: HTTPS shim binds a late source to a null-source extension-world challenge
+2026-12-10T21:20:59.2630860Z ok 102 - HTTPS shim binds a late source to a null-source extension-world challenge
+2026-12-10T21:20:59.2631240Z   ---
+2026-12-10T21:20:59.2631445Z   duration_ms: 12.699722
+2026-12-10T21:20:59.2631803Z   type: 'test'
+2026-12-10T21:20:59.2632010Z   ...
+2026-12-10T21:20:59.2632482Z # Subtest: inline preload accepts only a current nested frame and exports an empty React mount
+2026-12-10T21:20:59.2633161Z ok 103 - inline preload accepts only a current nested frame and exports an empty React mount
+2026-12-10T21:20:59.2633570Z   ---
+2026-12-10T21:20:59.2633775Z   duration_ms: 26.688259
+2026-12-10T21:20:59.2634003Z   type: 'test'
+2026-12-10T21:20:59.2634209Z   ...
+2026-12-10T21:20:59.2634653Z # Subtest: nonce-bound source accepts null MessageEvent.source but never an unknown nonce
+2026-12-10T21:20:59.2635320Z ok 104 - nonce-bound source accepts null MessageEvent.source but never an unknown nonce
+2026-12-10T21:20:59.2635731Z   ---
+2026-12-10T21:20:59.2635934Z   duration_ms: 17.718735
+2026-12-10T21:20:59.2636168Z   type: 'test'
+2026-12-10T21:20:59.2636378Z   ...
+2026-12-10T21:20:59.2636826Z # Subtest: production top receiver accepts a verified shim preload before DOMContentLoaded
+2026-12-10T21:20:59.2637496Z ok 105 - production top receiver accepts a verified shim preload before DOMContentLoaded
+2026-12-10T21:20:59.2637909Z   ---
+2026-12-10T21:20:59.2638110Z   duration_ms: 26.417399
+2026-12-10T21:20:59.2638344Z   type: 'test'
+2026-12-10T21:20:59.2638546Z   ...
+2026-12-10T21:20:59.2638979Z # Subtest: Google list-card headings render as valid nested Markdown and omit AI warning
+2026-12-10T21:20:59.2639621Z ok 106 - Google list-card headings render as valid nested Markdown and omit AI warning
+2026-12-10T21:20:59.2640175Z   ---
+2026-12-10T21:20:59.2640381Z   duration_ms: 9.846747
+2026-12-10T21:20:59.2640619Z   type: 'test'
+2026-12-10T21:20:59.2641013Z   ...
+2026-12-10T21:20:59.2641949Z # Subtest: history-disabled pushState preserves two turns when the new tail is not yet captured before the URL changes
+2026-12-10T21:20:59.2643124Z ok 107 - history-disabled pushState preserves two turns when the new tail is not yet captured before the URL changes
+2026-12-10T21:20:59.2643813Z   ---
+2026-12-10T21:20:59.2644245Z   duration_ms: 298.117606
+2026-12-10T21:20:59.2644656Z   type: 'test'
+2026-12-10T21:20:59.2645002Z   ...
+2026-12-10T21:20:59.2645748Z # Subtest: history-disabled pushState preserves two turns when the new tail is already captured before the URL changes
+2026-12-10T21:20:59.2646852Z ok 108 - history-disabled pushState preserves two turns when the new tail is already captured before the URL changes
+2026-12-10T21:20:59.2658225Z   ---
+2026-12-10T21:20:59.2658619Z   duration_ms: 162.752021
+2026-12-10T21:20:59.2659045Z   type: 'test'
+2026-12-10T21:20:59.2659381Z   ...
+2026-12-10T21:20:59.2660334Z # Subtest: history-disabled replaceState preserves two turns when the new tail is not yet captured before the URL changes
+2026-12-10T21:20:59.2662067Z ok 109 - history-disabled replaceState preserves two turns when the new tail is not yet captured before the URL changes
+2026-12-10T21:20:59.2663179Z   ---
+2026-12-10T21:20:59.2663527Z   duration_ms: 113.668536
+2026-12-10T21:20:59.2663933Z   type: 'test'
+2026-12-10T21:20:59.2664315Z   ...
+2026-12-10T21:20:59.2665283Z # Subtest: history-disabled replaceState preserves two turns when the new tail is already captured before the URL changes
+2026-12-10T21:20:59.2666492Z ok 110 - history-disabled replaceState preserves two turns when the new tail is already captured before the URL changes
+2026-12-10T21:20:59.2667270Z   ---
+2026-12-10T21:20:59.2667546Z   duration_ms: 134.951605
+2026-12-10T21:20:59.2667806Z   type: 'test'
+2026-12-10T21:20:59.2668034Z   ...
+2026-12-10T21:20:59.2668583Z # Subtest: history-disabled poll preserves two turns when the new tail is not yet captured before the URL changes
+2026-12-10T21:20:59.2669412Z ok 111 - history-disabled poll preserves two turns when the new tail is not yet captured before the URL changes
+2026-12-10T21:20:59.2669901Z   ---
+2026-12-10T21:20:59.2670116Z   duration_ms: 116.949906
+2026-12-10T21:20:59.2670368Z   type: 'test'
+2026-12-10T21:20:59.2670588Z   ...
+2026-12-10T21:20:59.2671121Z # Subtest: history-disabled poll preserves two turns when the new tail is already captured before the URL changes
+2026-12-10T21:20:59.2672196Z ok 112 - history-disabled poll preserves two turns when the new tail is already captured before the URL changes
+2026-12-10T21:20:59.2672692Z   ---
+2026-12-10T21:20:59.2672905Z   duration_ms: 134.849706
+2026-12-10T21:20:59.2673147Z   type: 'test'
+2026-12-10T21:20:59.2673367Z   ...
+2026-12-10T21:20:59.2673969Z # Subtest: sixteen history-disabled follow-ups preserve every ordered turn through wrapped and missed route observations
+2026-12-10T21:20:59.2674933Z ok 113 - sixteen history-disabled follow-ups preserve every ordered turn through wrapped and missed route observations
+2026-12-10T21:20:59.2675474Z   ---
+2026-12-10T21:20:59.2675697Z   duration_ms: 1439.06899
+2026-12-10T21:20:59.2675947Z   type: 'test'
+2026-12-10T21:20:59.2676156Z   ...
+2026-12-10T21:20:59.2676585Z # cached turn counts after 15 follow-ups: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+2026-12-10T21:20:59.2677303Z # Subtest: production initialization retains a URL-first history-disabled follow-up through pushState
+2026-12-10T21:20:59.2678076Z ok 114 - production initialization retains a URL-first history-disabled follow-up through pushState
+2026-12-10T21:20:59.2678550Z   ---
+2026-12-10T21:20:59.2678765Z   duration_ms: 1238.338596
+2026-12-10T21:20:59.2679013Z   type: 'test'
+2026-12-10T21:20:59.2679234Z   ...
+2026-12-10T21:20:59.2679772Z # Subtest: production initialization retains a URL-first history-disabled follow-up through retained-native
+2026-12-10T21:20:59.2680868Z ok 115 - production initialization retains a URL-first history-disabled follow-up through retained-native
+2026-12-10T21:20:59.2681354Z   ---
+2026-12-10T21:20:59.2681704Z   duration_ms: 1750.586429
+2026-12-10T21:20:59.2682056Z   type: 'test'
+2026-12-10T21:20:59.2682276Z   ...
+2026-12-10T21:20:59.2682836Z # Subtest: a non-writable history hook does not prevent production initialization or native-navigation discovery
+2026-12-10T21:20:59.2683664Z ok 116 - a non-writable history hook does not prevent production initialization or native-navigation discovery
+2026-12-10T21:20:59.2684148Z   ---
+2026-12-10T21:20:59.2684355Z   duration_ms: 1307.61059
+2026-12-10T21:20:59.2684601Z   type: 'test'
+2026-12-10T21:20:59.2684810Z   ...
+2026-12-10T21:20:59.2685298Z # Subtest: history wrappers preserve native return values and cross-origin navigation exceptions
+2026-12-10T21:20:59.2686022Z ok 117 - history wrappers preserve native return values and cross-origin navigation exceptions
+2026-12-10T21:20:59.2686468Z   ---
+2026-12-10T21:20:59.2686673Z   duration_ms: 95.955089
+2026-12-10T21:20:59.2686911Z   type: 'test'
+2026-12-10T21:20:59.2687122Z   ...
+2026-12-10T21:20:59.2687646Z # Subtest: a positive host session change isolates old unmounted turns even when the weak URL stays unchanged
+2026-12-10T21:20:59.2688594Z ok 118 - a positive host session change isolates old unmounted turns even when the weak URL stays unchanged
+2026-12-10T21:20:59.2689071Z   ---
+2026-12-10T21:20:59.2689277Z   duration_ms: 1704.705618
+2026-12-10T21:20:59.2689521Z   type: 'test'
+2026-12-10T21:20:59.2689730Z   ...
+2026-12-10T21:20:59.2690200Z # Subtest: a New thread action keeps an old mounted prefix out of the new history-disabled export
+2026-12-10T21:20:59.2690884Z ok 119 - a New thread action keeps an old mounted prefix out of the new history-disabled export
+2026-12-10T21:20:59.2691310Z   ---
+2026-12-10T21:20:59.2691683Z   duration_ms: 1195.455054
+2026-12-10T21:20:59.2691941Z   type: 'test'
+2026-12-10T21:20:59.2692147Z   ...
+2026-12-10T21:20:59.2692651Z # Subtest: a disjoint replacement host on changed query is not proof that earlier history belongs to it
+2026-12-10T21:20:59.2693398Z ok 120 - a disjoint replacement host on changed query is not proof that earlier history belongs to it
+2026-12-10T21:20:59.2693840Z   ---
+2026-12-10T21:20:59.2694051Z   duration_ms: 88.320825
+2026-12-10T21:20:59.2694289Z   type: 'test'
+2026-12-10T21:20:59.2694497Z   ...
+2026-12-10T21:20:59.2695048Z # Subtest: moving an unchanged owned prefix into a replacement host preserves detached history on a weak follow-up
+2026-12-10T21:20:59.2695868Z ok 121 - moving an unchanged owned prefix into a replacement host preserves detached history on a weak follow-up
+2026-12-10T21:20:59.2696341Z   ---
+2026-12-10T21:20:59.2696550Z   duration_ms: 109.49028
+2026-12-10T21:20:59.2696781Z   type: 'test'
+2026-12-10T21:20:59.2696979Z   ...
+2026-12-10T21:20:59.2697500Z # Subtest: a cloned matching prefix cannot transfer unmounted cache across ambiguous weak-route navigation
+2026-12-10T21:20:59.2698320Z ok 122 - a cloned matching prefix cannot transfer unmounted cache across ambiguous weak-route navigation
+2026-12-10T21:20:59.2698774Z   ---
+2026-12-10T21:20:59.2698980Z   duration_ms: 111.046459
+2026-12-10T21:20:59.2699221Z   type: 'test'
+2026-12-10T21:20:59.2699424Z   ...
+2026-12-10T21:20:59.2699848Z # Subtest: timestamp changes alone cannot authorize unrelated weak-route navigation
+2026-12-10T21:20:59.2700476Z ok 123 - timestamp changes alone cannot authorize unrelated weak-route navigation
+2026-12-10T21:20:59.2700866Z   ---
+2026-12-10T21:20:59.2701064Z   duration_ms: 88.1637
+2026-12-10T21:20:59.2701306Z   type: 'test'
+2026-12-10T21:20:59.2701613Z   ...
+2026-12-10T21:20:59.2702062Z # Subtest: simultaneous equal prompts with repeated data-ved keep their separate answers
+2026-12-10T21:20:59.2702732Z ok 124 - simultaneous equal prompts with repeated data-ved keep their separate answers
+2026-12-10T21:20:59.2703146Z   ---
+2026-12-10T21:20:59.2703361Z   duration_ms: 81.540038
+2026-12-10T21:20:59.2703752Z   type: 'test'
+2026-12-10T21:20:59.2703965Z   ...
+2026-12-10T21:20:59.2704388Z # Subtest: simultaneous equal prompts with repeated id keep their separate answers
+2026-12-10T21:20:59.2705000Z ok 125 - simultaneous equal prompts with repeated id keep their separate answers
+2026-12-10T21:20:59.2705394Z   ---
+2026-12-10T21:20:59.2705598Z   duration_ms: 83.31789
+2026-12-10T21:20:59.2705839Z   type: 'test'
+2026-12-10T21:20:59.2706054Z   ...
+2026-12-10T21:20:59.2706548Z # Subtest: a recycled root with the same data-ved retains the previous prompt snapshot and the new turn
+2026-12-10T21:20:59.2707286Z ok 126 - a recycled root with the same data-ved retains the previous prompt snapshot and the new turn
+2026-12-10T21:20:59.2707778Z   ---
+2026-12-10T21:20:59.2707978Z   duration_ms: 72.475833
+2026-12-10T21:20:59.2708217Z   type: 'test'
+2026-12-10T21:20:59.2708423Z   ...
+2026-12-10T21:20:59.2708996Z # Subtest: repeated anonymous prompts survive a history-disabled follow-up and late date capture without duplicates
+2026-12-10T21:20:59.2709862Z ok 127 - repeated anonymous prompts survive a history-disabled follow-up and late date capture without duplicates
+2026-12-10T21:20:59.2710355Z   ---
+2026-12-10T21:20:59.2710565Z   duration_ms: 125.310665
+2026-12-10T21:20:59.2710806Z   type: 'test'
+2026-12-10T21:20:59.2711010Z   ...
+2026-12-10T21:20:59.2711825Z # Subtest: captured response streaming cannot invalidate the retained prompt proof for the next weak follow-up
+2026-12-10T21:20:59.2712667Z ok 128 - captured response streaming cannot invalidate the retained prompt proof for the next weak follow-up
+2026-12-10T21:20:59.2713141Z   ---
+2026-12-10T21:20:59.2713359Z   duration_ms: 105.004886
+2026-12-10T21:20:59.2713598Z   type: 'test'
+2026-12-10T21:20:59.2713803Z   ...
+2026-12-10T21:20:59.2714266Z # Subtest: a new leading root before the retained anchor cannot transfer unmounted old history
+2026-12-10T21:20:59.2714941Z ok 129 - a new leading root before the retained anchor cannot transfer unmounted old history
+2026-12-10T21:20:59.2715356Z   ---
+2026-12-10T21:20:59.2715567Z   duration_ms: 109.510183
+2026-12-10T21:20:59.2715801Z   type: 'test'
+2026-12-10T21:20:59.2716008Z   ...
+2026-12-10T21:20:59.2716500Z # Subtest: a changed baseline prompt before a later owned anchor cannot authorize weak continuation
+2026-12-10T21:20:59.2717244Z ok 130 - a changed baseline prompt before a later owned anchor cannot authorize weak continuation
+2026-12-10T21:20:59.2717684Z   ---
+2026-12-10T21:20:59.2717885Z   duration_ms: 111.484611
+2026-12-10T21:20:59.2718130Z   type: 'test'
+2026-12-10T21:20:59.2718337Z   ...
+2026-12-10T21:20:59.2718857Z # Subtest: a stable-ID turn remount with corrected metadata refreshes its date without duplicating the turn
+2026-12-10T21:20:59.2719645Z ok 131 - a stable-ID turn remount with corrected metadata refreshes its date without duplicating the turn
+2026-12-10T21:20:59.2720106Z   ---
+2026-12-10T21:20:59.2720306Z   duration_ms: 77.972376
+2026-12-10T21:20:59.2720550Z   type: 'test'
+2026-12-10T21:20:59.2720756Z   ...
+2026-12-10T21:20:59.2721295Z # Subtest: New thread blocks a retained canvas even if its source streams, then accepts a genuinely new canvas node
+2026-12-10T21:20:59.2722229Z ok 132 - New thread blocks a retained canvas even if its source streams, then accepts a genuinely new canvas node
+2026-12-10T21:20:59.2722708Z   ---
+2026-12-10T21:20:59.2722915Z   duration_ms: 1134.177389
+2026-12-10T21:20:59.2723161Z   type: 'test'
+2026-12-10T21:20:59.2723372Z   ...
+2026-12-10T21:20:59.2723861Z # Subtest: a proved history-disabled follow-up retains its existing canvas and conversation export
+2026-12-10T21:20:59.2724587Z ok 133 - a proved history-disabled follow-up retains its existing canvas and conversation export
+2026-12-10T21:20:59.2725024Z   ---
+2026-12-10T21:20:59.2725234Z   duration_ms: 1156.12636
+2026-12-10T21:20:59.2725478Z   type: 'test'
+2026-12-10T21:20:59.2725689Z   ...
+2026-12-10T21:20:59.2726159Z # Subtest: a replacement host in the same viewport cannot falsely complete without its middle turn
+2026-12-10T21:20:59.2727029Z ok 134 - a replacement host in the same viewport cannot falsely complete without its middle turn
+2026-12-10T21:20:59.2727464Z   ---
+2026-12-10T21:20:59.2727671Z   duration_ms: 1159.662695
+2026-12-10T21:20:59.2727917Z   type: 'test'
+2026-12-10T21:20:59.2728123Z   ...
+2026-12-10T21:20:59.2728664Z # Subtest: a host replacement inside the final stable-bottom progress callback cannot be memoized as complete
+2026-12-10T21:20:59.2729467Z ok 135 - a host replacement inside the final stable-bottom progress callback cannot be memoized as complete
+2026-12-10T21:20:59.2729931Z   ---
+2026-12-10T21:20:59.2730146Z   duration_ms: 1152.424657
+2026-12-10T21:20:59.2730385Z   type: 'test'
+2026-12-10T21:20:59.2730592Z   ...
+2026-12-10T21:20:59.2731094Z # Subtest: a thread change during same-viewport host replacement cannot import previous cached turns
+2026-12-10T21:20:59.2731937Z ok 136 - a thread change during same-viewport host replacement cannot import previous cached turns
+2026-12-10T21:20:59.2732385Z   ---
+2026-12-10T21:20:59.2732600Z   duration_ms: 842.165114
+2026-12-10T21:20:59.2732842Z   type: 'test'
+2026-12-10T21:20:59.2733043Z   ...
+2026-12-10T21:20:59.2733453Z # Subtest: hydration rebinds a new descendant viewport after host replacement
+2026-12-10T21:20:59.2734028Z ok 137 - hydration rebinds a new descendant viewport after host replacement
+2026-12-10T21:20:59.2734399Z   ---
+2026-12-10T21:20:59.2734739Z   duration_ms: 1400.174389
+2026-12-10T21:20:59.2734989Z   type: 'test'
+2026-12-10T21:20:59.2735194Z   ...
+2026-12-10T21:20:59.2735572Z # Subtest: hydration rebinds a new descendant viewport within the same host
+2026-12-10T21:20:59.2736126Z ok 138 - hydration rebinds a new descendant viewport within the same host
+2026-12-10T21:20:59.2736490Z   ---
+2026-12-10T21:20:59.2736691Z   duration_ms: 1293.436297
+2026-12-10T21:20:59.2736933Z   type: 'test'
+2026-12-10T21:20:59.2737132Z   ...
+2026-12-10T21:20:59.2737652Z # Subtest: repeated viewport replacements terminate with partial status and restore connected positions
+2026-12-10T21:20:59.2738431Z ok 139 - repeated viewport replacements terminate with partial status and restore connected positions
+2026-12-10T21:20:59.2738889Z   ---
+2026-12-10T21:20:59.2739092Z   duration_ms: 712.158848
+2026-12-10T21:20:59.2739326Z   type: 'test'
+2026-12-10T21:20:59.2739536Z   ...
+2026-12-10T21:20:59.5239407Z # Subtest: reconcile restores a removed FAB and its style with a complete cached conversation
+2026-12-10T21:20:59.5240843Z ok 140 - reconcile restores a removed FAB and its style with a complete cached conversation
+2026-12-10T21:20:59.5241849Z   ---
+2026-12-10T21:20:59.5242695Z   duration_ms: 118.356922
+2026-12-10T21:20:59.5243365Z   type: 'test'
+2026-12-10T21:20:59.5243871Z   ...
+2026-12-10T21:20:59.5245036Z # Subtest: production watchdog preserves history and the same FAB across an already-populated same-route replacement host
+2026-12-10T21:20:59.5246827Z ok 141 - production watchdog preserves history and the same FAB across an already-populated same-route replacement host
+2026-12-10T21:20:59.5247938Z   ---
+2026-12-10T21:20:59.5248449Z   duration_ms: 973.735012
+2026-12-10T21:20:59.5249017Z   type: 'test'
+2026-12-10T21:20:59.5249511Z   ...
+2026-12-10T21:20:59.5250552Z # Subtest: a different mtid tears down prior history before a replacement conversation host activates
+2026-12-10T21:20:59.5252290Z ok 142 - a different mtid tears down prior history before a replacement conversation host activates
+2026-12-10T21:20:59.5253308Z   ---
+2026-12-10T21:20:59.5253666Z   duration_ms: 302.795022
+2026-12-10T21:20:59.5254059Z   type: 'test'
+2026-12-10T21:20:59.5254380Z   ...
+2026-12-10T21:20:59.5255191Z # Subtest: production watchdog repairs a detached FAB and removed style while the host stays mounted
+2026-12-10T21:20:59.5256407Z ok 143 - production watchdog repairs a detached FAB and removed style while the host stays mounted
+2026-12-10T21:20:59.5257134Z   ---
+2026-12-10T21:20:59.5257447Z   duration_ms: 537.164815
+2026-12-10T21:20:59.5257841Z   type: 'test'
+2026-12-10T21:20:59.5258795Z   ...
+2026-12-10T21:20:59.5259322Z # Subtest: production initializes a delayed reopened conversation without history sidebar metadata
+2026-12-10T21:20:59.5260086Z ok 144 - production initializes a delayed reopened conversation without history sidebar metadata
+2026-12-10T21:20:59.5260544Z   ---
+2026-12-10T21:20:59.5260768Z   duration_ms: 352.758499
+2026-12-10T21:20:59.5261036Z   type: 'test'
+2026-12-10T21:20:59.5261283Z   ...
+2026-12-10T21:20:59.5262034Z # Subtest: a response-root mutation is captured even without a traditional segment wrapper
+2026-12-10T21:20:59.5262732Z ok 145 - a response-root mutation is captured even without a traditional segment wrapper
+2026-12-10T21:20:59.5263175Z   ---
+2026-12-10T21:20:59.5263400Z   duration_ms: 272.27773
+2026-12-10T21:20:59.5263670Z   type: 'test'
+2026-12-10T21:20:59.5263897Z   ...
+2026-12-10T21:20:59.5264395Z # Subtest: removing a prompt label schedules a fresh snapshot instead of leaving stale content
+2026-12-10T21:20:59.5265119Z ok 146 - removing a prompt label schedules a fresh snapshot instead of leaving stale content
+2026-12-10T21:20:59.5265573Z   ---
+2026-12-10T21:20:59.5265801Z   duration_ms: 278.668444
+2026-12-10T21:20:59.5266059Z   type: 'test'
+2026-12-10T21:20:59.5266290Z   ...
+2026-12-10T21:20:59.5266668Z # Subtest: timestamp-only attribute changes schedule capture
+2026-12-10T21:20:59.5267164Z ok 147 - timestamp-only attribute changes schedule capture
+2026-12-10T21:20:59.5267674Z   ---
+2026-12-10T21:20:59.5267902Z   duration_ms: 279.625231
+2026-12-10T21:20:59.5268150Z   type: 'test'
+2026-12-10T21:20:59.5268380Z   ...
+2026-12-10T21:20:59.5268758Z # Subtest: queued idle work cannot capture turns after a route reset
+2026-12-10T21:20:59.5269304Z ok 148 - queued idle work cannot capture turns after a route reset
+2026-12-10T21:20:59.5269676Z   ---
+2026-12-10T21:20:59.5269905Z   duration_ms: 274.726471
+2026-12-10T21:20:59.5270156Z   type: 'test'
+2026-12-10T21:20:59.5270373Z   ...
+2026-12-10T21:20:59.5270720Z # Subtest: queued discovery ignores detached canvas roots
+2026-12-10T21:20:59.5271194Z ok 149 - queued discovery ignores detached canvas roots
+2026-12-10T21:20:59.5271740Z   ---
+2026-12-10T21:20:59.5272010Z   duration_ms: 290.937039
+2026-12-10T21:20:59.5272268Z   type: 'test'
+2026-12-10T21:20:59.5272502Z   ...
+2026-12-10T21:20:59.5273019Z # Subtest: production recovery stays inactive after navigating to ordinary Search or empty AI Mode
+2026-12-10T21:20:59.5273793Z ok 150 - production recovery stays inactive after navigating to ordinary Search or empty AI Mode
+2026-12-10T21:20:59.5274252Z   ---
+2026-12-10T21:20:59.5274476Z   duration_ms: 1350.850873
+2026-12-10T21:20:59.5274742Z   type: 'test'
+2026-12-10T21:20:59.5274964Z   ...
+2026-12-10T21:20:59.5275467Z # Subtest: same-route virtualized child replacement preserves detached turns across an empty mount
+2026-12-10T21:20:59.5276203Z ok 151 - same-route virtualized child replacement preserves detached turns across an empty mount
+2026-12-10T21:20:59.5276659Z   ---
+2026-12-10T21:20:59.5276875Z   duration_ms: 993.348437
+2026-12-10T21:20:59.5277141Z   type: 'test'
+2026-12-10T21:20:59.5277357Z   ...
+2026-12-10T21:21:00.1663917Z # Subtest: URL-first thread navigation does not recapture old turns before a delayed same-host replacement
+2026-12-10T21:21:00.1667243Z ok 152 - URL-first thread navigation does not recapture old turns before a delayed same-host replacement
+2026-12-10T21:21:00.1668097Z   ---
+2026-12-10T21:21:00.1668381Z   duration_ms: 721.269764
+2026-12-10T21:21:00.1668711Z   type: 'test'
+2026-12-10T21:21:00.1668951Z   ...
+2026-12-10T21:21:00.7984499Z # Subtest: route ownership releases an in-place turn rewrite but not a timestamp-only refresh
+2026-12-10T21:21:00.7985798Z ok 153 - route ownership releases an in-place turn rewrite but not a timestamp-only refresh
+2026-12-10T21:21:00.7986529Z   ---
+2026-12-10T21:21:00.7986887Z   duration_ms: 637.066406
+2026-12-10T21:21:00.7987304Z   type: 'test'
+2026-12-10T21:21:00.7987642Z   ...
+2026-12-10T21:21:01.0797138Z # Subtest: a new turn node mounted before the URL signal remains eligible despite a reused stable ID
+2026-12-10T21:21:01.0798295Z ok 154 - a new turn node mounted before the URL signal remains eligible despite a reused stable ID
+2026-12-10T21:21:01.0798775Z   ---
+2026-12-10T21:21:01.0799030Z   duration_ms: 279.557775
+2026-12-10T21:21:01.0799288Z   type: 'test'
+2026-12-10T21:21:01.0799509Z   ...
+2026-12-10T21:21:01.6505365Z # Subtest: returning to a previous route can reuse its unchanged original nodes
+2026-12-10T21:21:01.6506742Z ok 155 - returning to a previous route can reuse its unchanged original nodes
+2026-12-10T21:21:01.6507893Z   ---
+2026-12-10T21:21:01.6508456Z   duration_ms: 559.195455
+2026-12-10T21:21:01.6509014Z   type: 'test'
+2026-12-10T21:21:01.6509516Z   ...
+2026-12-10T21:21:02.3304613Z # Subtest: route ownership rejects unchanged side-canvas source and accepts its substantive edit
+2026-12-10T21:21:02.3307256Z ok 156 - route ownership rejects unchanged side-canvas source and accepts its substantive edit
+2026-12-10T21:21:02.3307964Z   ---
+2026-12-10T21:21:02.3308323Z   duration_ms: 642.02356
+2026-12-10T21:21:02.3308706Z   type: 'test'
+2026-12-10T21:21:02.3309031Z   ...
+2026-12-10T21:21:02.3309729Z # Subtest: late inline preload cannot reclaim identical source from a preceding route
+2026-12-10T21:21:02.3310771Z ok 157 - late inline preload cannot reclaim identical source from a preceding route
+2026-12-10T21:21:02.3311410Z   ---
+2026-12-10T21:21:02.3312255Z   duration_ms: 31.10493
+2026-12-10T21:21:02.3312626Z   type: 'test'
+2026-12-10T21:21:02.3312941Z   ...
+2026-12-10T21:21:02.6819861Z # Subtest: rejecting an old inline canvas cannot make its unchanged mixed text turn look newly owned
+2026-12-10T21:21:02.6821207Z ok 158 - rejecting an old inline canvas cannot make its unchanged mixed text turn look newly owned
+2026-12-10T21:21:02.6824560Z   ---
+2026-12-10T21:21:02.6825071Z   duration_ms: 387.065638
+2026-12-10T21:21:02.6825477Z   type: 'test'
+2026-12-10T21:21:02.6825799Z   ...
+2026-12-10T21:21:03.0466609Z # Subtest: DOM captured before its route signal has a visible local review and recovers without reload
+2026-12-10T21:21:03.0467997Z ok 159 - DOM captured before its route signal has a visible local review and recovers without reload
+2026-12-10T21:21:03.0468785Z   ---
+2026-12-10T21:21:03.0469122Z   duration_ms: 846.042388
+2026-12-10T21:21:03.0469520Z   type: 'test'
+2026-12-10T21:21:03.0469849Z   ...
+2026-12-10T21:21:03.0470741Z # Subtest: URL-first navigation never imports retained old DOM and automatically uses replacement content
+2026-12-10T21:21:03.0472272Z ok 160 - URL-first navigation never imports retained old DOM and automatically uses replacement content
+2026-12-10T21:21:03.0473044Z   ---
+2026-12-10T21:21:03.0473388Z   duration_ms: 650.268976
+2026-12-10T21:21:03.0473763Z   type: 'test'
+2026-12-10T21:21:03.0474060Z   ...
+2026-12-10T21:21:03.0474843Z # Subtest: review confirmation rejects changed content without authorizing an unseen export
+2026-12-10T21:21:03.0475928Z ok 161 - review confirmation rejects changed content without authorizing an unseen export
+2026-12-10T21:21:03.0476617Z   ---
+2026-12-10T21:21:03.0476921Z   duration_ms: 635.359662
+2026-12-10T21:21:03.0477259Z   type: 'test'
+2026-12-10T21:21:03.0477578Z   ...
+2026-12-10T21:21:03.0478319Z # Subtest: review confirmation rejects replacement nodes even when their displayed text is identical
+2026-12-10T21:21:03.0479620Z ok 162 - review confirmation rejects replacement nodes even when their displayed text is identical
+2026-12-10T21:21:03.0480383Z   ---
+2026-12-10T21:21:03.0480724Z   duration_ms: 619.428001
+2026-12-10T21:21:03.0481110Z   type: 'test'
+2026-12-10T21:21:03.0481356Z   ...
+2026-12-10T21:21:03.0482128Z # Subtest: review confirmation is invalid after a route change, including a detached old button
+2026-12-10T21:21:03.0482875Z ok 163 - review confirmation is invalid after a route change, including a detached old button
+2026-12-10T21:21:03.0483309Z   ---
+2026-12-10T21:21:03.0483514Z   duration_ms: 697.967677
+2026-12-10T21:21:03.0483765Z   type: 'test'
+2026-12-10T21:21:03.0483975Z   ...
+2026-12-10T21:21:03.0484836Z # Subtest: same-query replaceState thread promotion preserves verified content and the original FAB
+2026-12-10T21:21:03.0485601Z ok 164 - same-query replaceState thread promotion preserves verified content and the original FAB
+2026-12-10T21:21:03.0486049Z   ---
+2026-12-10T21:21:03.0486257Z   duration_ms: 1270.874085
+2026-12-10T21:21:03.0486518Z   type: 'test'
+2026-12-10T21:21:03.0486725Z   ...
+2026-12-10T21:21:03.0487211Z # Subtest: an explicit pushState identity promotion still quarantines retained weak-route DOM
+2026-12-10T21:21:03.0487924Z ok 165 - an explicit pushState identity promotion still quarantines retained weak-route DOM
+2026-12-10T21:21:03.0488347Z   ---
+2026-12-10T21:21:03.0488559Z   duration_ms: 359.928638
+2026-12-10T21:21:03.0488803Z   type: 'test'
+2026-12-10T21:21:03.0489018Z   ...
+2026-12-10T21:21:03.0490154Z # Subtest: Back and Forward recover their original nodes and reject the other retained conversation
+2026-12-10T21:21:03.0490885Z ok 166 - Back and Forward recover their original nodes and reject the other retained conversation
+2026-12-10T21:21:03.0491333Z   ---
+2026-12-10T21:21:03.0491720Z   duration_ms: 1415.330375
+2026-12-10T21:21:03.0491970Z   type: 'test'
+2026-12-10T21:21:03.0492185Z   ...
+2026-12-10T21:21:03.0492702Z # Subtest: recovery controls are removed from ordinary Search and empty AI Mode, and recover when removed
+2026-12-10T21:21:03.0493744Z ok 167 - recovery controls are removed from ordinary Search and empty AI Mode, and recover when removed
+2026-12-10T21:21:03.0494223Z   ---
+2026-12-10T21:21:03.0494428Z   duration_ms: 1271.091641
+2026-12-10T21:21:03.0494678Z   type: 'test'
+2026-12-10T21:21:03.0494897Z   ...
+2026-12-10T21:21:03.0495297Z # Subtest: hidden or unmounted old messages cannot produce a recovery review
+2026-12-10T21:21:03.0496185Z ok 168 - hidden or unmounted old messages cannot produce a recovery review
+2026-12-10T21:21:03.0496587Z   ---
+2026-12-10T21:21:03.0496810Z   duration_ms: 876.375617
+2026-12-10T21:21:03.0497059Z   type: 'test'
+2026-12-10T21:21:03.0497280Z   ...
+2026-12-10T21:21:03.0497801Z # Subtest: removing quarantined messages withdraws recovery without dropping valid virtualized cache
+2026-12-10T21:21:03.0498756Z ok 169 - removing quarantined messages withdraws recovery without dropping valid virtualized cache
+2026-12-10T21:21:03.0499214Z   ---
+2026-12-10T21:21:03.0499433Z   duration_ms: 876.242372
+2026-12-10T21:21:03.0499677Z   type: 'test'
+2026-12-10T21:21:03.0499934Z   ...
+2026-12-10T21:21:03.6668801Z # Subtest: review confirmation rejects a newly inserted hidden segment that was absent from its snapshot
+2026-12-10T21:21:03.6671100Z ok 170 - review confirmation rejects a newly inserted hidden segment that was absent from its snapshot
+2026-12-10T21:21:03.6672111Z   ---
+2026-12-10T21:21:03.6672470Z   duration_ms: 621.454266
+2026-12-10T21:21:03.6673022Z   type: 'test'
+2026-12-10T21:21:03.6673363Z   ...
+2026-12-10T21:21:05.1476113Z # Subtest: a hidden segment already mounted during review remains excluded after confirming visible messages
+2026-12-10T21:21:05.1477142Z ok 171 - a hidden segment already mounted during review remains excluded after confirming visible messages
+2026-12-10T21:21:05.1477644Z   ---
+2026-12-10T21:21:05.1477868Z   duration_ms: 1479.19458
+2026-12-10T21:21:05.1478136Z   type: 'test'
+2026-12-10T21:21:05.1478351Z   ...
+2026-12-10T21:21:06.5415830Z # Subtest: observer discovery cannot silently activate a hidden new turn while visible-message review is pending
+2026-12-10T21:21:06.5422791Z ok 172 - observer discovery cannot silently activate a hidden new turn while visible-message review is pending
+2026-12-10T21:21:06.5423490Z   ---
+2026-12-10T21:21:06.5423733Z   duration_ms: 1396.961445
+2026-12-10T21:21:06.5424016Z   type: 'test'
+2026-12-10T21:21:06.5424239Z   ...
+2026-12-10T21:21:07.3872573Z # Subtest: a previously omitted root becoming visible offers explicit review inside the export panel
+2026-12-10T21:21:07.3873437Z ok 173 - a previously omitted root becoming visible offers explicit review inside the export panel
+2026-12-10T21:21:07.3874477Z   ---
+2026-12-10T21:21:07.3874815Z   duration_ms: 861.185269
+2026-12-10T21:21:07.3875299Z   type: 'test'
+2026-12-10T21:21:07.3875708Z   ...
+2026-12-10T21:21:07.4100715Z # Subtest: v5.0.12 canvas deselections and global options survive the stable-thread upgrade
+2026-12-10T21:21:07.4102187Z ok 174 - v5.0.12 canvas deselections and global options survive the stable-thread upgrade
+2026-12-10T21:21:07.4102923Z   ---
+2026-12-10T21:21:07.4103242Z   duration_ms: 176.059047
+2026-12-10T21:21:07.4103614Z   type: 'test'
+2026-12-10T21:21:07.4103927Z   ...
+2026-12-10T21:21:07.4104701Z # Subtest: migrated deselections survive reload with a different turn token in the same thread
+2026-12-10T21:21:07.4105864Z ok 175 - migrated deselections survive reload with a different turn token in the same thread
+2026-12-10T21:21:07.4106545Z   ---
+2026-12-10T21:21:07.4106876Z   duration_ms: 86.744856
+2026-12-10T21:21:07.4107241Z   type: 'test'
+2026-12-10T21:21:07.4107551Z   ...
+2026-12-10T21:21:07.4108161Z # Subtest: an unrelated thread never inherits the legacy canvas selection
+2026-12-10T21:21:07.4109062Z ok 176 - an unrelated thread never inherits the legacy canvas selection
+2026-12-10T21:21:07.4109615Z   ---
+2026-12-10T21:21:07.4109987Z   duration_ms: 39.794313
+2026-12-10T21:21:07.4110345Z   type: 'test'
+2026-12-10T21:21:07.4110645Z   ...
+2026-12-10T21:21:07.4111943Z # Subtest: canvas deselection made before a verified weak-to-mtid promotion survives reload without changing ownership identity
+2026-12-10T21:21:07.4113552Z ok 177 - canvas deselection made before a verified weak-to-mtid promotion survives reload without changing ownership identity
+2026-12-10T21:21:07.4114412Z   ---
+2026-12-10T21:21:07.4114732Z   duration_ms: 369.252459
+2026-12-10T21:21:07.4115096Z   type: 'test'
+2026-12-10T21:21:07.4115397Z   ...
+2026-12-10T21:21:07.4116374Z # Subtest: canvas deselection made after a verified weak-to-mtid promotion survives reload without changing ownership identity
+2026-12-10T21:21:07.4117892Z ok 178 - canvas deselection made after a verified weak-to-mtid promotion survives reload without changing ownership identity
+2026-12-10T21:21:07.4118756Z   ---
+2026-12-10T21:21:07.4119064Z   duration_ms: 272.083003
+2026-12-10T21:21:07.4119416Z   type: 'test'
+2026-12-10T21:21:07.4119717Z   ...
+2026-12-10T21:21:07.4120382Z # Subtest: distinct simultaneous anonymous turns stay separate with missing dates
+2026-12-10T21:21:07.4121376Z ok 179 - distinct simultaneous anonymous turns stay separate with missing dates
+2026-12-10T21:21:07.4122266Z   ---
+2026-12-10T21:21:07.4122564Z   duration_ms: 107.765181
+2026-12-10T21:21:07.4122923Z   type: 'test'
+2026-12-10T21:21:07.4123223Z   ...
+2026-12-10T21:21:07.4123631Z # Subtest: distinct simultaneous anonymous turns stay separate with equal dates
+2026-12-10T21:21:07.4124231Z ok 180 - distinct simultaneous anonymous turns stay separate with equal dates
+2026-12-10T21:21:07.4124612Z   ---
+2026-12-10T21:21:07.4124812Z   duration_ms: 45.173314
+2026-12-10T21:21:07.4125055Z   type: 'test'
+2026-12-10T21:21:07.4125266Z   ...
+2026-12-10T21:21:07.4125733Z # Subtest: a new anonymous duplicate before an existing node does not take its cached identity
+2026-12-10T21:21:07.4126434Z ok 181 - a new anonymous duplicate before an existing node does not take its cached identity
+2026-12-10T21:21:07.4126855Z   ---
+2026-12-10T21:21:07.4127063Z   duration_ms: 22.024029
+2026-12-10T21:21:07.4127298Z   type: 'test'
+2026-12-10T21:21:07.4127517Z   ...
+2026-12-10T21:21:07.4128052Z # Subtest: simultaneous anonymous duplicates remain distinct through remount and individual date updates
+2026-12-10T21:21:07.4128851Z ok 182 - simultaneous anonymous duplicates remain distinct through remount and individual date updates
+2026-12-10T21:21:07.4129326Z   ---
+2026-12-10T21:21:07.4129547Z   duration_ms: 39.019685
+2026-12-10T21:21:07.4129796Z   type: 'test'
+2026-12-10T21:21:07.4130015Z   ...
+2026-12-10T21:21:07.4130593Z # Subtest: recycling an anonymous node for another prompt retains the old turn alias for remount
+2026-12-10T21:21:07.4131342Z ok 183 - recycling an anonymous node for another prompt retains the old turn alias for remount
+2026-12-10T21:21:07.4132491Z   ---
+2026-12-10T21:21:07.4132722Z   duration_ms: 20.944971
+2026-12-10T21:21:07.4132962Z   type: 'test'
+2026-12-10T21:21:07.4133192Z   ...
+2026-12-10T21:21:07.4133640Z # Subtest: generic control label "Copy prompt" is not fabricated into a prompt
+2026-12-10T21:21:07.4134301Z ok 184 - generic control label "Copy prompt" is not fabricated into a prompt
+2026-12-10T21:21:07.4134701Z   ---
+2026-12-10T21:21:07.4134934Z   duration_ms: 15.820574
+2026-12-10T21:21:07.4135199Z   type: 'test'
+2026-12-10T21:21:07.4135430Z   ...
+2026-12-10T21:21:07.4135870Z # Subtest: generic control label "Copy text" is not fabricated into a prompt
+2026-12-10T21:21:07.4136483Z ok 185 - generic control label "Copy text" is not fabricated into a prompt
+2026-12-10T21:21:07.4136899Z   ---
+2026-12-10T21:21:07.4137138Z   duration_ms: 18.308026
+2026-12-10T21:21:07.4137401Z   type: 'test'
+2026-12-10T21:21:07.4137612Z   ...
+2026-12-10T21:21:07.4138064Z # Subtest: generic control label "Copy message" is not fabricated into a prompt
+2026-12-10T21:21:07.4138684Z ok 186 - generic control label "Copy message" is not fabricated into a prompt
+2026-12-10T21:21:07.4139106Z   ---
+2026-12-10T21:21:07.4139340Z   duration_ms: 13.020232
+2026-12-10T21:21:07.4139600Z   type: 'test'
+2026-12-10T21:21:07.4139823Z   ...
+2026-12-10T21:21:07.4140433Z # Subtest: generic control label "Copy to clipboard" is not fabricated into a prompt
+2026-12-10T21:21:07.4141113Z ok 187 - generic control label "Copy to clipboard" is not fabricated into a prompt
+2026-12-10T21:21:07.4141815Z   ---
+2026-12-10T21:21:07.4142037Z   duration_ms: 15.256384
+2026-12-10T21:21:07.4142301Z   type: 'test'
+2026-12-10T21:21:07.4142505Z   ...
+2026-12-10T21:21:07.4142929Z # Subtest: generic control label "Copy link" is not fabricated into a prompt
+2026-12-10T21:21:07.4143524Z ok 188 - generic control label "Copy link" is not fabricated into a prompt
+2026-12-10T21:21:07.4143921Z   ---
+2026-12-10T21:21:07.4144155Z   duration_ms: 15.000037
+2026-12-10T21:21:07.4144409Z   type: 'test'
+2026-12-10T21:21:07.4144650Z   ...
+2026-12-10T21:21:07.4145078Z # Subtest: generic control label "Copy response" is not fabricated into a prompt
+2026-12-10T21:21:07.4145733Z ok 189 - generic control label "Copy response" is not fabricated into a prompt
+2026-12-10T21:21:07.4146143Z   ---
+2026-12-10T21:21:07.4146386Z   duration_ms: 13.090308
+2026-12-10T21:21:07.4146651Z   type: 'test'
+2026-12-10T21:21:07.4146906Z   ...
+2026-12-10T21:21:07.4147399Z # Subtest: literal prompt text and informative legacy Copy labels remain available
+2026-12-10T21:21:07.4148019Z ok 190 - literal prompt text and informative legacy Copy labels remain available
+2026-12-10T21:21:07.4148440Z   ---
+2026-12-10T21:21:07.4148661Z   duration_ms: 9.811253
+2026-12-10T21:21:07.4148920Z   type: 'test'
+2026-12-10T21:21:07.4149140Z   ...
+2026-12-10T21:21:07.4149652Z # Subtest: a streamed paragraph tail beyond 20,000 characters refreshes cached Markdown
+2026-12-10T21:21:07.4150758Z ok 191 - a streamed paragraph tail beyond 20,000 characters refreshes cached Markdown
+2026-12-10T21:21:07.4151363Z   ---
+2026-12-10T21:21:07.4152300Z   duration_ms: 179.361532
+2026-12-10T21:21:07.4152604Z   type: 'test'
+2026-12-10T21:21:07.4152838Z   ...
+2026-12-10T21:21:07.4153425Z # Subtest: a streamed code tail beyond 20,000 characters refreshes cached Markdown
+2026-12-10T21:21:07.4154039Z ok 192 - a streamed code tail beyond 20,000 characters refreshes cached Markdown
+2026-12-10T21:21:07.4154419Z   ---
+2026-12-10T21:21:07.4154636Z   duration_ms: 99.807543
+2026-12-10T21:21:07.4154878Z   type: 'test'
+2026-12-10T21:21:07.4155085Z   ...
+2026-12-10T21:21:07.4155614Z # Subtest: a delayed link destination update refreshes Markdown even when the response prose is unchanged
+2026-12-10T21:21:07.4156395Z ok 193 - a delayed link destination update refreshes Markdown even when the response prose is unchanged
+2026-12-10T21:21:07.4156864Z   ---
+2026-12-10T21:21:07.4157077Z   duration_ms: 29.586571
+2026-12-10T21:21:07.4157510Z   type: 'test'
+2026-12-10T21:21:07.4157716Z   ...
+2026-12-10T21:21:07.4158221Z # Subtest: a delayed code language update refreshes Markdown even when the response prose is unchanged
+2026-12-10T21:21:07.4158975Z ok 194 - a delayed code language update refreshes Markdown even when the response prose is unchanged
+2026-12-10T21:21:07.4159421Z   ---
+2026-12-10T21:21:07.4159628Z   duration_ms: 28.830481
+2026-12-10T21:21:07.4159869Z   type: 'test'
+2026-12-10T21:21:07.4160074Z   ...
+2026-12-10T21:21:07.4160523Z # Subtest: the normal observer refreshes a changed response link without a manual capture
+2026-12-10T21:21:07.4161187Z ok 195 - the normal observer refreshes a changed response link without a manual capture
+2026-12-10T21:21:07.4161824Z   ---
+2026-12-10T21:21:07.4162071Z   duration_ms: 293.905264
+2026-12-10T21:21:07.4162320Z   type: 'test'
+2026-12-10T21:21:07.4162526Z   ...
+2026-12-10T21:21:07.4162721Z 1..195
+2026-12-10T21:21:07.4162927Z # tests 195
+2026-12-10T21:21:07.4163137Z # suites 0
+2026-12-10T21:21:07.4163348Z # pass 195
+2026-12-10T21:21:07.4163542Z # fail 0
+2026-12-10T21:21:07.4163752Z # cancelled 0
+2026-12-10T21:21:07.4163965Z # skipped 0
+2026-12-10T21:21:07.4164163Z # todo 0
+2026-12-10T21:21:07.4164388Z # duration_ms 36395.846534
+2026-12-10T21:21:07.4299824Z ##[group]Run npm run test:fixtures 2>&1 | tee test-results/archived-fixtures.log
+2026-12-10T21:21:07.4300429Z [36;1mnpm run test:fixtures 2>&1 | tee test-results/archived-fixtures.log[0m
+2026-12-10T21:21:07.4345615Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:21:07.4345988Z env:
+2026-12-10T21:21:07.4346196Z   CI: true
+2026-12-10T21:21:07.4346404Z ##[endgroup]
+2026-12-10T21:21:07.5402272Z 
+2026-12-10T21:21:07.5402559Z > test:fixtures
+2026-12-10T21:21:07.5403082Z > node test/validate-markdown.mjs
+2026-12-10T21:21:07.5403378Z 
+2026-12-10T21:21:08.9692553Z [PASS] dev_artifacts/Fix_Chrome_Beta_Download_Location_Input_Example.html: 5 ordered turns and clean Markdown
+2026-12-10T21:21:12.1519659Z [PASS] dev_artifacts/Fix_Chrome_Beta_Download_Location_Single_File_Export.html: 5 ordered turns and clean Markdown
+2026-12-10T21:21:14.4758058Z [PASS] dev_artifacts/Single_File_Export_Formal_Classification_of_Fine_Hardwood_Furniture_Google_Search_07042026_114124_AM-PST.html: 2 prompts, 2 responses, 1 canvas, clean Markdown
+2026-12-10T21:21:14.4759027Z [PASS] production userscript fixture validation complete
+2026-12-10T21:21:14.6675815Z ##[group]Run npx --no-install playwright install --with-deps chromium 2>&1 | tee test-results/chromium-install.log
+2026-12-10T21:21:14.6676625Z [36;1mnpx --no-install playwright install --with-deps chromium 2>&1 | tee test-results/chromium-install.log[0m
+2026-12-10T21:21:14.6722250Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:21:14.6722609Z env:
+2026-12-10T21:21:14.6722817Z   CI: true
+2026-12-10T21:21:14.6723032Z ##[endgroup]
+2026-12-10T21:21:15.4277885Z Installing dependencies...
+2026-12-10T21:21:15.4363151Z Switching to root user to install dependencies...
+2026-12-10T21:21:15.5282233Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-10T21:21:15.5582105Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+2026-12-10T21:21:15.5677278Z Hit:2 http://azure.archive.ubuntu.com/ubuntu noble InRelease
+2026-12-10T21:21:15.5693418Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+2026-12-10T21:21:15.5733006Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+2026-12-10T21:21:15.5749972Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+2026-12-10T21:21:15.6438588Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main armhf Packages [12.7 kB]
+2026-12-10T21:21:15.6590808Z Get:8 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [842 kB]
+2026-12-10T21:21:15.6726877Z Get:9 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [921 kB]
+2026-12-10T21:21:15.7659034Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1549 kB]
+2026-12-10T21:21:15.7756774Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [329 kB]
+2026-12-10T21:21:15.7782930Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1756 kB]
+2026-12-10T21:21:15.7893190Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [363 kB]
+2026-12-10T21:21:15.7898762Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [2082 kB]
+2026-12-10T21:21:15.8022545Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [471 kB]
+2026-12-10T21:21:15.8055226Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse amd64 Packages [50.7 kB]
+2026-12-10T21:21:15.8067348Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble-updates/multiverse Translation-en [14.9 kB]
+2026-12-10T21:21:15.8319061Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble-backports/universe amd64 Packages [31.2 kB]
+2026-12-10T21:21:15.8870487Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1310 kB]
+2026-12-10T21:21:15.9357982Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble-security/main Translation-en [259 kB]
+2026-12-10T21:21:15.9378494Z Get:21 http://azure.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1289 kB]
+2026-12-10T21:21:15.9444950Z Get:22 http://azure.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [273 kB]
+2026-12-10T21:21:15.9478449Z Get:23 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1979 kB]
+2026-12-10T21:21:15.9602239Z Get:24 http://azure.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [451 kB]
+2026-12-10T21:21:15.9642250Z Get:25 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse amd64 Packages [54.3 kB]
+2026-12-10T21:21:15.9656282Z Get:26 http://azure.archive.ubuntu.com/ubuntu noble-security/multiverse Translation-en [13.5 kB]
+2026-12-10T21:21:20.8081419Z Fetched 14.4 MB in 1s (9631 kB/s)
+2026-12-10T21:21:22.2420528Z Reading package lists...
+2026-12-10T21:21:22.2758872Z Reading package lists...
+2026-12-10T21:21:22.5890927Z Building dependency tree...
+2026-12-10T21:21:22.5898625Z Reading state information...
+2026-12-10T21:21:22.7513582Z libatk-bridge2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-10T21:21:22.7514807Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-10T21:21:22.7515496Z libatk1.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-10T21:21:22.7516159Z libatk1.0-0t64 set to manually installed.
+2026-12-10T21:21:22.7516815Z libatspi2.0-0t64 is already the newest version (2.52.0-1build1).
+2026-12-10T21:21:22.7517261Z libatspi2.0-0t64 set to manually installed.
+2026-12-10T21:21:22.7517685Z libcairo2 is already the newest version (1.18.0-3build1).
+2026-12-10T21:21:22.7518103Z libcairo2 set to manually installed.
+2026-12-10T21:21:22.7518562Z libdrm2 is already the newest version (2.4.125-1ubuntu0.1~24.04.2).
+2026-12-10T21:21:22.7519020Z libdrm2 set to manually installed.
+2026-12-10T21:21:22.7519438Z libgbm1 is already the newest version (25.2.8-0ubuntu0.24.04.5).
+2026-12-10T21:21:22.7519847Z libgbm1 set to manually installed.
+2026-12-10T21:21:22.7520275Z libglib2.0-0t64 is already the newest version (2.80.0-6ubuntu3.10).
+2026-12-10T21:21:22.7520884Z libglib2.0-0t64 set to manually installed.
+2026-12-10T21:21:22.7521764Z libnspr4 is already the newest version (2:4.35-1.1build1).
+2026-12-10T21:21:22.7522385Z libnspr4 set to manually installed.
+2026-12-10T21:21:22.7522847Z libnss3 is already the newest version (2:3.98-1ubuntu0.3).
+2026-12-10T21:21:22.7523245Z libnss3 set to manually installed.
+2026-12-10T21:21:22.7523673Z libpango-1.0-0 is already the newest version (1.52.1+ds-1build1).
+2026-12-10T21:21:22.7524109Z libpango-1.0-0 set to manually installed.
+2026-12-10T21:21:22.7524533Z libx11-6 is already the newest version (2:1.8.7-1ubuntu0.1).
+2026-12-10T21:21:22.7524928Z libx11-6 set to manually installed.
+2026-12-10T21:21:22.7525523Z libxcb1 is already the newest version (1.15-1ubuntu2).
+2026-12-10T21:21:22.7525891Z libxcb1 set to manually installed.
+2026-12-10T21:21:22.7526348Z libxcomposite1 is already the newest version (1:0.4.5-1build3).
+2026-12-10T21:21:22.7527079Z libxcomposite1 set to manually installed.
+2026-12-10T21:21:22.7527761Z libxdamage1 is already the newest version (1:1.1.6-1build1).
+2026-12-10T21:21:22.7528294Z libxdamage1 set to manually installed.
+2026-12-10T21:21:22.7528706Z libxext6 is already the newest version (2:1.3.4-1build2).
+2026-12-10T21:21:22.7529096Z libxext6 set to manually installed.
+2026-12-10T21:21:22.7529515Z libxfixes3 is already the newest version (1:6.0.0-2build1).
+2026-12-10T21:21:22.7529922Z libxfixes3 set to manually installed.
+2026-12-10T21:21:22.7530340Z libxkbcommon0 is already the newest version (1.6.0-1build1).
+2026-12-10T21:21:22.7530750Z libxkbcommon0 set to manually installed.
+2026-12-10T21:21:22.7531172Z libxrandr2 is already the newest version (2:1.5.2-2build1).
+2026-12-10T21:21:22.7531762Z libxrandr2 set to manually installed.
+2026-12-10T21:21:22.7532173Z xvfb is already the newest version (2:21.1.12-1ubuntu1.9).
+2026-12-10T21:21:22.7532761Z fonts-noto-color-emoji is already the newest version (2.047-0ubuntu0.24.04.1).
+2026-12-10T21:21:22.7533331Z libfontconfig1 is already the newest version (2.15.0-1.1ubuntu2).
+2026-12-10T21:21:22.7533777Z libfontconfig1 set to manually installed.
+2026-12-10T21:21:22.7534239Z libfreetype6 is already the newest version (2.13.2+dfsg-1ubuntu0.2).
+2026-12-10T21:21:22.7534678Z libfreetype6 set to manually installed.
+2026-12-10T21:21:22.7535110Z fonts-liberation is already the newest version (1:2.1.5-3).
+2026-12-10T21:21:22.7535551Z fonts-liberation set to manually installed.
+2026-12-10T21:21:22.7535970Z The following additional packages will be installed:
+2026-12-10T21:21:22.7536467Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-10T21:21:22.7537012Z   dbus-user-session libasound2-data xfonts-encodings xfonts-utils
+2026-12-10T21:21:22.7537406Z Suggested packages:
+2026-12-10T21:21:22.7537705Z   alsa-utils libasound2-plugins cups-common
+2026-12-10T21:21:22.7538031Z Recommended packages:
+2026-12-10T21:21:22.7538433Z   fonts-ipafont-mincho fonts-tlwg-loma alsa-ucm-conf alsa-topology-conf
+2026-12-10T21:21:22.7815379Z The following NEW packages will be installed:
+2026-12-10T21:21:22.7816488Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-10T21:21:22.7822813Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-10T21:21:22.7823413Z   xfonts-utils
+2026-12-10T21:21:22.7825818Z The following packages will be upgraded:
+2026-12-10T21:21:22.7826546Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-10T21:21:22.7832038Z   dbus-user-session libasound2-data libasound2t64 libcups2t64 libdbus-1-3
+2026-12-10T21:21:22.8045543Z 10 upgraded, 9 newly installed, 0 to remove and 85 not upgraded.
+2026-12-10T21:21:22.8046153Z Need to get 22.3 MB of archives.
+2026-12-10T21:21:22.8046655Z After this operation, 79.6 MB of additional disk space will be used.
+2026-12-10T21:21:22.8047203Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-10T21:21:22.8517696Z Get:2 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-ipafont-gothic all 00303-21ubuntu1 [3513 kB]
+2026-12-10T21:21:30.7035896Z Get:3 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-system-bus-common all 1.14.10-4ubuntu4.2 [82.4 kB]
+2026-12-10T21:21:30.9111478Z Get:4 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-session-bus-common all 1.14.10-4ubuntu4.2 [81.2 kB]
+2026-12-10T21:21:31.1127797Z Get:5 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-user-session amd64 1.14.10-4ubuntu4.2 [9968 B]
+2026-12-10T21:21:31.1487310Z Get:6 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-daemon amd64 1.14.10-4ubuntu4.2 [118 kB]
+2026-12-10T21:21:31.4079270Z Get:7 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus-bin amd64 1.14.10-4ubuntu4.2 [39.3 kB]
+2026-12-10T21:21:31.5056872Z Get:8 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 dbus amd64 1.14.10-4ubuntu4.2 [24.3 kB]
+2026-12-10T21:21:31.5855779Z Get:9 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libdbus-1-3 amd64 1.14.10-4ubuntu4.2 [211 kB]
+2026-12-10T21:21:32.0913874Z Get:10 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 fonts-freefont-ttf all 20211204+svn4273-2 [5641 kB]
+2026-12-10T21:21:45.0834348Z Get:11 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-tlwg-loma-otf all 1:0.7.3-1 [107 kB]
+2026-12-10T21:21:45.3576440Z Get:12 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-unifont all 1:15.1.01-1build1 [2993 kB]
+2026-12-10T21:21:53.1234513Z Get:13 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 fonts-wqy-zenhei all 0.9.45-8 [7472 kB]
+2026-12-10T21:22:13.5294930Z Get:14 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2t64 amd64 1.2.11-1ubuntu0.6 [397 kB]
+2026-12-10T21:22:14.6548084Z Get:15 http://azure.archive.ubuntu.com/ubuntu noble-updates/main amd64 libasound2-data all 1.2.11-1ubuntu0.6 [21.8 kB]
+2026-12-10T21:22:14.7361813Z Get:16 http://azure.archive.ubuntu.com/ubuntu noble-security/main amd64 libcups2t64 amd64 2.4.7-1.2ubuntu7.16 [275 kB]
+2026-12-10T21:22:15.5277566Z Get:17 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-encodings all 1:1.0.5-0ubuntu2 [578 kB]
+2026-12-10T21:22:17.1029773Z Get:18 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-utils amd64 1:7.7+6build3 [94.4 kB]
+2026-12-10T21:22:17.3962454Z Get:19 http://azure.archive.ubuntu.com/ubuntu noble/universe amd64 xfonts-cyrillic all 1:1.0.5+nmu1 [384 kB]
+2026-12-10T21:22:18.5341902Z Get:20 http://azure.archive.ubuntu.com/ubuntu noble/main amd64 xfonts-scalable all 1:1.0.3-1.3 [304 kB]
+2026-12-10T21:22:19.6551224Z Fetched 22.3 MB in 57s (395 kB/s)
+2026-12-10T21:22:19.6789978Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-10T21:22:19.7064144Z (Reading database ... 
+2026-12-10T21:22:19.7064587Z (Reading database ... 5%
+2026-12-10T21:22:19.7064894Z (Reading database ... 10%
+2026-12-10T21:22:19.7065185Z (Reading database ... 15%
+2026-12-10T21:22:19.7065451Z (Reading database ... 20%
+2026-12-10T21:22:19.7065848Z (Reading database ... 25%
+2026-12-10T21:22:19.7066235Z (Reading database ... 30%
+2026-12-10T21:22:19.7066929Z (Reading database ... 35%
+2026-12-10T21:22:19.7067385Z (Reading database ... 40%
+2026-12-10T21:22:19.7067810Z (Reading database ... 45%
+2026-12-10T21:22:19.7068230Z (Reading database ... 50%
+2026-12-10T21:22:19.7109750Z (Reading database ... 55%
+2026-12-10T21:22:19.8633862Z (Reading database ... 60%
+2026-12-10T21:22:20.0023048Z (Reading database ... 65%
+2026-12-10T21:22:20.1620162Z (Reading database ... 70%
+2026-12-10T21:22:20.3513345Z (Reading database ... 75%
+2026-12-10T21:22:20.5082288Z (Reading database ... 80%
+2026-12-10T21:22:20.6455435Z (Reading database ... 85%
+2026-12-10T21:22:20.7699957Z (Reading database ... 90%
+2026-12-10T21:22:20.8627290Z (Reading database ... 95%
+2026-12-10T21:22:20.8627810Z (Reading database ... 100%
+2026-12-10T21:22:20.8628501Z (Reading database ... 217194 files and directories currently installed.)
+2026-12-10T21:22:20.8677700Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-21ubuntu1_all.deb ...
+2026-12-10T21:22:20.8786906Z Unpacking fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-10T21:22:21.1402173Z Preparing to unpack .../01-dbus-system-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-10T21:22:21.1423870Z Unpacking dbus-system-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-10T21:22:21.1860743Z Preparing to unpack .../02-dbus-session-bus-common_1.14.10-4ubuntu4.2_all.deb ...
+2026-12-10T21:22:21.1881117Z Unpacking dbus-session-bus-common (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-10T21:22:21.2290024Z Preparing to unpack .../03-dbus-user-session_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-10T21:22:21.2311459Z Unpacking dbus-user-session (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-10T21:22:21.2727163Z Preparing to unpack .../04-dbus-daemon_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-10T21:22:21.2746759Z Unpacking dbus-daemon (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-10T21:22:21.3229552Z Preparing to unpack .../05-dbus-bin_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-10T21:22:21.3248144Z Unpacking dbus-bin (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-10T21:22:21.3702522Z Preparing to unpack .../06-dbus_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-10T21:22:21.3791748Z Unpacking dbus (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-10T21:22:21.4264907Z Preparing to unpack .../07-libdbus-1-3_1.14.10-4ubuntu4.2_amd64.deb ...
+2026-12-10T21:22:21.4292597Z Unpacking libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) over (1.14.10-4ubuntu4.1) ...
+2026-12-10T21:22:21.4562782Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-10T21:22:21.4714857Z Preparing to unpack .../08-fonts-freefont-ttf_20211204+svn4273-2_all.deb ...
+2026-12-10T21:22:21.4722720Z Unpacking fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-10T21:22:21.5644681Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-10T21:22:21.5794912Z Preparing to unpack .../09-fonts-tlwg-loma-otf_1%3a0.7.3-1_all.deb ...
+2026-12-10T21:22:21.5802764Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-10T21:22:21.6044688Z Selecting previously unselected package fonts-unifont.
+2026-12-10T21:22:21.6191062Z Preparing to unpack .../10-fonts-unifont_1%3a15.1.01-1build1_all.deb ...
+2026-12-10T21:22:21.6197900Z Unpacking fonts-unifont (1:15.1.01-1build1) ...
+2026-12-10T21:22:21.7354118Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-10T21:22:21.7502834Z Preparing to unpack .../11-fonts-wqy-zenhei_0.9.45-8_all.deb ...
+2026-12-10T21:22:21.7622055Z Unpacking fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-10T21:22:22.2682142Z Preparing to unpack .../12-libasound2t64_1.2.11-1ubuntu0.6_amd64.deb ...
+2026-12-10T21:22:22.2707383Z Unpacking libasound2t64:amd64 (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-10T21:22:22.3168445Z Preparing to unpack .../13-libasound2-data_1.2.11-1ubuntu0.6_all.deb ...
+2026-12-10T21:22:22.3188218Z Unpacking libasound2-data (1.2.11-1ubuntu0.6) over (1.2.11-1ubuntu0.5) ...
+2026-12-10T21:22:22.3765843Z Preparing to unpack .../14-libcups2t64_2.4.7-1.2ubuntu7.16_amd64.deb ...
+2026-12-10T21:22:22.3788008Z Unpacking libcups2t64:amd64 (2.4.7-1.2ubuntu7.16) over (2.4.7-1.2ubuntu7.14) ...
+2026-12-10T21:22:22.4082354Z Selecting previously unselected package xfonts-encodings.
+2026-12-10T21:22:22.4232090Z Preparing to unpack .../15-xfonts-encodings_1%3a1.0.5-0ubuntu2_all.deb ...
+2026-12-10T21:22:22.4241458Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-10T21:22:22.4567223Z Selecting previously unselected package xfonts-utils.
+2026-12-10T21:22:22.4715474Z Preparing to unpack .../16-xfonts-utils_1%3a7.7+6build3_amd64.deb ...
+2026-12-10T21:22:22.4723016Z Unpacking xfonts-utils (1:7.7+6build3) ...
+2026-12-10T21:22:22.5097923Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-10T21:22:22.5248403Z Preparing to unpack .../17-xfonts-cyrillic_1%3a1.0.5+nmu1_all.deb ...
+2026-12-10T21:22:22.5256443Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-10T21:22:22.5642767Z Selecting previously unselected package xfonts-scalable.
+2026-12-10T21:22:22.5791242Z Preparing to unpack .../18-xfonts-scalable_1%3a1.0.3-1.3_all.deb ...
+2026-12-10T21:22:22.5801930Z Unpacking xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-10T21:22:22.6329372Z Setting up fonts-wqy-zenhei (0.9.45-8) ...
+2026-12-10T21:22:22.6454599Z Setting up fonts-freefont-ttf (20211204+svn4273-2) ...
+2026-12-10T21:22:22.6473076Z Setting up libasound2-data (1.2.11-1ubuntu0.6) ...
+2026-12-10T21:22:22.6491002Z Setting up libasound2t64:amd64 (1.2.11-1ubuntu0.6) ...
+2026-12-10T21:22:22.6509702Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1) ...
+2026-12-10T21:22:22.6525454Z Setting up libdbus-1-3:amd64 (1.14.10-4ubuntu4.2) ...
+2026-12-10T21:22:22.6542148Z Setting up xfonts-encodings (1:1.0.5-0ubuntu2) ...
+2026-12-10T21:22:22.6559012Z Setting up fonts-ipafont-gothic (00303-21ubuntu1) ...
+2026-12-10T21:22:22.6631072Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-10T21:22:22.6647157Z Setting up dbus-session-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-10T21:22:22.6663285Z Setting up dbus-system-bus-common (1.14.10-4ubuntu4.2) ...
+2026-12-10T21:22:22.7126113Z Setting up libcups2t64:amd64 (2.4.7-1.2ubuntu7.16) ...
+2026-12-10T21:22:22.7145386Z Setting up dbus-bin (1.14.10-4ubuntu4.2) ...
+2026-12-10T21:22:22.7164342Z Setting up fonts-unifont (1:15.1.01-1build1) ...
+2026-12-10T21:22:22.7182543Z Setting up dbus-daemon (1.14.10-4ubuntu4.2) ...
+2026-12-10T21:22:22.7279737Z Setting up xfonts-utils (1:7.7+6build3) ...
+2026-12-10T21:22:22.7322192Z Setting up dbus-user-session (1.14.10-4ubuntu4.2) ...
+2026-12-10T21:22:22.7349302Z Setting up dbus (1.14.10-4ubuntu4.2) ...
+2026-12-10T21:22:22.7478048Z A reboot is required to replace the running dbus-daemon.
+2026-12-10T21:22:22.7478620Z Please reboot the system when convenient.
+2026-12-10T21:22:23.0504710Z Setting up xfonts-cyrillic (1:1.0.5+nmu1) ...
+2026-12-10T21:22:23.0838847Z Setting up xfonts-scalable (1:1.0.3-1.3) ...
+2026-12-10T21:22:23.1140173Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+2026-12-10T21:22:23.1450496Z Processing triggers for man-db (2.12.0-4build2) ...
+2026-12-10T21:22:23.1480792Z Not building database; man-db/auto-update is not 'true'.
+2026-12-10T21:22:23.1493018Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+2026-12-10T21:22:23.8291847Z 
+2026-12-10T21:22:23.8292703Z Running kernel seems to be up-to-date.
+2026-12-10T21:22:23.8293096Z 
+2026-12-10T21:22:23.8293282Z Restarting services...
+2026-12-10T21:22:23.8466778Z 
+2026-12-10T21:22:23.8467282Z Service restarts being deferred:
+2026-12-10T21:22:23.8470166Z  /etc/needrestart/restart.d/dbus.service
+2026-12-10T21:22:23.8470776Z  systemctl restart networkd-dispatcher.service
+2026-12-10T21:22:23.8471253Z 
+2026-12-10T21:22:23.8471884Z No containers need to be restarted.
+2026-12-10T21:22:23.8472187Z 
+2026-12-10T21:22:23.8472478Z No user sessions are running outdated binaries.
+2026-12-10T21:22:23.8472809Z 
+2026-12-10T21:22:23.8473682Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-10T21:22:25.1185155Z Downloading Chrome for Testing 151.0.7922.34 (playwright chromium v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-linux64.zip
+2026-12-10T21:22:26.1389435Z |                                                                                |   0% of 184.3 MiB
+2026-12-10T21:22:26.2851174Z |■■■■■■■■                                                                        |  10% of 184.3 MiB
+2026-12-10T21:22:26.3818302Z |■■■■■■■■■■■■■■■■                                                                |  20% of 184.3 MiB
+2026-12-10T21:22:26.4920904Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 184.3 MiB
+2026-12-10T21:22:26.5460766Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 184.3 MiB
+2026-12-10T21:22:26.6382038Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 184.3 MiB
+2026-12-10T21:22:26.6929678Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 184.3 MiB
+2026-12-10T21:22:26.7774508Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 184.3 MiB
+2026-12-10T21:22:26.8548107Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 184.3 MiB
+2026-12-10T21:22:26.9537118Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 184.3 MiB
+2026-12-10T21:22:27.0226349Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 184.3 MiB
+2026-12-10T21:22:30.0455844Z Chrome for Testing 151.0.7922.34 (playwright chromium v1234) downloaded to /home/runner/.cache/ms-playwright/chromium-1234
+2026-12-10T21:22:30.0459115Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-10T21:22:31.0134157Z |                                                                                |   0% of 2.3 MiB
+2026-12-10T21:22:31.0247503Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-10T21:22:31.0296793Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-10T21:22:31.0335384Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-10T21:22:31.0350844Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-10T21:22:31.0362744Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-10T21:22:31.0385073Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-10T21:22:31.0403798Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-10T21:22:31.0421145Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-10T21:22:31.0433452Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-10T21:22:31.0446421Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-10T21:22:31.1024473Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-10T21:22:31.1027293Z Downloading Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) from https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip
+2026-12-10T21:22:32.0894684Z |                                                                                |   0% of 114.7 MiB
+2026-12-10T21:22:32.1857226Z |■■■■■■■■                                                                        |  10% of 114.7 MiB
+2026-12-10T21:22:32.2491092Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.7 MiB
+2026-12-10T21:22:32.3070044Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.7 MiB
+2026-12-10T21:22:32.3520309Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.7 MiB
+2026-12-10T21:22:32.4036245Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.7 MiB
+2026-12-10T21:22:32.4573388Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.7 MiB
+2026-12-10T21:22:32.4901020Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.7 MiB
+2026-12-10T21:22:32.5451098Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.7 MiB
+2026-12-10T21:22:32.5848506Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.7 MiB
+2026-12-10T21:22:32.6246048Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.7 MiB
+2026-12-10T21:22:34.8836287Z Chrome Headless Shell 151.0.7922.34 (playwright chromium-headless-shell v1234) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1234
+2026-12-10T21:22:34.9224144Z ##[group]Run npm run --silent test:chromium 2>test-results/chromium-stderr.log | tee test-results/chromium-fixtures.json
+2026-12-10T21:22:34.9224982Z [36;1mnpm run --silent test:chromium 2>test-results/chromium-stderr.log | tee test-results/chromium-fixtures.json[0m
+2026-12-10T21:22:34.9271851Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:22:34.9272210Z env:
+2026-12-10T21:22:34.9272447Z   CI: true
+2026-12-10T21:22:34.9272653Z ##[endgroup]
+2026-12-10T21:22:43.8554270Z {
+2026-12-10T21:22:43.8554859Z   "verification": "fixture-browser verification",
+2026-12-10T21:22:43.8555472Z   "liveGoogleVerification": false,
+2026-12-10T21:22:43.8555967Z   "userSessionAccessed": false,
+2026-12-10T21:22:43.8556482Z   "userscriptManagerVerification": false,
+2026-12-10T21:22:43.8557206Z   "sourcePath": "userscript/Google_AI_Canvas_Exporter.user.js",
+2026-12-10T21:22:43.8557798Z   "sourceVersion": "5.0.14",
+2026-12-10T21:22:43.8558396Z   "sourceSha256": "515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34",
+2026-12-10T21:22:43.8558882Z   "startedAt": "2026-12-10T21:22:35.068Z",
+2026-12-10T21:22:43.8559182Z   "browser": {
+2026-12-10T21:22:43.8559417Z     "engine": "Chromium",
+2026-12-10T21:22:43.8559744Z     "executable": "Playwright-managed Chromium",
+2026-12-10T21:22:43.8560104Z     "version": "151.0.7922.34"
+2026-12-10T21:22:43.8560364Z   },
+2026-12-10T21:22:43.8560587Z   "environment": {
+2026-12-10T21:22:43.8560845Z     "node": "v24.22.3",
+2026-12-10T21:22:43.8561149Z     "timezone": "America/Los_Angeles",
+2026-12-10T21:22:43.8561482Z     "serviceWorkers": "blocked"
+2026-12-10T21:22:43.8562943Z   },
+2026-12-10T21:22:43.8563149Z   "network": {
+2026-12-10T21:22:43.8563679Z     "policy": "Every context request is locally fulfilled or aborted; none is continued to the network.",
+2026-12-10T21:22:43.8564206Z     "intercepted": [
+2026-12-10T21:22:43.8564457Z       {
+2026-12-10T21:22:43.8564889Z         "url": "https://www.google.com/search?udm=50&q=gce-december-fixture",
+2026-12-10T21:22:43.8565348Z         "type": "document",
+2026-12-10T21:22:43.8565654Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:22:43.8565974Z       }
+2026-12-10T21:22:43.8566244Z     ],
+2026-12-10T21:22:43.8566464Z     "webSocketsBlocked": 0,
+2026-12-10T21:22:43.8566748Z     "interceptedCount": 1,
+2026-12-10T21:22:43.8567064Z     "requestsContinuedToNetwork": 0
+2026-12-10T21:22:43.8567335Z   },
+2026-12-10T21:22:43.8567834Z   "assertions": [
+2026-12-10T21:22:43.8568067Z     {
+2026-12-10T21:22:43.8568397Z       "name": "production test hooks remain absent",
+2026-12-10T21:22:43.8568753Z       "status": "passed"
+2026-12-10T21:22:43.8569020Z     },
+2026-12-10T21:22:43.8569242Z     {
+2026-12-10T21:22:43.8569550Z       "name": "one FAB for two synthetic conversation turns",
+2026-12-10T21:22:43.8569923Z       "status": "passed"
+2026-12-10T21:22:43.8570169Z     },
+2026-12-10T21:22:43.8570368Z     {
+2026-12-10T21:22:43.8570634Z       "name": "badge counts both headingless turns",
+2026-12-10T21:22:43.8570953Z       "status": "passed"
+2026-12-10T21:22:43.8571187Z     },
+2026-12-10T21:22:43.8571375Z     {
+2026-12-10T21:22:43.8572043Z       "name": "initial activation requires no history sidebar metadata",
+2026-12-10T21:22:43.8572440Z       "status": "passed"
+2026-12-10T21:22:43.8572662Z     },
+2026-12-10T21:22:43.8572849Z     {
+2026-12-10T21:22:43.8573163Z       "name": "roleless English prompt extracted exactly",
+2026-12-10T21:22:43.8573505Z       "status": "passed"
+2026-12-10T21:22:43.8573727Z     },
+2026-12-10T21:22:43.8573914Z     {
+2026-12-10T21:22:43.8574275Z       "name": "roleless localized prompt extracted without English copy label",
+2026-12-10T21:22:43.8574667Z       "status": "passed"
+2026-12-10T21:22:43.8574887Z     },
+2026-12-10T21:22:43.8575082Z     {
+2026-12-10T21:22:43.8575374Z       "name": "prompt buttons and hidden controls excluded",
+2026-12-10T21:22:43.8575700Z       "status": "passed"
+2026-12-10T21:22:43.8575927Z     },
+2026-12-10T21:22:43.8576115Z     {
+2026-12-10T21:22:43.8576607Z       "name": "first turn metadata occurs exactly once",
+2026-12-10T21:22:43.8576925Z       "status": "passed"
+2026-12-10T21:22:43.8577146Z     },
+2026-12-10T21:22:43.8577336Z     {
+2026-12-10T21:22:43.8577605Z       "name": "second turn metadata occurs exactly once",
+2026-12-10T21:22:43.8577920Z       "status": "passed"
+2026-12-10T21:22:43.8578141Z     },
+2026-12-10T21:22:43.8578329Z     {
+2026-12-10T21:22:43.8578642Z       "name": "authored response time preserved as content",
+2026-12-10T21:22:43.8578966Z       "status": "passed"
+2026-12-10T21:22:43.8579188Z     },
+2026-12-10T21:22:43.8579375Z     {
+2026-12-10T21:22:43.8579742Z       "name": "datetime-only mutation refreshes the cached timestamp",
+2026-12-10T21:22:43.8580100Z       "status": "passed"
+2026-12-10T21:22:43.8580322Z     },
+2026-12-10T21:22:43.8580532Z     {
+2026-12-10T21:22:43.8580826Z       "name": "old timestamp replaced without duplicated turn",
+2026-12-10T21:22:43.8581197Z       "status": "passed"
+2026-12-10T21:22:43.8581435Z     },
+2026-12-10T21:22:43.8585636Z     {
+2026-12-10T21:22:43.8586039Z       "name": "Turn dates off excludes both metadata timestamps",
+2026-12-10T21:22:43.8586448Z       "status": "passed"
+2026-12-10T21:22:43.8586730Z     },
+2026-12-10T21:22:43.8586954Z     {
+2026-12-10T21:22:43.8587347Z       "name": "Turn dates off preserves authored prompt dates and times",
+2026-12-10T21:22:43.8587772Z       "status": "passed"
+2026-12-10T21:22:43.8588038Z     },
+2026-12-10T21:22:43.8600487Z     {
+2026-12-10T21:22:43.8601117Z       "name": "Turn dates off preserves authored response and code dates",
+2026-12-10T21:22:43.8602035Z       "status": "passed"
+2026-12-10T21:22:43.8602427Z     },
+2026-12-10T21:22:43.8602757Z     {
+2026-12-10T21:22:43.8603300Z       "name": "production Markdown download equals the visible preview",
+2026-12-10T21:22:43.8603723Z       "status": "passed"
+2026-12-10T21:22:43.8603997Z     },
+2026-12-10T21:22:43.8604211Z     {
+2026-12-10T21:22:43.8604491Z       "name": "download receives a Markdown filename",
+2026-12-10T21:22:43.8604855Z       "status": "passed"
+2026-12-10T21:22:43.8605103Z     },
+2026-12-10T21:22:43.8605297Z     {
+2026-12-10T21:22:43.8605737Z       "name": "already-populated different-thread host activates without another reply",
+2026-12-10T21:22:43.8606218Z       "status": "passed"
+2026-12-10T21:22:43.8606468Z     },
+2026-12-10T21:22:43.8606668Z     {
+2026-12-10T21:22:43.8606982Z       "name": "replacement conversation is exportable",
+2026-12-10T21:22:43.8607599Z       "status": "passed"
+2026-12-10T21:22:43.8607848Z     },
+2026-12-10T21:22:43.8608047Z     {
+2026-12-10T21:22:43.8608437Z       "name": "actual thread navigation cannot leak prior prompts",
+2026-12-10T21:22:43.8608895Z       "status": "passed"
+2026-12-10T21:22:43.8609209Z     },
+2026-12-10T21:22:43.8609470Z     {
+2026-12-10T21:22:43.8609876Z       "name": "Turn dates choice survives panel reconstruction",
+2026-12-10T21:22:43.8610333Z       "status": "passed"
+2026-12-10T21:22:43.8610658Z     },
+2026-12-10T21:22:43.8610907Z     {
+2026-12-10T21:22:43.8611274Z       "name": "watchdog repairs detached button and styles once",
+2026-12-10T21:22:43.8611961Z       "status": "passed"
+2026-12-10T21:22:43.8612230Z     },
+2026-12-10T21:22:43.8612450Z     {
+2026-12-10T21:22:43.8612891Z       "name": "ordinary Search leaves no exporter UI despite mounted conversation fixture",
+2026-12-10T21:22:43.8613357Z       "status": "passed"
+2026-12-10T21:22:43.8613618Z     },
+2026-12-10T21:22:43.8613836Z     {
+2026-12-10T21:22:43.8614273Z       "name": "empty AI Mode route leaves no exporter UI despite mounted conversation fixture",
+2026-12-10T21:22:43.8614748Z       "status": "passed"
+2026-12-10T21:22:43.8614976Z     },
+2026-12-10T21:22:43.8615196Z     {
+2026-12-10T21:22:43.8615547Z       "name": "returning to the thread restores a usable export panel",
+2026-12-10T21:22:43.8615935Z       "status": "passed"
+2026-12-10T21:22:43.8616190Z     },
+2026-12-10T21:22:43.8616390Z     {
+2026-12-10T21:22:43.8616888Z       "name": "restored route retains only the current conversation",
+2026-12-10T21:22:43.8617282Z       "status": "passed"
+2026-12-10T21:22:43.8617525Z     },
+2026-12-10T21:22:43.8617716Z     {
+2026-12-10T21:22:43.8618056Z       "name": "ambiguous delayed route offers a visible review control",
+2026-12-10T21:22:43.8618452Z       "status": "passed"
+2026-12-10T21:22:43.8618695Z     },
+2026-12-10T21:22:43.8618893Z     {
+2026-12-10T21:22:43.8619223Z       "name": "delayed route keeps the ordinary export FAB inactive",
+2026-12-10T21:22:43.8619609Z       "status": "passed"
+2026-12-10T21:22:43.8619846Z     },
+2026-12-10T21:22:43.8620057Z     {
+2026-12-10T21:22:43.8620503Z       "name": "recovery preview contains loaded text and excludes unmounted cached history",
+2026-12-10T21:22:43.8620969Z       "status": "passed"
+2026-12-10T21:22:43.8621228Z     },
+2026-12-10T21:22:43.8621431Z     {
+2026-12-10T21:22:43.8621965Z       "name": "cancelling recovery leaves the conversation unapproved",
+2026-12-10T21:22:43.8622347Z       "status": "passed"
+2026-12-10T21:22:43.8622589Z     },
+2026-12-10T21:22:43.8622784Z     {
+2026-12-10T21:22:43.8623182Z       "name": "observer discovery cannot export hidden content during pending review",
+2026-12-10T21:22:43.8623616Z       "status": "passed"
+2026-12-10T21:22:43.8623861Z     },
+2026-12-10T21:22:43.8624065Z     {
+2026-12-10T21:22:43.8624431Z       "name": "changed mounted roots invalidate the previous confirmation",
+2026-12-10T21:22:43.8624842Z       "status": "passed"
+2026-12-10T21:22:43.8625104Z     },
+2026-12-10T21:22:43.8625313Z     {
+2026-12-10T21:22:43.8625631Z       "name": "fresh review excludes the mounted hidden turn",
+2026-12-10T21:22:43.8625987Z       "status": "passed"
+2026-12-10T21:22:43.8626235Z     },
+2026-12-10T21:22:43.8626430Z     {
+2026-12-10T21:22:43.8626858Z       "name": "confirmed recovery exports exactly the reviewed visible turn after hydration",
+2026-12-10T21:22:43.8627346Z       "status": "passed"
+2026-12-10T21:22:43.8627574Z     },
+2026-12-10T21:22:43.8627788Z     {
+2026-12-10T21:22:43.8628170Z       "name": "off-target navigation removes export and recovery UI together",
+2026-12-10T21:22:43.8628596Z       "status": "passed"
+2026-12-10T21:22:43.8628850Z     },
+2026-12-10T21:22:43.8629058Z     {
+2026-12-10T21:22:43.8629429Z       "name": "all intercepted requests were fulfilled locally or aborted",
+2026-12-10T21:22:43.8629845Z       "status": "passed"
+2026-12-10T21:22:43.8630092Z     },
+2026-12-10T21:22:43.8630288Z     {
+2026-12-10T21:22:43.8630720Z       "name": "no uncaught page errors",
+2026-12-10T21:22:43.8631030Z       "status": "passed"
+2026-12-10T21:22:43.8631261Z     },
+2026-12-10T21:22:43.8631467Z     {
+2026-12-10T21:22:43.8631928Z       "name": "no browser console errors",
+2026-12-10T21:22:43.8632233Z       "status": "passed"
+2026-12-10T21:22:43.8632467Z     }
+2026-12-10T21:22:43.8632677Z   ],
+2026-12-10T21:22:43.8632877Z   "errors": [],
+2026-12-10T21:22:43.8633138Z   "consoleErrors": [],
+2026-12-10T21:22:43.8633402Z   "status": "passed",
+2026-12-10T21:22:43.8633701Z   "finishedAt": "2026-12-10T21:22:43.854Z",
+2026-12-10T21:22:43.8634035Z   "assertionCount": 38,
+2026-12-10T21:22:43.8634285Z   "passedAssertions": 38
+2026-12-10T21:22:43.8634550Z }
+2026-12-10T21:22:43.8848982Z ##[group]Run npm run --silent test:chromium:active 2>test-results/chromium-active-stderr.log | tee test-results/chromium-active-fixtures.json
+2026-12-10T21:22:43.8850024Z [36;1mnpm run --silent test:chromium:active 2>test-results/chromium-active-stderr.log | tee test-results/chromium-active-fixtures.json[0m
+2026-12-10T21:22:43.8895562Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:22:43.8895917Z env:
+2026-12-10T21:22:43.8896123Z   CI: true
+2026-12-10T21:22:43.8896337Z ##[endgroup]
+2026-12-10T21:22:50.1933658Z {
+2026-12-10T21:22:50.1934298Z   "verification": "controlled Chromium fixture verification",
+2026-12-10T21:22:50.1934927Z   "liveGoogleVerification": false,
+2026-12-10T21:22:50.1935469Z   "userscriptManagerVerification": false,
+2026-12-10T21:22:50.1935990Z   "userSessionAccessed": false,
+2026-12-10T21:22:50.1936422Z   "sourceVersion": "5.0.14",
+2026-12-10T21:22:50.1937343Z   "sourceSha256": "515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34",
+2026-12-10T21:22:50.1938143Z   "startedAt": "2026-12-10T21:22:44.030Z",
+2026-12-10T21:22:50.1938606Z   "browser": {
+2026-12-10T21:22:50.1938982Z     "engine": "Chromium",
+2026-12-10T21:22:50.1939384Z     "version": "151.0.7922.34",
+2026-12-10T21:22:50.1939885Z     "executable": "Playwright-managed Chromium"
+2026-12-10T21:22:50.1940359Z   },
+2026-12-10T21:22:50.1940653Z   "network": {
+2026-12-10T21:22:50.1940981Z     "intercepted": [
+2026-12-10T21:22:50.1941359Z       {
+2026-12-10T21:22:50.1942140Z         "url": "https://www.google.com/search?udm=50&q=first&mtid=active-thread&mstk=token-a",
+2026-12-10T21:22:50.1942691Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:22:50.1943027Z       },
+2026-12-10T21:22:50.1943262Z       {
+2026-12-10T21:22:50.1943798Z         "url": "https://www.google.com/search?udm=50&q=virtualized&mtid=virtual-thread&mstk=virtual-token",
+2026-12-10T21:22:50.1944371Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:22:50.1944695Z       },
+2026-12-10T21:22:50.1944928Z       {
+2026-12-10T21:22:50.1945387Z         "url": "https://www.google.com/search?udm=50&q=cancel&mtid=cancel-thread&mstk=cancel-token",
+2026-12-10T21:22:50.1945933Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:22:50.1946238Z       }
+2026-12-10T21:22:50.1946444Z     ],
+2026-12-10T21:22:50.1946696Z     "webSocketsBlocked": 0,
+2026-12-10T21:22:50.1947005Z     "requestsContinuedToNetwork": 0
+2026-12-10T21:22:50.1947297Z   },
+2026-12-10T21:22:50.1947536Z   "assertions": [
+2026-12-10T21:22:50.1947764Z     {
+2026-12-10T21:22:50.1948117Z       "name": "the production test hooks remain absent",
+2026-12-10T21:22:50.1948478Z       "status": "passed"
+2026-12-10T21:22:50.1948728Z     },
+2026-12-10T21:22:50.1948942Z     {
+2026-12-10T21:22:50.1949366Z       "name": "a q/mstk rewrite with stable mtid preserves the open panel and FAB",
+2026-12-10T21:22:50.1949789Z       "status": "passed"
+2026-12-10T21:22:50.1950019Z     },
+2026-12-10T21:22:50.1950219Z     {
+2026-12-10T21:22:50.1950647Z       "name": "follow-ups retain all earlier prompts rather than only the final turn",
+2026-12-10T21:22:50.1951091Z       "status": "passed"
+2026-12-10T21:22:50.1951316Z     },
+2026-12-10T21:22:50.1951776Z     {
+2026-12-10T21:22:50.1952157Z       "name": "follow-up metadata refreshes without adding a duplicate turn",
+2026-12-10T21:22:50.1952821Z       "status": "passed"
+2026-12-10T21:22:50.1953088Z     },
+2026-12-10T21:22:50.1953293Z     {
+2026-12-10T21:22:50.1953651Z       "name": "repeated same-thread state rewrites produce zero FAB removals",
+2026-12-10T21:22:50.1954040Z       "status": "passed"
+2026-12-10T21:22:50.1954265Z     },
+2026-12-10T21:22:50.1954453Z     {
+2026-12-10T21:22:50.1954795Z       "name": "production download contains all three conversation turns",
+2026-12-10T21:22:50.1955171Z       "status": "passed"
+2026-12-10T21:22:50.1955396Z     },
+2026-12-10T21:22:50.1955590Z     {
+2026-12-10T21:22:50.1955946Z       "name": "host remount preserves detached earlier turns and the same FAB",
+2026-12-10T21:22:50.1961049Z       "status": "passed"
+2026-12-10T21:22:50.1961782Z     },
+2026-12-10T21:22:50.1962105Z     {
+2026-12-10T21:22:50.1962678Z       "name": "a genuinely different mtid cannot export retained previous-thread DOM",
+2026-12-10T21:22:50.1963320Z       "status": "passed"
+2026-12-10T21:22:50.1963706Z     },
+2026-12-10T21:22:50.1964002Z     {
+2026-12-10T21:22:50.1964697Z       "name": "a real navigation exports only the new thread after replacement evidence arrives",
+2026-12-10T21:22:50.1965444Z       "status": "passed"
+2026-12-10T21:22:50.1965862Z     },
+2026-12-10T21:22:50.1966162Z     {
+2026-12-10T21:22:50.1966856Z       "name": "hydration scrolls the descendant viewport and discovers every virtualized turn",
+2026-12-10T21:22:50.1967616Z       "status": "passed"
+2026-12-10T21:22:50.1967984Z     },
+2026-12-10T21:22:50.1968325Z     {
+2026-12-10T21:22:50.1968961Z       "name": "nested viewport hydration restores the original scroll position",
+2026-12-10T21:22:50.1969651Z       "status": "passed"
+2026-12-10T21:22:50.1970068Z     },
+2026-12-10T21:22:50.1970408Z     {
+2026-12-10T21:22:50.1971004Z       "name": "virtualized Markdown retains chronological turn order",
+2026-12-10T21:22:50.1971958Z       "status": "passed"
+2026-12-10T21:22:50.1972362Z     },
+2026-12-10T21:22:50.1972691Z     {
+2026-12-10T21:22:50.1973220Z       "name": "closing the panel cancels a pending download",
+2026-12-10T21:22:50.1973851Z       "status": "passed"
+2026-12-10T21:22:50.1974256Z     },
+2026-12-10T21:22:50.1974584Z     {
+2026-12-10T21:22:50.1975148Z       "name": "cancelled hydration cannot reopen the export panel",
+2026-12-10T21:22:50.1975782Z       "status": "passed"
+2026-12-10T21:22:50.1976175Z     },
+2026-12-10T21:22:50.1976505Z     {
+2026-12-10T21:22:50.1977087Z       "name": "every intercepted request stayed local or was blocked",
+2026-12-10T21:22:50.1977750Z       "status": "passed"
+2026-12-10T21:22:50.1978146Z     },
+2026-12-10T21:22:50.1978476Z     {
+2026-12-10T21:22:50.1979057Z       "name": "production fixture run has no uncaught page errors",
+2026-12-10T21:22:50.1979695Z       "status": "passed"
+2026-12-10T21:22:50.1980086Z     },
+2026-12-10T21:22:50.1980423Z     {
+2026-12-10T21:22:50.1980972Z       "name": "production fixture run has no browser console errors",
+2026-12-10T21:22:50.1981825Z       "status": "passed"
+2026-12-10T21:22:50.1982236Z     }
+2026-12-10T21:22:50.1982638Z   ],
+2026-12-10T21:22:50.1982989Z   "errors": [],
+2026-12-10T21:22:50.1983376Z   "consoleErrors": [],
+2026-12-10T21:22:50.1983799Z   "status": "passed",
+2026-12-10T21:22:50.1984276Z   "finishedAt": "2026-12-10T21:22:50.193Z",
+2026-12-10T21:22:50.1984821Z   "assertionCount": 17,
+2026-12-10T21:22:50.1985266Z   "passedAssertions": 17
+2026-12-10T21:22:50.1985675Z }
+2026-12-10T21:22:50.2224557Z ##[group]Run npm run --silent test:chromium:history 2>test-results/chromium-history-stderr.log | tee test-results/chromium-history-fixtures.json
+2026-12-10T21:22:50.2225577Z [36;1mnpm run --silent test:chromium:history 2>test-results/chromium-history-stderr.log | tee test-results/chromium-history-fixtures.json[0m
+2026-12-10T21:22:50.2271383Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-10T21:22:50.2272021Z env:
+2026-12-10T21:22:50.2272338Z   CI: true
+2026-12-10T21:22:50.2272671Z ##[endgroup]
+2026-12-10T21:23:08.1037063Z {
+2026-12-10T21:23:08.1038213Z   "verification": "controlled Chromium history-disabled fixtures",
+2026-12-10T21:23:08.1038852Z   "liveGoogleVerification": false,
+2026-12-10T21:23:08.1039367Z   "userscriptManagerVerification": false,
+2026-12-10T21:23:08.1039971Z   "scriptCatExtensionVerification": false,
+2026-12-10T21:23:08.1040495Z   "userSessionAccessed": false,
+2026-12-10T21:23:08.1041437Z   "isolatedWorldScope": "CDP isolated JavaScript world sharing synthetic page DOM; not a manager extension",
+2026-12-10T21:23:08.1042474Z   "sourceVersion": "5.0.14",
+2026-12-10T21:23:08.1043152Z   "sourceSha256": "515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34",
+2026-12-10T21:23:08.1043917Z   "startedAt": "2026-12-10T21:22:50.370Z",
+2026-12-10T21:23:08.1044342Z   "browser": {
+2026-12-10T21:23:08.1044718Z     "engine": "Chromium",
+2026-12-10T21:23:08.1045164Z     "version": "151.0.7922.34",
+2026-12-10T21:23:08.1045689Z     "executable": "Playwright-managed Chromium"
+2026-12-10T21:23:08.1046201Z   },
+2026-12-10T21:23:08.1046502Z   "network": {
+2026-12-10T21:23:08.1046877Z     "intercepted": [
+2026-12-10T21:23:08.1047250Z       {
+2026-12-10T21:23:08.1048448Z         "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=main",
+2026-12-10T21:23:08.1049659Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:23:08.1050133Z       },
+2026-12-10T21:23:08.1050465Z       {
+2026-12-10T21:23:08.1051842Z         "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=isolated",
+2026-12-10T21:23:08.1053051Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:23:08.1053524Z       },
+2026-12-10T21:23:08.1053915Z       {
+2026-12-10T21:23:08.1055095Z         "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=identity",
+2026-12-10T21:23:08.1056324Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:23:08.1056763Z       },
+2026-12-10T21:23:08.1057057Z       {
+2026-12-10T21:23:08.1058156Z         "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=protected",
+2026-12-10T21:23:08.1059310Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:23:08.1059801Z       },
+2026-12-10T21:23:08.1060104Z       {
+2026-12-10T21:23:08.1061224Z         "url": "https://www.google.com/search?udm=50&q=History-off%20question%201%3A%20keep%202026-12-07%20at%2010%3A00%20in%20the%20text.&mstk=history-turn-1&fixture=early",
+2026-12-10T21:23:08.1062521Z         "action": "fulfilled-local-fixture"
+2026-12-10T21:23:08.1062968Z       }
+2026-12-10T21:23:08.1063267Z     ],
+2026-12-10T21:23:08.1063608Z     "webSocketsBlocked": 0,
+2026-12-10T21:23:08.1064052Z     "requestsContinuedToNetwork": 0
+2026-12-10T21:23:08.1064433Z   },
+2026-12-10T21:23:08.1064736Z   "observations": {
+2026-12-10T21:23:08.1065104Z     "followupCachedCounts": [
+2026-12-10T21:23:08.1065476Z       2,
+2026-12-10T21:23:08.1065780Z       3,
+2026-12-10T21:23:08.1066085Z       4,
+2026-12-10T21:23:08.1066387Z       5,
+2026-12-10T21:23:08.1066676Z       6,
+2026-12-10T21:23:08.1066961Z       7,
+2026-12-10T21:23:08.1067252Z       8,
+2026-12-10T21:23:08.1067534Z       9,
+2026-12-10T21:23:08.1068105Z       10,
+2026-12-10T21:23:08.1068411Z       11,
+2026-12-10T21:23:08.1068689Z       12,
+2026-12-10T21:23:08.1068972Z       13,
+2026-12-10T21:23:08.1069279Z       14,
+2026-12-10T21:23:08.1069607Z       15,
+2026-12-10T21:23:08.1069922Z       16
+2026-12-10T21:23:08.1070237Z     ],
+2026-12-10T21:23:08.1070570Z     "documentStartHistory": {
+2026-12-10T21:23:08.1071047Z       "capturedDuringLoading": true,
+2026-12-10T21:23:08.1071708Z       "capturedHookIsCurrent": true,
+2026-12-10T21:23:08.1072119Z       "testAPI": false
+2026-12-10T21:23:08.1072448Z     }
+2026-12-10T21:23:08.1072725Z   },
+2026-12-10T21:23:08.1073223Z   "assertions": [
+2026-12-10T21:23:08.1073562Z     {
+2026-12-10T21:23:08.1073971Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1074798Z       "name": "real conversation evidence activates without stable IDs or test hooks",
+2026-12-10T21:23:08.1075525Z       "status": "passed"
+2026-12-10T21:23:08.1075927Z     },
+2026-12-10T21:23:08.1076259Z     {
+2026-12-10T21:23:08.1076760Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1077720Z       "name": "two history-disabled turns survive a wrapped pushState follow-up",
+2026-12-10T21:23:08.1078542Z       "status": "passed"
+2026-12-10T21:23:08.1079029Z     },
+2026-12-10T21:23:08.1079403Z     {
+2026-12-10T21:23:08.1079919Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1081029Z       "name": "all sixteen turns survive wrapped, retained-native and already-captured-tail updates",
+2026-12-10T21:23:08.1082107Z       "status": "passed"
+2026-12-10T21:23:08.1082527Z     },
+2026-12-10T21:23:08.1082872Z     {
+2026-12-10T21:23:08.1083302Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1084102Z       "name": "proved DOM-first follow-ups keep the original FAB without removal",
+2026-12-10T21:23:08.1084788Z       "status": "passed"
+2026-12-10T21:23:08.1085170Z     },
+2026-12-10T21:23:08.1085495Z     {
+2026-12-10T21:23:08.1085916Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1086703Z       "name": "the finished preview contains every ordered prompt exactly once",
+2026-12-10T21:23:08.1087358Z       "status": "passed"
+2026-12-10T21:23:08.1087736Z     },
+2026-12-10T21:23:08.1088024Z     {
+2026-12-10T21:23:08.1088440Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1089294Z       "name": "date-looking authored prose is preserved without invented turn timestamps",
+2026-12-10T21:23:08.1090048Z       "status": "passed"
+2026-12-10T21:23:08.1090412Z     },
+2026-12-10T21:23:08.1090735Z     {
+2026-12-10T21:23:08.1091161Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1092037Z       "name": "the actual downloaded Markdown contains all sixteen turns",
+2026-12-10T21:23:08.1092694Z       "status": "passed"
+2026-12-10T21:23:08.1093085Z     },
+2026-12-10T21:23:08.1093375Z     {
+2026-12-10T21:23:08.1093785Z       "group": "history-disabled-main-world",
+2026-12-10T21:23:08.1094548Z       "name": "explicit New thread excludes all sixteen retained old turns",
+2026-12-10T21:23:08.1095184Z       "status": "passed"
+2026-12-10T21:23:08.1095564Z     },
+2026-12-10T21:23:08.1095876Z     {
+2026-12-10T21:23:08.1096326Z       "group": "history-disabled-isolated-world",
+2026-12-10T21:23:08.1097068Z       "name": "isolated production execution exposes no internal test API",
+2026-12-10T21:23:08.1097713Z       "status": "passed"
+2026-12-10T21:23:08.1098082Z     },
+2026-12-10T21:23:08.1098404Z     {
+2026-12-10T21:23:08.1098835Z       "group": "history-disabled-isolated-world",
+2026-12-10T21:23:08.1099700Z       "name": "the main-page history functions remain outside the isolated-world wrapper",
+2026-12-10T21:23:08.1100421Z       "status": "passed"
+2026-12-10T21:23:08.1100796Z     },
+2026-12-10T21:23:08.1101114Z     {
+2026-12-10T21:23:08.1101808Z       "group": "history-disabled-isolated-world",
+2026-12-10T21:23:08.1102547Z       "name": "missed page-world history hooks still preserve both turns",
+2026-12-10T21:23:08.1103213Z       "status": "passed"
+2026-12-10T21:23:08.1103582Z     },
+2026-12-10T21:23:08.1104118Z     {
+2026-12-10T21:23:08.1104553Z       "group": "history-disabled-isolated-world",
+2026-12-10T21:23:08.1105326Z       "name": "isolated-world production event handlers download both turns",
+2026-12-10T21:23:08.1105995Z       "status": "passed"
+2026-12-10T21:23:08.1106350Z     },
+2026-12-10T21:23:08.1106685Z     {
+2026-12-10T21:23:08.1107148Z       "group": "history-disabled-identity-and-dates",
+2026-12-10T21:23:08.1108015Z       "name": "duplicate rendered IDs and repeated prompts retain separate responses",
+2026-12-10T21:23:08.1108732Z       "status": "passed"
+2026-12-10T21:23:08.1109310Z     },
+2026-12-10T21:23:08.1109606Z     {
+2026-12-10T21:23:08.1110074Z       "group": "history-disabled-identity-and-dates",
+2026-12-10T21:23:08.1110973Z       "name": "recycling a root retains its former snapshot and adds the distinct new prompt",
+2026-12-10T21:23:08.1111912Z       "status": "passed"
+2026-12-10T21:23:08.1112310Z     },
+2026-12-10T21:23:08.1112635Z     {
+2026-12-10T21:23:08.1113063Z       "group": "protected-history-method",
+2026-12-10T21:23:08.1113917Z       "name": "a protected history method stays intact while production initialization succeeds",
+2026-12-10T21:23:08.1114711Z       "status": "passed"
+2026-12-10T21:23:08.1115090Z     },
+2026-12-10T21:23:08.1115399Z     {
+2026-12-10T21:23:08.1115816Z       "group": "protected-history-method",
+2026-12-10T21:23:08.1116600Z       "name": "history instrumentation preserves native return values and exceptions",
+2026-12-10T21:23:08.1117336Z       "status": "passed"
+2026-12-10T21:23:08.1117695Z     },
+2026-12-10T21:23:08.1118034Z     {
+2026-12-10T21:23:08.1118440Z       "group": "protected-history-method",
+2026-12-10T21:23:08.1119375Z       "name": "native navigation remains discoverable when a history wrapper could not be installed",
+2026-12-10T21:23:08.1120179Z       "status": "passed"
+2026-12-10T21:23:08.1120557Z     },
+2026-12-10T21:23:08.1120862Z     {
+2026-12-10T21:23:08.1121334Z       "group": "document-start-application-history",
+2026-12-10T21:23:08.1122447Z       "name": "fixture application captures navigation during loading without test hooks",
+2026-12-10T21:23:08.1123195Z       "status": "passed"
+2026-12-10T21:23:08.1123586Z     },
+2026-12-10T21:23:08.1123909Z     {
+2026-12-10T21:23:08.1124369Z       "group": "document-start-application-history",
+2026-12-10T21:23:08.1125293Z       "name": "page navigation captured during loading preserves both history-disabled turns",
+2026-12-10T21:23:08.1126028Z       "status": "passed"
+2026-12-10T21:23:08.1126405Z     },
+2026-12-10T21:23:08.1126739Z     {
+2026-12-10T21:23:08.1127137Z       "group": "fixture-boundaries",
+2026-12-10T21:23:08.1127796Z       "name": "all intercepted requests stayed local or were blocked",
+2026-12-10T21:23:08.1128426Z       "status": "passed"
+2026-12-10T21:23:08.1128783Z     },
+2026-12-10T21:23:08.1129106Z     {
+2026-12-10T21:23:08.1129482Z       "group": "fixture-boundaries",
+2026-12-10T21:23:08.1130111Z       "name": "production execution has no uncaught page errors",
+2026-12-10T21:23:08.1130693Z       "status": "passed"
+2026-12-10T21:23:08.1131075Z     },
+2026-12-10T21:23:08.1131405Z     {
+2026-12-10T21:23:08.1131947Z       "group": "fixture-boundaries",
+2026-12-10T21:23:08.1132541Z       "name": "production execution has no console errors",
+2026-12-10T21:23:08.1133095Z       "status": "passed"
+2026-12-10T21:23:08.1133473Z     }
+2026-12-10T21:23:08.1133787Z   ],
+2026-12-10T21:23:08.1134092Z   "errors": [],
+2026-12-10T21:23:08.1134473Z   "consoleErrors": [],
+2026-12-10T21:23:08.1134878Z   "status": "passed",
+2026-12-10T21:23:08.1135353Z   "finishedAt": "2026-12-10T21:23:08.103Z",
+2026-12-10T21:23:08.1135865Z   "assertionCount": 22,
+2026-12-10T21:23:08.1136318Z   "passedAssertions": 22,
+2026-12-10T21:23:08.1136738Z   "groups": [
+2026-12-10T21:23:08.1137089Z     {
+2026-12-10T21:23:08.1137508Z       "name": "history-disabled-main-world",
+2026-12-10T21:23:08.1138020Z       "assertions": 8,
+2026-12-10T21:23:08.1138378Z       "passed": 8,
+2026-12-10T21:23:08.1138961Z       "failed": 0
+2026-12-10T21:23:08.1139296Z     },
+2026-12-10T21:23:08.1139609Z     {
+2026-12-10T21:23:08.1140051Z       "name": "history-disabled-isolated-world",
+2026-12-10T21:23:08.1140576Z       "assertions": 4,
+2026-12-10T21:23:08.1140953Z       "passed": 4,
+2026-12-10T21:23:08.1141293Z       "failed": 0
+2026-12-10T21:23:08.1141782Z     },
+2026-12-10T21:23:08.1142094Z     {
+2026-12-10T21:23:08.1142545Z       "name": "history-disabled-identity-and-dates",
+2026-12-10T21:23:08.1143089Z       "assertions": 2,
+2026-12-10T21:23:08.1143462Z       "passed": 2,
+2026-12-10T21:23:08.1143814Z       "failed": 0
+2026-12-10T21:23:08.1144339Z     },
+2026-12-10T21:23:08.1144627Z     {
+2026-12-10T21:23:08.1145035Z       "name": "protected-history-method",
+2026-12-10T21:23:08.1145531Z       "assertions": 3,
+2026-12-10T21:23:08.1145909Z       "passed": 3,
+2026-12-10T21:23:08.1146256Z       "failed": 0
+2026-12-10T21:23:08.1146570Z     },
+2026-12-10T21:23:08.1146890Z     {
+2026-12-10T21:23:08.1147351Z       "name": "document-start-application-history",
+2026-12-10T21:23:08.1147902Z       "assertions": 2,
+2026-12-10T21:23:08.1148293Z       "passed": 2,
+2026-12-10T21:23:08.1148647Z       "failed": 0
+2026-12-10T21:23:08.1148957Z     },
+2026-12-10T21:23:08.1149290Z     {
+2026-12-10T21:23:08.1149677Z       "name": "fixture-boundaries",
+2026-12-10T21:23:08.1150137Z       "assertions": 3,
+2026-12-10T21:23:08.1150517Z       "passed": 3,
+2026-12-10T21:23:08.1150859Z       "failed": 0
+2026-12-10T21:23:08.1151199Z     }
+2026-12-10T21:23:08.1151678Z   ]
+2026-12-10T21:23:08.1152004Z }
+2026-12-10T21:23:08.1416410Z ##[group]Run actions/upload-artifact@v5
+2026-12-10T21:23:08.1416753Z with:
+2026-12-10T21:23:08.1417010Z   name: exporter-validation-48650191148-1
+2026-12-10T21:23:08.1417320Z   path: test-results/
+2026-12-10T21:23:08.1417569Z   if-no-files-found: warn
+2026-12-10T21:23:08.1417820Z   retention-days: 14
+2026-12-10T21:23:08.1418060Z   compression-level: 6
+2026-12-10T21:23:08.1418298Z   overwrite: false
+2026-12-10T21:23:08.1418533Z   include-hidden-files: false
+2026-12-10T21:23:08.1418784Z env:
+2026-12-10T21:23:08.1418992Z   CI: true
+2026-12-10T21:23:08.1419192Z ##[endgroup]
+2026-12-10T21:23:08.3061852Z (node:3764) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-10T21:23:08.3062692Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-10T21:23:08.3161966Z With the provided path, there will be 11 files uploaded
+2026-12-10T21:23:08.3167421Z Artifact name is valid!
+2026-12-10T21:23:08.3168334Z Root directory input is valid!
+2026-12-10T21:23:08.5521221Z Beginning upload of artifact content to blob storage
+2026-12-10T21:23:08.5862262Z (node:3764) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-10T21:23:08.6308632Z Uploaded bytes 18834
+2026-12-10T21:23:08.6449263Z Finished uploading artifact content to blob storage!
+2026-12-10T21:23:08.6450887Z SHA256 digest of uploaded artifact zip is 2cd1e2a44ab1d7b473d85732559cb8d2cb1d22e0b722f67d5073e4950b7f570b
+2026-12-10T21:23:08.6452506Z Finalizing artifact upload
+2026-12-10T21:23:08.9703335Z Artifact exporter-validation-48650191148-1.zip successfully finalized. Artifact ID 16456897151
+2026-12-10T21:23:08.9704828Z Artifact exporter-validation-48650191148-1 has been successfully uploaded! Final size is 18834 bytes. Artifact ID is 16456897151
+2026-12-10T21:23:08.9711162Z Artifact download URL: https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/48650191148/artifacts/16456897151
+2026-12-10T21:23:08.9914634Z Post job cleanup.
+2026-12-10T21:23:09.1136503Z Cache hit occurred on the primary key node-cache-Linux-x64-npm-f6b9c2825c30a9d191c3cf65dbd8411d7c14e6d0a8608adbacc4abbaa2f635d8, not saving cache.
+2026-12-10T21:23:09.1271862Z Post job cleanup.
+2026-12-10T21:23:09.2285303Z [command]/usr/bin/git version
+2026-12-10T21:23:09.2314232Z git version 2.56.1
+2026-12-10T21:23:09.2359723Z Temporarily overriding HOME='/home/runner/work/_temp/bc7312c3-7b0c-463f-bd9f-c979b6e1a534' before making global git config changes
+2026-12-10T21:23:09.2361423Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-10T21:23:09.2367573Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/google-ai-canvas-exporter/google-ai-canvas-exporter
+2026-12-10T21:23:09.2410989Z Removing SSH command configuration
+2026-12-10T21:23:09.2420287Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-10T21:23:09.2472968Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-10T21:23:09.2782446Z Removing HTTP extra header
+2026-12-10T21:23:09.2796469Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-10T21:23:09.2861442Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-10T21:23:09.3164671Z Removing includeIf entries pointing to credentials config files
+2026-12-10T21:23:09.3174356Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-10T21:23:09.3239253Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-10T21:23:09.3722391Z Cleaning up orphan processes
+2026-12-10T21:23:09.4125849Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@v5. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

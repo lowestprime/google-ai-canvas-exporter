@@ -107,6 +107,8 @@ npm run --silent test:chromium:active > chromium-active-fixtures.json
 npm run --silent test:chromium:history > chromium-history-fixtures.json
 ```
 
+Version 5.0.14 passes **195/195 Node/JSDOM tests**, **3/3 archived capture checks**, **14/14 independent audit checks**, and **77/77 controlled Chromium assertions** (38 existing + 17 active-conversation + 22 history-disabled). [The successful CI run](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/48650191148) records Chromium 151.0.7922.34 and the exact production source hash, with zero page/console errors.
+
 Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runners use local synthetic pages and isolated contexts, not a Google account. The additional isolated-world case models missed page-history hooks; it does not install ScriptCat. See the [v5.0.14 validation record](dev_logs/manual_validation_v5.0.14.md) for source-pinned results and remaining live checks, and the [ScriptCat source review](dev_logs/scriptcat_v5.0.14_review.md) for the reported manager's documented execution behavior. The [v5.0.13](dev_logs/manual_validation_v5.0.13.md) and [v5.0.12](dev_logs/manual_validation_v5.0.12.md) results remain historical.
 
 ## Export Options
