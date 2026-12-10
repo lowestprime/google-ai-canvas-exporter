@@ -1,6 +1,6 @@
 # Google AI Canvas Exporter
 
-Export Google Search AI Mode conversations as Markdown and verified inline, side-panel, or legacy canvases as HTML. Version 5.0.13 repairs active-conversation button/cache loss and history hydration while retaining v5.0.12's prompt and turn-date fixes. General export choices are remembered when site storage is available, canvas selections stay specific to each thread, and unnamed inline canvases use page order when available. Conversation exports preserve headings, citations and balanced code fences; long first-prompt filenames are shortened automatically.
+Export Google Search AI Mode conversations as Markdown and verified inline, side-panel, or legacy canvases as HTML. Version 5.0.14 repairs missing turns in active conversations without saved history, including missed history hooks and repeated rendering IDs, while retaining the earlier prompt, date and hydration fixes. General export choices are remembered when site storage is available, canvas selections stay specific to each thread, and unnamed inline canvases use page order when available. Conversation exports preserve headings, citations and balanced code fences; long first-prompt filenames are shortened automatically.
 
 The userscript is deliberately fail-closed. It may be installed on broad `google.com/search` URL patterns for userscript-manager compatibility, but it creates no FAB, badge, panel, styles, export action, or long-running observer on an ordinary Search page. Empty AI Mode home also remains inactive. Normal export UI appears only on an AI Mode route after a complete prompt/response turn or a successfully extracted canvas is verified. If navigation leaves otherwise complete visible messages uncertain, a separate review control requires confirmation before enabling their export. A visible sandbox iframe alone is not counted as an exportable canvas.
 
@@ -74,12 +74,15 @@ Modern side canvases are exported as authored. Inline exports preserve the autho
 
 ## December 2026 fixes
 
-Version 5.0.13 addresses the [December 6 follow-up](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322#comment-678273):
+Version 5.0.14 addresses the [December 7 history-disabled report](https://greasyfork.org/en/scripts/572688-google-ai-canvas-exporter/discussions/339322#comment-678384):
 
-- Keep the active thread's button and captured history when turn metadata changes or a confirmed conversation host remounts. Genuine thread switches still isolate old content; uncertain transitions retain the visible-message review.
-- Find nested conversation viewports and follow bounded viewport replacements during hydration, restoring their positions. Refresh changed responses/dates before reusing hydration, and preserve separate identical anonymous turns during traversal.
-- Avoid unnecessary review scans and duplicate discovery work while loading history. Fixture operation counts support the reduced work; live-browser speed has not been measured.
-- Retain headingless/localized prompt extraction, one turn date per message, authored dates in prompts, citations, code formatting and inline/side/legacy canvas support. Saved canvas deselections and general export choices survive the route-identity upgrade and later stable-thread promotion/reload.
+- Retain verified follow-ups without requiring a stable saved-thread ID, regardless of whether the URL change is observed through `pushState`, `replaceState`, or polling. Earlier capture of the new turn and ordinary answer streaming no longer erase continuity evidence.
+- Separate turns that share DOM IDs or `data-ved`, preserve changed-prompt recycled slots, and refresh matching remounts with corrected dates. In-place prompt corrections keep their existing turn when the same physical node retains its stable ID and unchanged answer.
+- Keep genuine New chat/New thread, thread selection, Back/Forward and conflicting identities isolated. Late changes to old prompt or canvas nodes do not silently import them into a new conversation. Unproven transitions still offer explicit visible-message review; some URL-first transitions can briefly quarantine content until corroborating evidence appears.
+- Refresh long response tails, link destinations, headings and code-language metadata without discarding the unchanged-content cache. Guard early history hooks and keep polling available if hooks cannot be installed or page calls bypass them.
+- Preserve the [v5.0.13 hydration repairs](dev_logs/manual_validation_v5.0.13.md), headingless/localized prompt extraction, one turn date per message, authored dates in prompts, citations, code formatting, canvas selections and inline/side/legacy canvas support. Live-browser speed and actual userscript-manager execution are not inferred from fixture results.
+
+Google's separate **Temporary thread** view was observed inside an embedded `veil.goog` document. This release targets ordinary Google Search AI Mode threads, including threads without saved conversation history; it does not claim support for that separate embedded origin. A completely unmounted history with no surviving identity evidence cannot be reconstructed by the exporter.
 
 ### Optional private diagnostics
 
@@ -89,7 +92,7 @@ Change the near-top `const DEBUG = false;` to `const DEBUG = true;` in the insta
 JSON.stringify(__GCE_DEBUG__.report(), null, 2)
 ```
 
-Share only the returned JSON if needed. It contains the version, fixed event counters, and state flags/counts; it excludes conversation text, DOM, titles, URLs, dates, identifiers, source hashes, and exception text. Counters count observations rather than unique turns. No report is uploaded or stored automatically. If your manager isolates script globals, select its top-page execution context. Set `DEBUG` back to `false` and reload when finished.
+Share only the returned JSON if needed. It contains the version, fixed event counters, and state flags/counts; it excludes conversation text, DOM, titles, URLs, dates, identifiers, source hashes, and exception text. New counters distinguish navigation observations, continuation and boundary reasons, pending restoration, repeated rendering identities and blocked old canvases. The `lastMountedSegments`, `lastQuarantinedSegments` and `lastRejectedSegments` values describe the latest capture, while `turns` is the current cache count. Cumulative counters count observations rather than unique turns or elapsed time. No report is uploaded or stored automatically, and reading it has no extraction or logging side effect. If your manager isolates script globals, select its top-page execution context. Set `DEBUG` back to `false` and reload when finished.
 
 ### Reproduce validation
 
@@ -101,9 +104,12 @@ node --check userscript/Google_AI_Canvas_Exporter.user.js
 npx --no-install playwright install --with-deps chromium
 npm run --silent test:chromium > chromium-fixtures.json
 npm run --silent test:chromium:active > chromium-active-fixtures.json
+npm run --silent test:chromium:history > chromium-history-fixtures.json
 ```
 
-Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runner uses local synthetic pages and an isolated context, not a Google account. See the [v5.0.13 validation record](dev_logs/manual_validation_v5.0.13.md) for the current tested revision, exact results and remaining live checks. Validation passes **162/162 Node/JSDOM tests**, **3/3 archived captures**, and **38/38 plus 17/17 controlled Chromium assertions** in [GitHub Actions](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/47729292637). The [v5.0.12 results](dev_logs/manual_validation_v5.0.12.md) remain historical.
+Version 5.0.14 passes **195/195 Node/JSDOM tests**, **3/3 archived capture checks**, **14/14 independent audit checks**, and **77/77 controlled Chromium assertions** (38 existing + 17 active-conversation + 22 history-disabled). [The successful CI run](https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/48650191148) records Chromium 151.0.7922.34 and the exact production source hash, with zero page/console errors.
+
+Playwright is pinned as a test-only dependency. The [GitHub Actions workflow](.github/workflows/validate.yml) runs these checks and retains logs; see [CI instructions](dev_logs/ci_validation.md). JSDOM tests and controlled Chromium fixtures are distinct from authenticated Google/userscript-manager verification. The browser runners use local synthetic pages and isolated contexts, not a Google account. The additional isolated-world case models missed page-history hooks; it does not install ScriptCat. See the [v5.0.14 validation record](dev_logs/manual_validation_v5.0.14.md) for source-pinned results and remaining live checks, and the [ScriptCat source review](dev_logs/scriptcat_v5.0.14_review.md) for the reported manager's documented execution behavior. The [v5.0.13](dev_logs/manual_validation_v5.0.13.md) and [v5.0.12](dev_logs/manual_validation_v5.0.12.md) results remain historical.
 
 ## Export Options
 
@@ -135,7 +141,7 @@ The script detects and correctly handles all six WidgetHelpers entry points:
 ## Requirements
 
 - [Tampermonkey](https://www.tampermonkey.net/) or compatible userscript manager (Violentmonkey, Greasemonkey)
-- Intended for current Chrome/Chromium and Firefox userscript managers. Fixture automation is browser-independent; live validation still depends on an authenticated Google AI Mode account and the current Google DOM.
+- Intended for current Chrome/Chromium and Firefox userscript managers. Controlled browser automation covers Chromium; actual Firefox and userscript-manager verification still depends on an available authenticated browser and the current Google DOM.
 - No `@grant` permissions required — runs with `@grant none`
 
 ## Development and Changelog

@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: a streamed paragraph tail beyond 20,000 characters refreshes cached Markdown
+not ok 1 - a streamed paragraph tail beyond 20,000 characters refreshes cached Markdown
+  ---
+  duration_ms: 365.991559
+  type: 'test'
+  location: '/workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:7:5'
+  failureType: 'testCodeFailure'
+  error: 'the changed tail must be exported'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:23:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.start (node:internal/test_runner/test:1262:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17)
+  ...
+# Subtest: a streamed code tail beyond 20,000 characters refreshes cached Markdown
+not ok 2 - a streamed code tail beyond 20,000 characters refreshes cached Markdown
+  ---
+  duration_ms: 163.042236
+  type: 'test'
+  location: '/workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:7:5'
+  failureType: 'testCodeFailure'
+  error: 'the changed tail must be exported'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:23:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: a delayed link destination update refreshes Markdown even when the response prose is unchanged
+not ok 3 - a delayed link destination update refreshes Markdown even when the response prose is unchanged
+  ---
+  duration_ms: 52.529466
+  type: 'test'
+  location: '/workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:32:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    'A detailed answer includes a [supporting reference](https://example.org/old) for context.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'A detailed answer includes a [supporting reference](https://example.org/old) for context.'
+  actual: 'A detailed answer includes a [supporting reference](https://example.org/old) for context.'
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:49:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: a delayed code language update refreshes Markdown even when the response prose is unchanged
+not ok 4 - a delayed code language update refreshes Markdown even when the response prose is unchanged
+  ---
+  duration_ms: 62.620702
+  type: 'test'
+  location: '/workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:32:5'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected "actual" to be strictly unequal to:
+    
+    '```python\nprint("A sufficiently long code example")\n```'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    ```python
+    print("A sufficiently long code example")
+    ```
+  actual: |-
+    ```python
+    print("A sufficiently long code example")
+    ```
+  operator: 'notStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:49:16)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: the normal observer refreshes a changed response link without a manual capture
+not ok 5 - the normal observer refreshes a changed response link without a manual capture
+  ---
+  duration_ms: 2353.473182
+  type: 'test'
+  location: '/workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(api.getCachedTurns()[0].bodyMarkdown.includes('https://example.org/after'))
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/response-tail.test.mjs:71:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4505.525732

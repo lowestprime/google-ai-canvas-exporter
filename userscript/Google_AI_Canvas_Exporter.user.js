@@ -4,7 +4,7 @@
 // @author            lowestprime x Claude Opus 4.6 Max Agent
 // @namespace         https://greasyfork.org/en/users/823161-lowestprime
 // @license           MIT
-// @version           5.0.13
+// @version           5.0.14
 // @match             *://www.google.com/search*
 // @match             *://*.google.com/search*
 // @match             https://*.scf.usercontent.goog/search-sandbox/shim.html*
@@ -20,7 +20,7 @@
     // Only fixed event names, counters and booleans; no content, URLs or identifiers.
     const DEBUG = false;
     const TAG = '[GCE]';
-    const VERSION = '5.0.13';
+    const VERSION = '5.0.14';
     const INLINE_MESSAGE = 'gce-inline-canvas-v1';
     const MAX_INLINE_HTML = 5_000_000;
     const DEBUG_EVENTS = new Set([
@@ -29,7 +29,12 @@
         'bridge.rejected', 'bridge.shim', 'bridge.blob', 'bridge.preload', 'export.html',
         'prompt.heading', 'prompt.mixed', 'prompt.container', 'prompt.copy-label', 'prompt.legacy', 'prompt.empty',
         'date.datetime', 'date.label', 'date.missing', 'route.reset', 'discovery.run',
-        'observer.bind', 'ui.created', 'ui.restored', 'ui.ready', 'ui.waiting', 'ui.off-target'
+        'observer.bind', 'ui.created', 'ui.restored', 'ui.ready', 'ui.waiting', 'ui.off-target',
+        'history.unavailable', 'route.observe.push', 'route.observe.replace', 'route.observe.poll', 'route.observe.history',
+        'route.continue.stable', 'route.continue.metadata', 'route.continue.append', 'route.continue.navigation',
+        'route.boundary.intent', 'route.boundary.history', 'route.boundary.identity', 'route.boundary.unproven',
+        'route.boundary.off-target', 'route.pending', 'route.restore', 'cache.recycled', 'cache.collision',
+        'canvas.navigation-blocked'
     ]);
     const diagnosticCounts = Object.create(null);
     function debugEvent(event) {
@@ -235,6 +240,7 @@
         turnCaptures: 0,
         markdownConversions: 0
     };
+    const debugObservation = { mounted: 0, quarantined: 0, rejected: 0 };
     let fabEl = null;
     let recoveryEl = null;
     let lastBadgeCanvas = -1;
@@ -244,6 +250,11 @@
     let routeIdentity = null;
     let pendingContinuity = null;
     let pendingContinuityTimer = null;
+    let navigationBoundary = null;
+    const navigationBlocks = new WeakMap();
+    const navigationCanvasBlocks = new WeakMap();
+    let topPageReady = false;
+    let routeListenersInstalled = false;
     let nextTurnOrder = 0;
     let workTimer = null;
     let discoveryGeneration = 0;
@@ -275,6 +286,7 @@
     }
 
     function getDebugReport() {
+        const strongIdentity = !!(routeIdentity?.mtid || routeIdentity?.thread || routeIdentity?.session);
         return {
             version: VERSION,
             enabled: DEBUG,
@@ -289,7 +301,14 @@
                 datedTurns: [...turnCache.values()].filter(turn => !!turn.timestamp).length,
                 canvases: registry.length,
                 pendingRoots: pendingProbeRoots.size,
-                hydrating: !!hydrationPromise
+                hydrating: !!hydrationPromise,
+                strongIdentity,
+                weakIdentity: isConversationRouteCandidate() && !strongIdentity,
+                pendingContinuity: !!pendingContinuity,
+                navigationPending: !!navigationBoundary,
+                lastMountedSegments: debugObservation.mounted,
+                lastQuarantinedSegments: debugObservation.quarantined,
+                lastRejectedSegments: debugObservation.rejected
             }
         };
     }
@@ -519,29 +538,51 @@
     function conflictsStableIdentity(next) {
         if (!routeIdentity) return false;
         const previousThread = routeIdentity.mtid || routeIdentity.session;
-        if (next.mtid && previousThread) return next.mtid !== previousThread;
+        if (next.mtid && previousThread && next.mtid !== previousThread) return true;
+        if (next.session && routeIdentity.session && next.session !== routeIdentity.session &&
+            (!next.mtid || next.session === next.mtid)) return true;
         return !next.mtid && !!next.thread && !!routeIdentity.thread && next.thread !== routeIdentity.thread;
     }
 
     function acceptRouteIdentity(next) {
         const previous = routeIdentity;
-        routeIdentity = { observed: next, mtid: next.mtid || routeIdentity?.mtid || '',
-            session: next.session || routeIdentity?.session || '',
-            thread: next.mtid ? routeIdentity?.thread || '' : next.thread || routeIdentity?.thread || '' };
-        // Persist selections under the verified thread before a reload, even
-        // when the open panel retains its original logical ownership key.
+        routeIdentity = { observed: next, mtid: next.mtid || previous?.mtid || '',
+            session: next.session && (!next.mtid || next.session === next.mtid)
+                ? next.session : previous?.session || '',
+            thread: next.mtid ? previous?.thread || '' : next.thread || previous?.thread || '',
+            // A turn token may arrive before its query; do not consume append
+            // evidence until the query advances or a new conversation begins.
+            frontier: previous && next.query === previous.observed.query ? previous.frontier : null };
         if (previous && next.mtid && next.mtid !== previous.mtid) canvasRoutePreferences();
     }
 
     function deriveRouteKey(href = location.href) {
         const next = readRouteIdentity(href);
-        if (next.candidate && currentRouteKey && (sameObservedIdentity(next, routeIdentity?.observed) ||
-            matchesStableIdentity(next))) return currentRouteKey;
-        return rawRouteKey(next);
+        const conflict = conflictsStableIdentity(next);
+        if (next.candidate && currentRouteKey && !conflict &&
+            (sameObservedIdentity(next, routeIdentity?.observed) || matchesStableIdentity(next))) return currentRouteKey;
+        const raw = rawRouteKey(next);
+        return conflict && raw === currentRouteKey ? `${raw}|visit:${conversationEpoch + 1}` : raw;
     }
 
-    function ownedContinuation(host, route = currentRouteKey, requireTrailing = false) {
-        if (!host?.isConnected) return false;
+    function seedRouteFrontier(mounted = getConversationSegments()) {
+        if (!routeIdentity || routeIdentity.frontier?.length || !turnCache.size) return;
+        const frontier = [];
+        for (const segment of mounted) {
+            const owner = routeEvidenceOwners.get(segment.root)?.turn;
+            const prompt = extractUserText(segment.promptElement || segment.root);
+            if (owner?.route !== currentRouteKey || !segment.responseBlocks.length || !prompt) continue;
+            frontier.push({ root: new WeakRef(segment.root), prompt: stringHash(prompt),
+                id: anonymousTurnIds.get(segment.root)?.id });
+        }
+        if (frontier.length) routeIdentity.frontier = frontier;
+    }
+
+    function ownedContinuation(host, route = currentRouteKey, requireTrailing = false,
+        frontier = routeIdentity?.frontier) {
+        if (!host?.isConnected || !frontier?.length) return false;
+        const baseline = new Map(frontier.map(item => [item.root.deref(), item]));
+        const firstOrder = Math.min(...frontier.map(item => turnCache.get(item.id)?.order ?? Infinity));
         let owned = false;
         let trailing = false;
         for (const segment of getConversationSegments(host)) {
@@ -549,14 +590,21 @@
             const prompt = extractUserText(segment.promptElement || segment.root);
             if (!prompt) continue;
             const owner = routeEvidenceOwners.get(segment.root)?.turn;
-            if (owner?.route === route) {
-                const response = segment.responseBlocks.map(getResponseFingerprintText).join('\u241f');
-                if (trailing || owner.fingerprint !== stringHash(`${prompt}\u241f${response}`)) return false;
-                owned = true;
-            } else if (owned) {
-                if (owner && owner.route !== currentRouteKey) return false;
-                trailing = true;
-            } else return false;
+            if (baseline.has(segment.root)) {
+                if (baseline.get(segment.root).prompt !== stringHash(prompt)) return false;
+                if (owner?.route === route && segment.responseBlocks.length) {
+                    if (trailing) return false;
+                    owned = true;
+                }
+                continue;
+            }
+            if (!owned) {
+                const earlier = turnCache.get(anonymousTurnIds.get(segment.root)?.id);
+                if (owner?.route === route && earlier && earlier.order < firstOrder) continue;
+                return false;
+            }
+            if (owner && owner.route !== route && owner.route !== currentRouteKey) return false;
+            trailing = true;
         }
         return owned && (!requireTrailing || trailing);
     }
@@ -568,21 +616,21 @@
     }
 
     function preservePendingContinuity(next) {
-        const host = getConversationHost();
-        if (!host || !ownedContinuation(host) || (!turnCache.size && !registry.length)) return;
-        clearPendingContinuity();
-        pendingContinuity = { route: currentRouteKey, identity: routeIdentity, host: new WeakRef(host),
+        if (pendingContinuity) { pendingContinuity.target = next; return; }
+        if (!routeIdentity?.frontier?.length || (!turnCache.size && !registry.length)) return;
+        debugEvent('route.pending');
+        pendingContinuity = { route: currentRouteKey, identity: routeIdentity,
             target: next, turns: new Map(turnCache), fingerprints: new Map(snapshotFingerprints),
             anonymousIds: anonymousTurnIds, aliases: new Map(anonymousTurnAliases), nextOrder: nextTurnOrder,
             canvases: [...registry], tagged: taggedIframes, byIframe: canvasByIframe, bySource: canvasBySource };
-        // Expiration discards provisional history; it never authorizes a transfer.
         pendingContinuityTimer = setTimeout(clearPendingContinuity, 30_000);
     }
 
     function restorePendingContinuity(next = readRouteIdentity()) {
         const prior = pendingContinuity;
         if (!prior || !sameObservedIdentity(next, prior.target) ||
-            getConversationHost() !== prior.host.deref() || !ownedContinuation(prior.host.deref(), prior.route, true)) return false;
+            !ownedContinuation(getConversationHost(), prior.route, true, prior.identity.frontier)) return false;
+        debugEvent('route.restore');
         const mounted = getConversationSegments();
         const provisionalRoute = currentRouteKey;
         const newCanvases = [...registry];
@@ -1275,7 +1323,7 @@
         const parts = [...block.querySelectorAll(
             '.n6owBd, .AdPoic, .ncoeY, .xM049c.BAlmad, p, li, pre, blockquote, th, td'
         )].map(el => textCompact(el.textContent)).filter(Boolean);
-        return (parts.length ? parts.join('\u241e') : textCompact(block.textContent)).slice(0, 20000);
+        return parts.length ? parts.join('\u241e') : textCompact(block.textContent);
     }
 
     function stringHash(value) {
@@ -1385,6 +1433,10 @@
     function claimRouteEvidence(node, kind, fingerprint) {
         if (!node) return false;
         const route = currentRouteKey || deriveRouteKey();
+        if (kind === 'canvas' && navigationCanvasBlocks.get(node) === route) {
+            debugEvent('canvas.navigation-blocked');
+            return false;
+        }
         const owned = routeEvidenceOwners.get(node) || {};
         const previous = owned[kind];
         // Navigation can update the URL before Google replaces the old host.
@@ -1409,41 +1461,74 @@
         if (!prompt && !responseText && !canvasRecords.length) return null;
         // Timestamp-only refreshes do not prove that a different thread loaded.
         const routeFingerprint = stringHash(`${prompt}\u241f${responseText}`);
+        const blocked = navigationBlocks.get(segmentRoot);
+        if (blocked?.route === currentRouteKey && blocked.prompt === stringHash(prompt) &&
+            routeEvidenceOwners.get(segmentRoot)?.turn?.route !== currentRouteKey) {
+            const owner = routeEvidenceOwners.get(segmentRoot)?.turn;
+            if (owner) owner.fingerprint = routeFingerprint;
+            return null;
+        }
         if (!claimRouteEvidence(segmentRoot, 'turn', routeFingerprint)) return null;
+        routeEvidenceOwners.get(segmentRoot).turn.prompt = stringHash(prompt);
         const stable = segmentRoot?.id || segmentRoot?.getAttribute?.('data-ved')
             || segmentRoot?.querySelector?.('[data-ved]')?.getAttribute('data-ved');
-        // Discovery of a previously unknown inline canvas must update, not
-        // duplicate, the already-cached text segment.
-        const anonymous = anonymousTurnIds.get(segmentRoot);
+        // DOM/data-ved values can identify recycled rendering slots. Reserve
+        // each mounted node independently while reusing matching virtualized turns.
+        const known = anonymousTurnIds.get(segmentRoot);
+        const responseFingerprint = stringHash(responseText);
+        // A corrected prompt on the same stable node with its existing answer
+        // refreshes that turn. A new prompt and answer still form a new turn.
+        const promptCorrection = !!stable && known?.stable === stable && !!responseText &&
+            known.responseFingerprint === responseFingerprint;
+        const sameNodeTurn = known && (known.prompt === prompt || promptCorrection);
+        if (known && !sameNodeTurn) debugEvent('cache.recycled');
         const contentId = `content:${stringHash(`${prompt}\u241f${timestamp}\u241f${responseText}`)}`;
-        let id = stable ? `dom:${stable}` : anonymous?.prompt === prompt ? anonymous.id : '';
-        if (!stable) {
+        const baseId = stable ? `dom:${stable}` : contentId;
+        const aliasKey = stable ? `${baseId}|${contentId}` : contentId;
+        const textAliasKey = stable ? `${baseId}|text:${routeFingerprint}` : '';
+        const sameContent = new Set(textAliasKey ? anonymousTurnAliases.get(textAliasKey) || [] : []);
+        let id = sameNodeTurn ? known.id : '';
+        if (!id) {
+            const candidates = new Set([...(anonymousTurnAliases.get(aliasKey) || []), ...sameContent,
+                ...(stable ? anonymousTurnAliases.get(baseId) || [] : [])]);
+            id = [...candidates].find(candidate => {
+                if (identities?.claimed.has(candidate) || (identities?.reserved.has(candidate) &&
+                    identities.reserved.get(candidate) !== segmentRoot)) return false;
+                const prior = turnCache.get(candidate);
+                return !prior || (prior.prompt === prompt &&
+                    (sameContent.has(candidate) || !timestamp || !prior.timestamp || timestamp === prior.timestamp));
+            });
             if (!id) {
-                // Equal text does not collapse distinct simultaneously mounted
-                // turns. Existing nodes reserve their IDs before new nodes claim aliases.
-                id = [...anonymousTurnAliases.get(contentId) || []].find(candidate =>
-                    !identities?.claimed.has(candidate) &&
-                    (!identities?.reserved.has(candidate) || identities.reserved.get(candidate) === segmentRoot));
-                if (!id) {
-                    id = contentId;
-                    let suffix = 0;
-                    while (turnCache.has(id) || identities?.claimed.has(id) || identities?.reserved.has(id))
-                        id = `${contentId}:${++suffix}`;
-                }
+                id = baseId;
+                let suffix = 0;
+                while (turnCache.has(id) || identities?.claimed.has(id) || identities?.reserved.has(id))
+                    id = `${baseId}:${++suffix}`;
+                if (suffix) debugEvent('cache.collision');
             }
-            // Keep only the current alias for an updated turn; a recycled node
-            // with a different prompt leaves the earlier genuine turn discoverable.
-            if (anonymous?.id === id && anonymous.contentId !== contentId) {
-                const previous = anonymousTurnAliases.get(anonymous.contentId);
-                previous?.delete(id);
-                if (previous?.size === 0) anonymousTurnAliases.delete(anonymous.contentId);
-            }
-            if (!anonymousTurnAliases.has(contentId)) anonymousTurnAliases.set(contentId, new Set());
-            anonymousTurnAliases.get(contentId).add(id);
-            identities?.claimed.add(id);
-            anonymousTurnIds.set(segmentRoot, { id, prompt, contentId });
         }
-        const fingerprint = stringHash(`${prompt}\u241f${timestamp}\u241f${responseText}\u241f${segmentRoot?.querySelectorAll?.('[data-icl-uuid]').length || 0}\u241f${canvasRecords.map(c => c.title).join('|')}`);
+        if (known?.id === id && known.contentId !== aliasKey) {
+            const previous = anonymousTurnAliases.get(known.contentId);
+            previous?.delete(id);
+            if (previous?.size === 0) anonymousTurnAliases.delete(known.contentId);
+        }
+        if (known?.id === id && known.textAliasKey && known.textAliasKey !== textAliasKey) {
+            const previous = anonymousTurnAliases.get(known.textAliasKey);
+            previous?.delete(id);
+            if (previous?.size === 0) anonymousTurnAliases.delete(known.textAliasKey);
+        }
+        // A same-content remount can correct its date without becoming a new
+        // turn; simultaneously mounted equal-ID siblings still reserve IDs.
+        for (const key of stable ? [baseId, aliasKey, textAliasKey] : [aliasKey]) {
+            if (!anonymousTurnAliases.has(key)) anonymousTurnAliases.set(key, new Set());
+            anonymousTurnAliases.get(key).add(id);
+        }
+        identities?.claimed.add(id);
+        anonymousTurnIds.set(segmentRoot, { id, prompt, contentId: aliasKey, textAliasKey,
+            stable, responseFingerprint });
+        // Export markup can change without changing prose (links, code language,
+        // headings). Keep this render signature separate from route ownership.
+        const responseMarkup = segment.responseBlocks.map(block => block.outerHTML).join('\u241f');
+        const fingerprint = stringHash(`${prompt}\u241f${timestamp}\u241f${responseMarkup}\u241f${segmentRoot?.querySelectorAll?.('[data-icl-uuid]').length || 0}\u241f${canvasRecords.map(c => c.title).join('|')}`);
         const prior = turnCache.get(id);
         if (prior && snapshotFingerprints.get(id) === fingerprint) return { ...prior, order };
         const citationMap = extractCitationMap(segmentRoot);
@@ -1511,7 +1596,12 @@
             if (!known) continue;
             const prompt = extractUserText(segment.promptElement || segment.root);
             identities.prompts.set(segment.root, prompt);
-            if (known.prompt === prompt) identities.reserved.set(known.id, segment.root);
+            const stable = segment.root.id || segment.root.getAttribute('data-ved') ||
+                segment.root.querySelector('[data-ved]')?.getAttribute('data-ved');
+            const response = known.prompt !== prompt && stable && stable === known.stable
+                ? segment.responseBlocks.map(getResponseFingerprintText).join('\u241f') : '';
+            if (known.prompt === prompt || (response && known.responseFingerprint === stringHash(response)))
+                identities.reserved.set(known.id, segment.root);
         }
         return identities;
     }
@@ -1527,9 +1617,10 @@
         const identities = buildTurnIdentities(mounted);
         let order = reindex ? orderStart : nextTurnOrder;
         let added = 0;
+        let rejected = 0;
         for (const segment of mounted) {
             const snapshot = snapshotConversationSegment(segment, order, identities);
-            if (!snapshot) continue;
+            if (!snapshot) { rejected++; continue; }
             const prior = turnCache.get(snapshot.id);
             if (prior) {
                 snapshot.order = reindex ? order : prior.order;
@@ -1542,6 +1633,13 @@
         }
         if (reindex) nextTurnOrder = Math.max(nextTurnOrder, order);
         else nextTurnOrder = order;
+        seedRouteFrontier(mounted);
+        debugObservation.mounted = mounted.length;
+        debugObservation.rejected = rejected;
+        debugObservation.quarantined = mounted.filter(segment => {
+            const owner = routeEvidenceOwners.get(segment.root)?.turn;
+            return owner && owner.route !== currentRouteKey;
+        }).length;
         debugStats.turnCaptures += mounted.length;
         return { added, nextOrder: order };
     }
@@ -2212,8 +2310,10 @@
     function resetRouteState(routeKey = deriveRouteKey(), { keepPending = false } = {}) {
         if (!keepPending) clearPendingContinuity();
         conversationEpoch++;
+        navigationBoundary = null;
         routeIdentity = null;
         debugEvent('route.reset');
+        debugObservation.mounted = debugObservation.quarantined = debugObservation.rejected = 0;
         abortHydration();
         stopObserver();
         stopCanvasObserver();
@@ -2264,6 +2364,7 @@
     function reconcileTargetState() {
         if (!isConversationRouteCandidate()) {
             debugEvent('ui.off-target');
+            debugObservation.mounted = debugObservation.quarantined = debugObservation.rejected = 0;
             clearPendingContinuity();
             abortHydration();
             stopObserver();
@@ -2441,8 +2542,10 @@
                         continue;
                     }
                     const metadata = `${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}, ${SELECTORS.turnDate}`;
+                    const responseMetadata = ['href', 'role', 'aria-level', 'class', 'data-xid', 'data-icl-uuid']
+                        .includes(mutation.attributeName) && targetElement.closest(`${SELECTORS.response}, .Eltaeb`);
                     if (enclosingTurn && (targetElement.matches(metadata) ||
-                        targetElement.closest(`${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}`))) {
+                        targetElement.closest(`${SELECTORS.prompt}, ${SELECTORS.legacyPrompt}`) || responseMetadata)) {
                         pendingProbeRoots.add(enclosingTurn);
                         relevant = true;
                     }
@@ -2477,7 +2580,8 @@
             subtree: true,
             characterData: root !== document.documentElement,
             attributes: true,
-            attributeFilter: ['datetime', 'role', 'class', 'data-xid', 'hidden', 'style', 'aria-hidden']
+            attributeFilter: ['datetime', 'role', 'class', 'data-xid', 'hidden', 'style', 'aria-hidden',
+                'href', 'aria-level', 'data-icl-uuid']
         });
     }
 
@@ -2492,33 +2596,83 @@
         scrollListening = true;
     }
 
+    function mountedNavigationBlocks() {
+        return getConversationSegments().flatMap(segment => {
+            const owner = routeEvidenceOwners.get(segment.root)?.turn;
+            return owner ? [{ root: segment.root, prompt: owner.prompt ||
+                stringHash(anonymousTurnIds.get(segment.root)?.prompt || extractUserText(segment.promptElement || segment.root)) }] : [];
+        });
+    }
+
+    function applyNavigationBlocks(blocks) {
+        for (const block of blocks) navigationBlocks.set(block.root, { route: currentRouteKey, prompt: block.prompt });
+    }
+
+    function blockMountedNavigationCanvases() {
+        for (const node of document.querySelectorAll(`${SELECTORS.canvasIframe}, ${SELECTORS.modernCanvasSource}`))
+            navigationCanvasBlocks.set(node, currentRouteKey);
+    }
+
+    function beginNavigationBoundary() {
+        if (!isConversationRouteCandidate()) return;
+        debugEvent('route.boundary.intent');
+        const next = readRouteIdentity();
+        const blocks = mountedNavigationBlocks();
+        resetRouteState(`${rawRouteKey(next)}|visit:${conversationEpoch + 1}`);
+        applyNavigationBlocks(blocks);
+        blockMountedNavigationCanvases();
+        acceptRouteIdentity(next);
+        navigationBoundary = { epoch: conversationEpoch, from: next, deadline: Date.now() + 30_000 };
+        startObserver(document.documentElement);
+        startCanvasObserver();
+        scheduleDiscovery(document.documentElement);
+    }
+
     function reconcileRoute(navigationKind = 'poll') {
+        debugEvent(navigationKind === 'pushState' ? 'route.observe.push' : navigationKind === 'replaceState'
+            ? 'route.observe.replace' : navigationKind === 'popstate' ? 'route.observe.history' : 'route.observe.poll');
         const next = readRouteIdentity();
         const hrefChanged = lastLocationHref !== location.href;
+        const forced = navigationKind === 'popstate';
+        const boundary = !forced && navigationBoundary?.epoch === conversationEpoch &&
+            Date.now() < navigationBoundary.deadline && next.candidate;
+        if (boundary && (!sameObservedIdentity(next, navigationBoundary.from) ||
+            (next.session && next.session !== navigationBoundary.from.session))) {
+            // Explicit navigation already discarded old cache and blocked its
+            // roots. A delayed URL may now label only the new session's evidence.
+            routeIdentity = null;
+            navigationBoundary = null;
+        } else if (!boundary) navigationBoundary = null;
         if (!routeIdentity && currentRouteKey === rawRouteKey(next)) acceptRouteIdentity(next);
         const unchanged = sameObservedIdentity(next, routeIdentity?.observed);
         const stable = matchesStableIdentity(next);
+        const conflict = conflictsStableIdentity(next);
         const host = next.candidate ? getConversationHost() : null;
-        const metadata = navigationKind === 'replaceState';
-        const needsProof = metadata && !unchanged && !stable;
-        const upgrade = needsProof && (next.query === routeIdentity?.observed?.query ||
-            (next.mtid && next.mtid === routeIdentity?.session)) && ownedContinuation(host);
-        const weakContinuation = needsProof && !next.mtid && !next.thread && ownedContinuation(host, currentRouteKey, true);
-        const continuation = next.candidate && !conflictsStableIdentity(next) &&
-            (unchanged || stable || upgrade || weakContinuation);
+        const metadata = navigationKind === 'replaceState' || navigationKind === 'poll';
+        const needsProof = !forced && !unchanged && !stable && !conflict;
+        const weak = !next.mtid && !next.thread;
+        const upgrade = needsProof && metadata &&
+            (weak || navigationKind === 'replaceState' || next.mtid === routeIdentity?.session) &&
+            (next.query === routeIdentity?.observed?.query || (next.mtid && next.mtid === routeIdentity?.session)) &&
+            ownedContinuation(host);
+        const weakContinuation = needsProof && weak && ownedContinuation(host, currentRouteKey, true);
+        const continuation = next.candidate && !forced &&
+            (boundary || (!conflict && (unchanged || stable || upgrade || weakContinuation)));
 
         if (!continuation) {
-            const weakPending = metadata && next.candidate && routeIdentity?.observed?.candidate &&
-                !next.mtid && !next.thread && !routeIdentity.mtid && !routeIdentity.thread &&
-                next.query !== routeIdentity.observed.query;
+            debugEvent(!next.candidate ? 'route.boundary.off-target' : forced ? 'route.boundary.history' :
+                conflict ? 'route.boundary.identity' : 'route.boundary.unproven');
+            const blocks = mountedNavigationBlocks();
+            const weakPending = !forced && !conflict && next.candidate && weak &&
+                ((routeIdentity?.observed?.candidate && !routeIdentity.mtid && !routeIdentity.thread) || pendingContinuity);
             if (weakPending) preservePendingContinuity(next);
             else clearPendingContinuity();
             const rawKey = rawRouteKey(next);
-            // A weak metadata alias can return to the original URL through an
-            // explicit navigation. Give that boundary a fresh ownership key.
             const routeKey = next.candidate && rawKey === currentRouteKey
                 ? `${rawKey}|visit:${conversationEpoch + 1}` : rawKey;
             resetRouteState(routeKey, { keepPending: weakPending });
+            applyNavigationBlocks(blocks);
+            if (forced || conflict) blockMountedNavigationCanvases();
             acceptRouteIdentity(next);
             lastLocationHref = location.href;
             discoveryDeadline = next.candidate ? Number.POSITIVE_INFINITY : 0;
@@ -2529,6 +2683,8 @@
             }
             return;
         }
+        if (!unchanged || hrefChanged) debugEvent(boundary ? 'route.continue.navigation' : stable
+            ? 'route.continue.stable' : weakContinuation ? 'route.continue.append' : 'route.continue.metadata');
         acceptRouteIdentity(next);
         lastLocationHref = location.href;
         restorePendingContinuity(next);
@@ -3853,22 +4009,48 @@
     }
 
     function scheduleRouteReconcile(kind = 'poll') {
-        setTimeout(() => reconcileRoute(kind), 0);
+        if (topPageReady) setTimeout(() => reconcileRoute(kind), 0);
     }
 
-    function initializeTopPage() {
+    function installRouteListeners() {
+        if (routeListenersInstalled) return;
+        routeListenersInstalled = true;
         for (const method of ['pushState', 'replaceState']) {
-            const original = history[method];
-            history[method] = function (...args) {
-                const result = original.apply(this, args);
-                scheduleRouteReconcile(method);
-                return result;
-            };
+            try {
+                const original = history[method];
+                history[method] = function (...args) {
+                    const result = original.apply(this, args);
+                    scheduleRouteReconcile(method);
+                    return result;
+                };
+            } catch (_) { debugEvent('history.unavailable'); }
         }
-        window.addEventListener('popstate', () => scheduleRouteReconcile('popstate'));
+        window.addEventListener('popstate', () => { if (topPageReady) reconcileRoute('popstate'); });
         window.addEventListener('pageshow', event => {
             if (event.persisted) scheduleRouteReconcile();
         });
+        document.addEventListener('click', event => {
+            if (!topPageReady || event.button > 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+                !isConversationRouteCandidate()) return;
+            const action = event.target?.closest?.('button, [role="button"], a[href]');
+            if (!action || action.closest('.gce-ov, .gce-fab, #gce-recovery') ||
+                action.getAttribute('target') === '_blank' || action.hasAttribute('download')) return;
+            const label = textCompact(action.getAttribute('aria-label') || action.getAttribute('title') || action.textContent);
+            const newChat = !action.closest(SELECTORS.segmentRoot) &&
+                /^(?:new (?:chat|conversation|thread)|start (?:a )?new (?:chat|conversation|thread))$/i.test(label);
+            let searchLink = false;
+            if (action.matches('a[href]')) {
+                try {
+                    const target = new URL(action.href, location.href);
+                    searchLink = target.origin === location.origin && target.pathname === '/search';
+                } catch (_) { /* Ignore non-navigation URLs. */ }
+            }
+            if (newChat || action.matches('[data-thread-id]') || searchLink) beginNavigationBoundary();
+        }, true);
+    }
+
+    function initializeTopPage() {
+        topPageReady = true;
         installScrollListener();
 
         currentRouteKey = rawRouteKey(readRouteIdentity());
@@ -3892,6 +4074,7 @@
             }
         }, 500);
     }
+    installRouteListeners();
     if (document.readyState === 'loading')
         document.addEventListener('DOMContentLoaded', initializeTopPage, { once: true });
     else initializeTopPage();

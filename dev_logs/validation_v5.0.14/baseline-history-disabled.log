@@ -1,0 +1,398 @@
+✖ history-disabled pushState preserves two turns when the new tail is not yet captured before the URL changes (205.287745ms)
+✖ history-disabled pushState preserves two turns when the new tail is already captured before the URL changes (124.422946ms)
+✔ history-disabled replaceState preserves two turns when the new tail is not yet captured before the URL changes (168.845891ms)
+✖ history-disabled replaceState preserves two turns when the new tail is already captured before the URL changes (132.428124ms)
+✖ history-disabled poll preserves two turns when the new tail is not yet captured before the URL changes (96.156872ms)
+✖ history-disabled poll preserves two turns when the new tail is already captured before the URL changes (97.464862ms)
+✖ sixteen history-disabled follow-ups preserve every ordered turn through wrapped and missed route observations (786.469457ms)
+ℹ cached turn counts after 15 follow-ups: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]
+✖ production initialization retains a URL-first history-disabled follow-up through pushState (900.554862ms)
+✖ production initialization retains a URL-first history-disabled follow-up through retained-native (1426.772504ms)
+✖ a non-writable history hook does not prevent production initialization or native-navigation discovery (2561.673523ms)
+✔ history wrappers preserve native return values and cross-origin navigation exceptions (79.842891ms)
+✖ a positive host session change isolates old unmounted turns even when the weak URL stays unchanged (1322.308048ms)
+✔ a New thread action keeps an old mounted prefix out of the new history-disabled export (1180.269903ms)
+✔ a disjoint replacement host on changed query is not proof that earlier history belongs to it (100.490706ms)
+✖ moving an unchanged owned prefix into a replacement host preserves detached history on a weak follow-up (228.286229ms)
+✔ a cloned matching prefix cannot transfer unmounted cache across ambiguous weak-route navigation (76.728991ms)
+✔ timestamp changes alone cannot authorize unrelated weak-route navigation (65.809304ms)
+✖ simultaneous equal prompts with repeated data-ved keep their separate answers (61.184988ms)
+✖ simultaneous equal prompts with repeated id keep their separate answers (61.634806ms)
+✖ a recycled root with the same data-ved retains the previous prompt snapshot and the new turn (60.041646ms)
+✖ repeated anonymous prompts survive a history-disabled follow-up and late date capture without duplicates (63.839896ms)
+✔ captured response streaming cannot invalidate the retained prompt proof for the next weak follow-up (82.186071ms)
+✔ a new leading root before the retained anchor cannot transfer unmounted old history (69.630259ms)
+✔ a changed baseline prompt before a later owned anchor cannot authorize weak continuation (68.374437ms)
+✔ a stable-ID turn remount with corrected metadata refreshes its date without duplicating the turn (63.034755ms)
+✖ New thread blocks a retained canvas even if its source streams, then accepts a genuinely new canvas node (2586.952815ms)
+✖ a proved history-disabled follow-up retains its existing canvas and conversation export (827.80494ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 10
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13896.375255
+
+✖ failing tests:
+
+test at test/history-disabled.test.mjs:63:9
+✖ history-disabled pushState preserves two turns when the new tail is not yet captured before the URL changes (205.287745ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'History-off question 1: keep 2026-12-07 at 10:00 in the text.',
+      'History-off question 2: keep 2026-12-07 at 10:00 in the text.'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:68:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    expected: [ 'History-off question 1: keep 2026-12-07 at 10:00 in the text.', 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:63:9
+✖ history-disabled pushState preserves two turns when the new tail is already captured before the URL changes (124.422946ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'History-off question 1: keep 2026-12-07 at 10:00 in the text.',
+  -   'History-off question 2: keep 2026-12-07 at 10:00 in the text.'
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:68:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'History-off question 1: keep 2026-12-07 at 10:00 in the text.', 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:63:9
+✖ history-disabled replaceState preserves two turns when the new tail is already captured before the URL changes (132.428124ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'History-off question 1: keep 2026-12-07 at 10:00 in the text.',
+  -   'History-off question 2: keep 2026-12-07 at 10:00 in the text.'
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:68:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'History-off question 1: keep 2026-12-07 at 10:00 in the text.', 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:63:9
+✖ history-disabled poll preserves two turns when the new tail is not yet captured before the URL changes (96.156872ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'History-off question 1: keep 2026-12-07 at 10:00 in the text.',
+      'History-off question 2: keep 2026-12-07 at 10:00 in the text.'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:68:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    expected: [ 'History-off question 1: keep 2026-12-07 at 10:00 in the text.', 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:63:9
+✖ history-disabled poll preserves two turns when the new tail is already captured before the URL changes (97.464862ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + []
+  - [
+  -   'History-off question 1: keep 2026-12-07 at 10:00 in the text.',
+  -   'History-off question 2: keep 2026-12-07 at 10:00 in the text.'
+  - ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:68:20)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [ 'History-off question 1: keep 2026-12-07 at 10:00 in the text.', 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:75:1
+✖ sixteen history-disabled follow-ups preserve every ordered turn through wrapped and missed route observations (786.469457ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 16
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:86:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 16,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:94:5
+✖ production initialization retains a URL-first history-disabled follow-up through pushState (900.554862ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== '2'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:102:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:94:5
+✖ production initialization retains a URL-first history-disabled follow-up through retained-native (1426.772504ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '1' !== '2'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:102:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '1',
+    expected: '2',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:110:1
+✖ a non-writable history hook does not prevent production initialization or native-navigation discovery (2561.673523ms)
+  AssertionError [ERR_ASSERTION]: initial history-disabled conversation should activate
+      at until (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:18:12)
+      at async production (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:52:5)
+      at async TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:112:17)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:137:1
+✖ a positive host session change isolates old unmounted turns even when the weak URL stays unchanged (1322.308048ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  '3' !== '1'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:144:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '3',
+    expected: '1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:172:1
+✖ moving an unchanged owned prefix into a replacement host preserves detached history on a weak follow-up (228.286229ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'History-off question 1: keep 2026-12-07 at 10:00 in the text.',
+  -   'History-off question 2: keep 2026-12-07 at 10:00 in the text.',
+      'History-off question 3: keep 2026-12-07 at 10:00 in the text.'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:183:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'History-off question 3: keep 2026-12-07 at 10:00 in the text.' ],
+    expected: [ 'History-off question 1: keep 2026-12-07 at 10:00 in the text.', 'History-off question 2: keep 2026-12-07 at 10:00 in the text.', 'History-off question 3: keep 2026-12-07 at 10:00 in the text.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:208:5
+✖ simultaneous equal prompts with repeated data-ved keep their separate answers (61.184988ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:211:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:208:5
+✖ simultaneous equal prompts with repeated id keep their separate answers (61.634806ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:211:16)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:221:1
+✖ a recycled root with the same data-ved retains the previous prompt snapshot and the new turn (60.041646ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+  -   'History-off question 1: keep 2026-12-07 at 10:00 in the text.',
+      'History-off question 2: keep 2026-12-07 at 10:00 in the text.'
+    ]
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:227:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    expected: [ 'History-off question 1: keep 2026-12-07 at 10:00 in the text.', 'History-off question 2: keep 2026-12-07 at 10:00 in the text.' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:231:1
+✖ repeated anonymous prompts survive a history-disabled follow-up and late date capture without duplicates (63.839896ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:236:12)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:291:1
+✖ New thread blocks a retained canvas even if its source streams, then accepts a genuinely new canvas node (2586.952815ms)
+  AssertionError [ERR_ASSERTION]: explicit New thread must withdraw previous conversation and canvas actions
+      at until (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:18:12)
+      at async TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:297:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/history-disabled.test.mjs:312:1
+✖ a proved history-disabled follow-up retains its existing canvas and conversation export (827.80494ms)
+  AssertionError [ERR_ASSERTION]: Values have same structure but are not reference-equal:
+  
+  HTMLButtonElement {
+    Symbol(SameObject caches): [Object: null prototype] {
+      classList: DOMTokenList {}
+    }
+  }
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/history-disabled.test.mjs:319:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: {},
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

@@ -1,0 +1,108 @@
+{
+  "verification": "controlled Chromium fixture verification",
+  "liveGoogleVerification": false,
+  "userscriptManagerVerification": false,
+  "userSessionAccessed": false,
+  "sourceVersion": "5.0.14",
+  "sourceSha256": "515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34",
+  "startedAt": "2026-12-10T21:22:44.030Z",
+  "browser": {
+    "engine": "Chromium",
+    "version": "151.0.7922.34",
+    "executable": "Playwright-managed Chromium"
+  },
+  "network": {
+    "intercepted": [
+      {
+        "url": "https://www.google.com/search?udm=50&q=first&mtid=active-thread&mstk=token-a",
+        "action": "fulfilled-local-fixture"
+      },
+      {
+        "url": "https://www.google.com/search?udm=50&q=virtualized&mtid=virtual-thread&mstk=virtual-token",
+        "action": "fulfilled-local-fixture"
+      },
+      {
+        "url": "https://www.google.com/search?udm=50&q=cancel&mtid=cancel-thread&mstk=cancel-token",
+        "action": "fulfilled-local-fixture"
+      }
+    ],
+    "webSocketsBlocked": 0,
+    "requestsContinuedToNetwork": 0
+  },
+  "assertions": [
+    {
+      "name": "the production test hooks remain absent",
+      "status": "passed"
+    },
+    {
+      "name": "a q/mstk rewrite with stable mtid preserves the open panel and FAB",
+      "status": "passed"
+    },
+    {
+      "name": "follow-ups retain all earlier prompts rather than only the final turn",
+      "status": "passed"
+    },
+    {
+      "name": "follow-up metadata refreshes without adding a duplicate turn",
+      "status": "passed"
+    },
+    {
+      "name": "repeated same-thread state rewrites produce zero FAB removals",
+      "status": "passed"
+    },
+    {
+      "name": "production download contains all three conversation turns",
+      "status": "passed"
+    },
+    {
+      "name": "host remount preserves detached earlier turns and the same FAB",
+      "status": "passed"
+    },
+    {
+      "name": "a genuinely different mtid cannot export retained previous-thread DOM",
+      "status": "passed"
+    },
+    {
+      "name": "a real navigation exports only the new thread after replacement evidence arrives",
+      "status": "passed"
+    },
+    {
+      "name": "hydration scrolls the descendant viewport and discovers every virtualized turn",
+      "status": "passed"
+    },
+    {
+      "name": "nested viewport hydration restores the original scroll position",
+      "status": "passed"
+    },
+    {
+      "name": "virtualized Markdown retains chronological turn order",
+      "status": "passed"
+    },
+    {
+      "name": "closing the panel cancels a pending download",
+      "status": "passed"
+    },
+    {
+      "name": "cancelled hydration cannot reopen the export panel",
+      "status": "passed"
+    },
+    {
+      "name": "every intercepted request stayed local or was blocked",
+      "status": "passed"
+    },
+    {
+      "name": "production fixture run has no uncaught page errors",
+      "status": "passed"
+    },
+    {
+      "name": "production fixture run has no browser console errors",
+      "status": "passed"
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "status": "passed",
+  "finishedAt": "2026-12-10T21:22:50.193Z",
+  "assertionCount": 17,
+  "passedAssertions": 17
+}

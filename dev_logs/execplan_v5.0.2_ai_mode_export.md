@@ -161,3 +161,5 @@ Manual Chrome and Firefox cases are recorded in `dev_logs/manual_validation_v5.0
 ## December 2026 continuation
 
 The December 4–5 repair and its initial local-only checkpoint are maintained in `dev_logs/execplan_v5.0.12_december_regressions.md`. The user subsequently authorized publication, and v5.0.12 was released. The December 6 follow-up for active-conversation button/cache loss and hydration is maintained in `dev_logs/execplan_v5.0.13_active_conversation_regressions.md`; the current user instruction explicitly authorizes investigation, repair, validation, GitHub/Greasy Fork publication and a discussion reply. The earlier results and authorization limits above describe their historical checkpoints, not the current task.
+
+The December 7 follow-up reports the last-turn-only problem still occurring with conversation history disabled in v5.0.13. Its investigation and repair are maintained in `dev_logs/execplan_v5.0.14_history_disabled.md`. Publication and a reply to comment `678384` are explicitly authorized by the current user request; previous validation records remain historical evidence.

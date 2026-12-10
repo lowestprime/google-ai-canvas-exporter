@@ -506,7 +506,12 @@ test('Formal Classification mixed-content fixture exports all segments, canvas, 
 
     const overlay = api.openExportPanel();
     assert.ok(overlay);
-    await new Promise(resolve => setTimeout(resolve, 900));
+    // Observe completion: parallel fixture load can delay mutation-quiet timers.
+    const hydrationDeadline = Date.now() + 5000;
+    while (/loading history/.test(document.querySelector('#gce-preview-meta')?.textContent || '') &&
+        Date.now() < hydrationDeadline) {
+        await new Promise(resolve => setTimeout(resolve, 25));
+    }
     const raw = document.querySelector('#gce-md-preview')?.value || '';
     const rendered = document.querySelector('#gce-rendered-preview');
     const previewMeta = document.querySelector('#gce-preview-meta')?.textContent || '';

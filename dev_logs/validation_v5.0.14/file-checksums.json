@@ -1,0 +1,85 @@
+{
+  "files": [
+    {
+      "file": "README.md",
+      "bytes": 2122,
+      "sha256": "ba76398ecf5063420af8713390992d41d52608c9f1b618fa4c4f56946d98745d"
+    },
+    {
+      "file": "baseline-existing-suite.log",
+      "bytes": 16551,
+      "sha256": "42cbac4a160305cf4f7aad5d94e8c5ae33ce5b207873a39bc108ad3f25ec9e39"
+    },
+    {
+      "file": "baseline-history-disabled.log",
+      "bytes": 20274,
+      "sha256": "2d320ecd92296eb254748acfefef93deaa24802b6da25f4f1fdb41709fa60710"
+    },
+    {
+      "file": "baseline-response-refresh.tap",
+      "bytes": 5554,
+      "sha256": "c4b9dc075254e0579f7f09efe1eed366f3d96e924112b4735efe9d4034160eaf"
+    },
+    {
+      "file": "boundary-audit-6167e951-checkpoint.json",
+      "bytes": 2906,
+      "sha256": "2a60644bab88a0fcef13a45cc9333f925cacd46360b41e8aee1ecb949ffe579e"
+    },
+    {
+      "file": "checkpoint-completion-timing-failure.log",
+      "bytes": 47891,
+      "sha256": "785ba7186ad91c8409992384f7e0ddce61a86e70d79fa0bc51b315e3caf11d4b"
+    },
+    {
+      "file": "checkpoint-prompt-correction-failure.log",
+      "bytes": 47939,
+      "sha256": "54ab42d6e0351d22075370e485341c9b93698836be35e66de426a4e3eeeb7c09"
+    },
+    {
+      "file": "chromium-active-followup.json",
+      "bytes": 3191,
+      "sha256": "b9b136fe4b4ff13a99f8ca9a429561065f7a8e8ba3b70740a4d9c846520e06a1"
+    },
+    {
+      "file": "chromium-december.json",
+      "bytes": 5297,
+      "sha256": "3ae4d90cda99697fffd09c212d117acf64f7409523a1ab107bd79a7b8b5a5108"
+    },
+    {
+      "file": "chromium-history-disabled.json",
+      "bytes": 6869,
+      "sha256": "2876ce90dd2989cb0078b235b85a073ee557345b51fdffff73b535ac827adf44"
+    },
+    {
+      "file": "ci-provenance.json",
+      "bytes": 1854,
+      "sha256": "7c586d57cdb2b5294bb80242105bc83831485d3374f2809f5485774f3ec9747a"
+    },
+    {
+      "file": "final-archived-fixtures.log",
+      "bytes": 665,
+      "sha256": "9112ee6c7f40695463b9bb1f046e70fd5b296e69101dc8024a188a490f3bcfb6"
+    },
+    {
+      "file": "final-local-suite.log",
+      "bytes": 20340,
+      "sha256": "56f7ec41479ace04afcba1c59f92a00ec1a49bf32a85faa991d34e199fd4abdb"
+    },
+    {
+      "file": "final-static-checks.json",
+      "bytes": 860,
+      "sha256": "a8a009256c02ba6e2b8f98494c913e4f352a91e587028c144466de765c822aeb"
+    },
+    {
+      "file": "initial-ci-job.log",
+      "bytes": 165857,
+      "sha256": "f7d0d222cbca110ed63f8ca51e1ea9fc3b1b7018f6395fb42015c473cc5784f6"
+    },
+    {
+      "file": "navigation-audit-6167e951-checkpoint.json",
+      "bytes": 2654,
+      "sha256": "f24ed274d632a687e84bf083d2c4228e21ab6580a7ea1aff797416548ca5d2b1"
+    }
+  ],
+  "note": "This manifest intentionally excludes itself."
+}

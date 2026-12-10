@@ -216,8 +216,13 @@ test('URL-first weak navigation cannot restore detached history from a replaceme
     assert.doesNotMatch(markdown, /First active prompt/);
 });
 
-test('explicit weak pushState navigation stays a boundary even with a retained prefix and new trailing turn', async t => {
+test('explicit New chat navigation stays a boundary even with a retained prefix and new trailing turn', async t => {
     const ctx = await production(t, { url: weakURL });
+    const newChat = ctx.document.createElement('button');
+    newChat.setAttribute('aria-label', 'New chat');
+    newChat.textContent = 'New chat';
+    ctx.document.body.prepend(newChat);
+    newChat.click();
     ctx.window.history.pushState({}, '', '/search?udm=50&q=second&mstk=token-b');
     await delay(80);
     ctx.document.querySelector('main').insertAdjacentHTML('beforeend', second);

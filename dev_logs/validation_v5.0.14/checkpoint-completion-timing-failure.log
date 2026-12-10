@@ -1,0 +1,1202 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test test/*.test.mjs
+
+TAP version 13
+# Subtest: stable mtid takes precedence over rotating mstk and follow-up q parameters
+ok 1 - stable mtid takes precedence over rotating mstk and follow-up q parameters
+  ---
+  duration_ms: 141.043465
+  type: 'test'
+  ...
+# Subtest: same-thread follow-up URL rewrite preserves earlier turns and the existing FAB node
+ok 2 - same-thread follow-up URL rewrite preserves earlier turns and the existing FAB node
+  ---
+  duration_ms: 939.44803
+  type: 'test'
+  ...
+# Subtest: a same-query replaceState promotion to mtid preserves connected owned evidence
+ok 3 - a same-query replaceState promotion to mtid preserves connected owned evidence
+  ---
+  duration_ms: 793.372384
+  type: 'test'
+  ...
+# Subtest: same-query mstk rotation without strong identity preserves a replaceState continuation
+ok 4 - same-query mstk rotation without strong identity preserves a replaceState continuation
+  ---
+  duration_ms: 780.803646
+  type: 'test'
+  ...
+# Subtest: weak query-changing continuation requires retained owned prefix and a new trailing turn
+ok 5 - weak query-changing continuation requires retained owned prefix and a new trailing turn
+  ---
+  duration_ms: 832.822746
+  type: 'test'
+  ...
+# Subtest: weak query change with only retained stale DOM remains a navigation boundary
+ok 6 - weak query change with only retained stale DOM remains a navigation boundary
+  ---
+  duration_ms: 779.74756
+  type: 'test'
+  ...
+# Subtest: pushState to a newly identified thread does not silently use weak-route DOM
+ok 7 - pushState to a newly identified thread does not silently use weak-route DOM
+  ---
+  duration_ms: 778.367192
+  type: 'test'
+  ...
+# Subtest: conflicting mtid change cannot be masked by the old selected history button
+ok 8 - conflicting mtid change cannot be masked by the old selected history button
+  ---
+  duration_ms: 778.795403
+  type: 'test'
+  ...
+# Subtest: same-thread complete host replacement retains detached history without a blinking FAB
+ok 9 - same-thread complete host replacement retains detached history without a blinking FAB
+  ---
+  duration_ms: 995.848673
+  type: 'test'
+  ...
+# Subtest: brief same-thread host absence does not destroy cached conversation state
+ok 10 - brief same-thread host absence does not destroy cached conversation state
+  ---
+  duration_ms: 1482.852957
+  type: 'test'
+  ...
+# Subtest: a visible same-thread replacement host wins over a retained hidden host without losing cached turns or the FAB
+ok 11 - a visible same-thread replacement host wins over a retained hidden host without losing cached turns or the FAB
+  ---
+  duration_ms: 682.835041
+  type: 'test'
+  ...
+# Subtest: a real mtid navigation with hidden retained old host exports only the new visible host
+ok 12 - a real mtid navigation with hidden retained old host exports only the new visible host
+  ---
+  duration_ms: 724.959349
+  type: 'test'
+  ...
+# Subtest: URL-first weak continuation restores history only after the same host gains a new trailing turn
+ok 13 - URL-first weak continuation restores history only after the same host gains a new trailing turn
+  ---
+  duration_ms: 671.739199
+  type: 'test'
+  ...
+# Subtest: URL-first weak navigation cannot restore detached history from a replacement host
+ok 14 - URL-first weak navigation cannot restore detached history from a replacement host
+  ---
+  duration_ms: 639.613415
+  type: 'test'
+  ...
+# Subtest: explicit New chat navigation stays a boundary even with a retained prefix and new trailing turn
+ok 15 - explicit New chat navigation stays a boundary even with a retained prefix and new trailing turn
+  ---
+  duration_ms: 767.99063
+  type: 'test'
+  ...
+# Subtest: rewriting an owned prompt and answer cannot prove continuation and carry detached prior history
+ok 16 - rewriting an owned prompt and answer cannot prove continuation and carry detached prior history
+  ---
+  duration_ms: 1426.977285
+  type: 'test'
+  ...
+# Subtest: a hidden host thread marker corroborates matching late mtid promotion after query replacement
+ok 17 - a hidden host thread marker corroborates matching late mtid promotion after query replacement
+  ---
+  duration_ms: 779.831658
+  type: 'test'
+  ...
+# Subtest: a conflicting late mtid cannot inherit a hidden host marker even with the same query
+ok 18 - a conflicting late mtid cannot inherit a hidden host marker even with the same query
+  ---
+  duration_ms: 779.523959
+  type: 'test'
+  ...
+# Subtest: a host marker alone is not authority to merge an otherwise ambiguous changed-query navigation
+ok 19 - a host marker alone is not authority to merge an otherwise ambiguous changed-query navigation
+  ---
+  duration_ms: 777.546351
+  type: 'test'
+  ...
+# Subtest: an explicit push back to a weak alias cannot re-adopt retained stale DOM through a route-key collision
+ok 20 - an explicit push back to a weak alias cannot re-adopt retained stale DOM through a route-key collision
+  ---
+  duration_ms: 859.132373
+  type: 'test'
+  ...
+# Subtest: smstk-only shared AI Mode URLs activate from real turns and preserve same-token updates
+ok 21 - smstk-only shared AI Mode URLs activate from real turns and preserve same-token updates
+  ---
+  duration_ms: 981.168305
+  type: 'test'
+  ...
+# Subtest: an smstk-only shared URL with no actual conversation stays inactive
+ok 22 - an smstk-only shared URL with no actual conversation stays inactive
+  ---
+  duration_ms: 407.243812
+  type: 'test'
+  ...
+# Subtest: initial hydration preserves distinct simultaneous identical anonymous segments
+ok 23 - initial hydration preserves distinct simultaneous identical anonymous segments
+  ---
+  duration_ms: 362.204667
+  type: 'test'
+  ...
+# Subtest: reopening hydration refreshes timestamp and body even when cached turn count is unchanged
+ok 24 - reopening hydration refreshes timestamp and body even when cached turn count is unchanged
+  ---
+  duration_ms: 595.710259
+  type: 'test'
+  ...
+# Subtest: same-count mounted replacement invalidates the hydration memo and discovers the new turn
+ok 25 - same-count mounted replacement invalidates the hydration memo and discovers the new turn
+  ---
+  duration_ms: 594.538284
+  type: 'test'
+  ...
+# Subtest: hydration discovers a descendant conversation viewport and restores its position
+ok 26 - hydration discovers a descendant conversation viewport and restores its position
+  ---
+  duration_ms: 595.647846
+  type: 'test'
+  ...
+# Subtest: same-thread URL rewrite and appended follow-up do not cancel an ongoing virtualized hydration
+ok 27 - same-thread URL rewrite and appended follow-up do not cancel an ongoing virtualized hydration
+  ---
+  duration_ms: 906.78458
+  type: 'test'
+  ...
+# Subtest: a real thread change cancels hydration and cannot approve the previous thread DOM
+ok 28 - a real thread change cancels hydration and cannot approve the previous thread DOM
+  ---
+  duration_ms: 201.98232
+  type: 'test'
+  ...
+# Subtest: characterData-only streaming is not falsely completed before the final observed content
+ok 29 - characterData-only streaming is not falsely completed before the final observed content
+  ---
+  duration_ms: 992.124594
+  type: 'test'
+  ...
+# Subtest: continuous response streaming advances discovery before the mutation stream stops
+ok 30 - continuous response streaming advances discovery before the mutation stream stops
+  ---
+  duration_ms: 1230.37775
+  type: 'test'
+  ...
+# Subtest: unchanged completed hydration reuses its result without another scroll pass or conversion
+ok 31 - unchanged completed hydration reuses its result without another scroll pass or conversion
+  ---
+  duration_ms: 597.865676
+  type: 'test'
+  ...
+# Subtest: a burst of response/metadata updates is coalesced and retains one accurate cached turn
+ok 32 - a burst of response/metadata updates is coalesced and retains one accurate cached turn
+  ---
+  duration_ms: 790.762868
+  type: 'test'
+  ...
+# Subtest: a pending export cannot download after panel-close
+ok 33 - a pending export cannot download after panel-close
+  ---
+  duration_ms: 949.662774
+  type: 'test'
+  ...
+# Subtest: a pending export cannot download after different-thread
+ok 34 - a pending export cannot download after different-thread
+  ---
+  duration_ms: 961.650148
+  type: 'test'
+  ...
+# Subtest: an ordinary open panel avoids per-turn visibility scans when no review is needed
+ok 35 - an ordinary open panel avoids per-turn visibility scans when no review is needed
+  ---
+  duration_ms: 966.319641
+  type: 'test'
+  ...
+# Subtest: diagnostics ship disabled with no production debug/test API or console output
+ok 36 - diagnostics ship disabled with no production debug/test API or console output
+  ---
+  duration_ms: 157.062782
+  type: 'test'
+  ...
+# Subtest: enabled production diagnostics expose only a source-free report and fixed banner
+ok 37 - enabled production diagnostics expose only a source-free report and fixed banner
+  ---
+  duration_ms: 52.096112
+  type: 'test'
+  ...
+# Subtest: report snapshots are defensive copies and repeated reads have no logging or IO effects
+ok 38 - report snapshots are defensive copies and repeated reads have no logging or IO effects
+  ---
+  duration_ms: 76.077791
+  type: 'test'
+  ...
+# Subtest: diagnostic event counts cover prompt/date fallbacks and route/UI changes without their content
+ok 39 - diagnostic event counts cover prompt/date fallbacks and route/UI changes without their content
+  ---
+  duration_ms: 43.62239
+  type: 'test'
+  ...
+# Subtest: HTML export diagnostics do not log or retain canvas title, source URL or HTML
+ok 40 - HTML export diagnostics do not log or retain canvas title, source URL or HTML
+  ---
+  duration_ms: 29.293269
+  type: 'test'
+  ...
+# Subtest: weak-route diagnostics explain continuity without exposing private identity or mutating reports
+ok 41 - weak-route diagnostics explain continuity without exposing private identity or mutating reports
+  ---
+  duration_ms: 112.732357
+  type: 'test'
+  ...
+# Subtest: December prompt cleaning: heading strips UI metadata and preserves authored temporal text
+ok 42 - December prompt cleaning: heading strips UI metadata and preserves authored temporal text
+  ---
+  duration_ms: 94.937646
+  type: 'test'
+  ...
+# Subtest: December prompt cleaning: headingless classic strips UI metadata and preserves authored temporal text
+ok 43 - December prompt cleaning: headingless classic strips UI metadata and preserves authored temporal text
+  ---
+  duration_ms: 38.547746
+  type: 'test'
+  ...
+# Subtest: December prompt cleaning: mixed strips UI metadata and preserves authored temporal text
+ok 44 - December prompt cleaning: mixed strips UI metadata and preserves authored temporal text
+  ---
+  duration_ms: 17.021897
+  type: 'test'
+  ...
+# Subtest: December prompt cleaning: legacy strips UI metadata and preserves authored temporal text
+ok 45 - December prompt cleaning: legacy strips UI metadata and preserves authored temporal text
+  ---
+  duration_ms: 10.162305
+  type: 'test'
+  ...
+# Subtest: headingless prompt does not need an English copy-button aria-label
+ok 46 - headingless prompt does not need an English copy-button aria-label
+  ---
+  duration_ms: 42.697957
+  type: 'test'
+  ...
+# Subtest: backward compatibility: classic copy-label fallback still extracts unavailable prompt text
+ok 47 - backward compatibility: classic copy-label fallback still extracts unavailable prompt text
+  ---
+  duration_ms: 15.673085
+  type: 'test'
+  ...
+# Subtest: blank prompt UI and response-only headings do not become user prompts
+ok 48 - blank prompt UI and response-only headings do not become user prompts
+  ---
+  duration_ms: 16.123904
+  type: 'test'
+  ...
+# Subtest: prompt metadata appears once in Markdown and disappears when Turn dates is off
+ok 49 - prompt metadata appears once in Markdown and disappears when Turn dates is off
+  ---
+  duration_ms: 64.323327
+  type: 'test'
+  ...
+# Subtest: nested machine-readable datetime wins over its enclosing display-label wrapper
+ok 50 - nested machine-readable datetime wins over its enclosing display-label wrapper
+  ---
+  duration_ms: 42.814213
+  type: 'test'
+  ...
+# Subtest: display-only metadata is retained as supplied, without inventing a date or timezone
+ok 51 - display-only metadata is retained as supplied, without inventing a date or timezone
+  ---
+  duration_ms: 15.777152
+  type: 'test'
+  ...
+# Subtest: date siblings outside an extra prompt wrapper stay associated with their own turn
+ok 52 - date siblings outside an extra prompt wrapper stay associated with their own turn
+  ---
+  duration_ms: 14.720391
+  type: 'test'
+  ...
+# Subtest: separate legacy prompt container supplies its own date to the following response segment
+ok 53 - separate legacy prompt container supplies its own date to the following response segment
+  ---
+  duration_ms: 31.112864
+  type: 'test'
+  ...
+# Subtest: a date absent from one turn is not borrowed from the next turn via their shared host
+ok 54 - a date absent from one turn is not borrowed from the next turn via their shared host
+  ---
+  duration_ms: 38.796771
+  type: 'test'
+  ...
+# Subtest: response-body time elements are content, not turn metadata
+ok 55 - response-body time elements are content, not turn metadata
+  ---
+  duration_ms: 25.982363
+  type: 'test'
+  ...
+# Subtest: stable DOM turn refreshes its timestamp without duplicating cached turns
+ok 56 - stable DOM turn refreshes its timestamp without duplicating cached turns
+  ---
+  duration_ms: 50.408334
+  type: 'test'
+  ...
+# Subtest: turn without DOM identity does not duplicate when a timestamp appears after first capture
+ok 57 - turn without DOM identity does not duplicate when a timestamp appears after first capture
+  ---
+  duration_ms: 25.645515
+  type: 'test'
+  ...
+# Subtest: stable DOM turn refreshes prompt content even while its answer is unchanged
+ok 58 - stable DOM turn refreshes prompt content even while its answer is unchanged
+  ---
+  duration_ms: 24.589485
+  type: 'test'
+  ...
+# Subtest: a hidden preferred heading falls back to the visible prompt container
+ok 59 - a hidden preferred heading falls back to the visible prompt container
+  ---
+  duration_ms: 9.863405
+  type: 'test'
+  ...
+# Subtest: a preferred mixed-text node within hidden UI does not override visible prompt text
+ok 60 - a preferred mixed-text node within hidden UI does not override visible prompt text
+  ---
+  duration_ms: 9.073256
+  type: 'test'
+  ...
+# Subtest: remounting an anonymous turn after its date arrives does not duplicate the cached snapshot
+ok 61 - remounting an anonymous turn after its date arrives does not duplicate the cached snapshot
+  ---
+  duration_ms: 36.924752
+  type: 'test'
+  ...
+# Subtest: remounting an anonymous turn after its answer streams preserves one updated snapshot
+ok 62 - remounting an anonymous turn after its answer streams preserves one updated snapshot
+  ---
+  duration_ms: 35.484603
+  type: 'test'
+  ...
+# Subtest: separate anonymous turns with equal prompt and answer but distinct dates stay separate
+ok 63 - separate anonymous turns with equal prompt and answer but distinct dates stay separate
+  ---
+  duration_ms: 39.296434
+  type: 'test'
+  ...
+# Subtest: a recycled anonymous DOM node with a different prompt keeps both genuine turns
+ok 64 - a recycled anonymous DOM node with a different prompt keeps both genuine turns
+  ---
+  duration_ms: 18.342546
+  type: 'test'
+  ...
+# Subtest: mixed-response time prose stays out of metadata without a classic response selector
+ok 65 - mixed-response time prose stays out of metadata without a classic response selector
+  ---
+  duration_ms: 20.054975
+  type: 'test'
+  ...
+# Subtest: disabling Turn dates preserves temporal content authored in the prompt and response
+ok 66 - disabling Turn dates preserves temporal content authored in the prompt and response
+  ---
+  duration_ms: 10.255115
+  type: 'test'
+  ...
+# Subtest: userscript metadata targets HTTPS shims without a broad blob regex include
+ok 67 - userscript metadata targets HTTPS shims without a broad blob regex include
+  ---
+  duration_ms: 51.772595
+  type: 'test'
+  ...
+# Subtest: runtime gate fails closed on ordinary Search and empty AI Mode home
+ok 68 - runtime gate fails closed on ordinary Search and empty AI Mode home
+  ---
+  duration_ms: 91.540173
+  type: 'test'
+  ...
+# Subtest: one wrapper containing multiple .CKgc1d nodes exports every real turn
+ok 69 - one wrapper containing multiple .CKgc1d nodes exports every real turn
+  ---
+  duration_ms: 1753.245779
+  type: 'test'
+  ...
+# Subtest: virtualized replacement accumulates detached snapshots and route reset clears them
+ok 70 - virtualized replacement accumulates detached snapshots and route reset clears them
+  ---
+  duration_ms: 63.602556
+  type: 'test'
+  ...
+# Subtest: semantic route transitions remove stale UI and scope subsequent snapshots
+ok 71 - semantic route transitions remove stale UI and scope subsequent snapshots
+  ---
+  duration_ms: 114.615443
+  type: 'test'
+  ...
+# Subtest: bounded hydration walks a virtualized scroll container and restores its position
+ok 72 - bounded hydration walks a virtualized scroll container and restores its position
+  ---
+  duration_ms: 568.222821
+  type: 'test'
+  ...
+# Subtest: Markdown conversion matches the golden structure and strips Google UI noise
+ok 73 - Markdown conversion matches the golden structure and strips Google UI noise
+  ---
+  duration_ms: 46.38156
+  type: 'test'
+  ...
+# Subtest: long first-prompt filenames stay representative and bounded without changing short titles
+ok 74 - long first-prompt filenames stay representative and bounded without changing short titles
+  ---
+  duration_ms: 13.287872
+  type: 'test'
+  ...
+# Subtest: adjacent citations, nested emphasis, and literal code fences remain valid Markdown and preview HTML
+ok 75 - adjacent citations, nested emphasis, and literal code fences remain valid Markdown and preview HTML
+  ---
+  duration_ms: 19.170833
+  type: 'test'
+  ...
+# Subtest: generic response headings and code widgets keep turn dates outside balanced list fences
+ok 76 - generic response headings and code widgets keep turn dates outside balanced list fences
+  ---
+  duration_ms: 22.511494
+  type: 'test'
+  ...
+# Subtest: FAB badge and green-dot semantics distinguish conversation and canvas state
+ok 77 - FAB badge and green-dot semantics distinguish conversation and canvas state
+  ---
+  duration_ms: 55.671747
+  type: 'test'
+  ...
+# Subtest: canvas reconstruction preserves v4 compatibility invariants
+ok 78 - canvas reconstruction preserves v4 compatibility invariants
+  ---
+  duration_ms: 7.756863
+  type: 'test'
+  ...
+# Subtest: canvas discovery retries when the TgQPHd payload arrives after the iframe
+ok 79 - canvas discovery retries when the TgQPHd payload arrives after the iframe
+  ---
+  duration_ms: 1013.565242
+  type: 'test'
+  ...
+# Subtest: observer ignores irrelevant mutations and coalesces relevant additions
+ok 80 - observer ignores irrelevant mutations and coalesces relevant additions
+  ---
+  duration_ms: 1564.903292
+  type: 'test'
+  ...
+# Subtest: Formal Classification mixed-content fixture exports all segments, canvas, references, and full preview
+not ok 81 - Formal Classification mixed-content fixture exports all segments, canvas, references, and full preview
+  ---
+  duration_ms: 4422.260071
+  type: 'test'
+  location: '/workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/exporter.test.mjs:455:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /hydration complete/. Input:
+    
+    '6,942 characters · 2 segments · 2 prompts · 2 text responses · 1 canvas · loading history'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: '6,942 characters · 2 segments · 2 prompts · 2 text responses · 1 canvas · loading history'
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///workspace/scratch/5c4219dad9af/google-ai-canvas-exporter/test/exporter.test.mjs:524:12)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: new Canvas UI exports authored HTML on a canvas-only AI Mode page
+ok 82 - new Canvas UI exports authored HTML on a canvas-only AI Mode page
+  ---
+  duration_ms: 39.754405
+  type: 'test'
+  ...
+# Subtest: export checkbox preferences survive panel reopen and a new page instance
+ok 83 - export checkbox preferences survive panel reopen and a new page instance
+  ---
+  duration_ms: 1890.025957
+  type: 'test'
+  ...
+# Subtest: another open tab reloads preferences after a storage event
+ok 84 - another open tab reloads preferences after a storage event
+  ---
+  duration_ms: 646.689935
+  type: 'test'
+  ...
+# Subtest: canvas inclusion persists for one thread without affecting another
+ok 85 - canvas inclusion persists for one thread without affecting another
+  ---
+  duration_ms: 1251.342904
+  type: 'test'
+  ...
+# Subtest: blocked storage retains current-page settings without breaking export UI
+ok 86 - blocked storage retains current-page settings without breaking export UI
+  ---
+  duration_ms: 380.390663
+  type: 'test'
+  ...
+# Subtest: malformed stored preferences cannot change defaults or break the panel
+ok 87 - malformed stored preferences cannot change defaults or break the panel
+  ---
+  duration_ms: 305.162491
+  type: 'test'
+  ...
+# Subtest: AI Mode home ignores stale modern canvas DOM without a thread route
+ok 88 - AI Mode home ignores stale modern canvas DOM without a thread route
+  ---
+  duration_ms: 9.617164
+  type: 'test'
+  ...
+# Subtest: mixed modern canvas and chat count only exportable evidence and clear on navigation
+ok 89 - mixed modern canvas and chat count only exportable evidence and clear on navigation
+  ---
+  duration_ms: 1039.510905
+  type: 'test'
+  ...
+# Subtest: unknown sandbox iframe never creates a fake canvas or placeholder
+ok 90 - unknown sandbox iframe never creates a fake canvas or placeholder
+  ---
+  duration_ms: 18.319881
+  type: 'test'
+  ...
+# Subtest: related-result citation groups use one inline marker and retain all references
+ok 91 - related-result citation groups use one inline marker and retain all references
+  ---
+  duration_ms: 9.349561
+  type: 'test'
+  ...
+# Subtest: modern canvas edits refresh the cached source and invalid revisions withdraw exportability
+ok 92 - modern canvas edits refresh the cached source and invalid revisions withdraw exportability
+  ---
+  duration_ms: 1421.282347
+  type: 'test'
+  ...
+# Subtest: inline sandbox messages register two distinct canvases and refresh a mixed export panel
+ok 93 - inline sandbox messages register two distinct canvases and refresh a mixed export panel
+  ---
+  duration_ms: 387.591809
+  type: 'test'
+  ...
+# Subtest: late inline canvases inherit a thread-specific deselect-all preference
+ok 94 - late inline canvases inherit a thread-specific deselect-all preference
+  ---
+  duration_ms: 333.914805
+  type: 'test'
+  ...
+# Subtest: Canvases Only respects persisted per-canvas checkboxes
+ok 95 - Canvases Only respects persisted per-canvas checkboxes
+  ---
+  duration_ms: 341.26805
+  type: 'test'
+  ...
+# Subtest: anonymous inline canvas names follow page order when sources arrive out of order
+ok 96 - anonymous inline canvas names follow page order when sources arrive out of order
+  ---
+  duration_ms: 24.212667
+  type: 'test'
+  ...
+# Subtest: generic inline React mounts ignore AI Mode chrome and receive unique labels and filenames
+ok 97 - generic inline React mounts ignore AI Mode chrome and receive unique labels and filenames
+  ---
+  duration_ms: 452.508506
+  type: 'test'
+  ...
+# Subtest: inline canvas-only export is fail-closed until source is verified
+ok 98 - inline canvas-only export is fail-closed until source is verified
+  ---
+  duration_ms: 25.201276
+  type: 'test'
+  ...
+# Subtest: inline source bridge rejects spoofed origin, window, route, nonce, and oversized HTML
+ok 99 - inline source bridge rejects spoofed origin, window, route, nonce, and oversized HTML
+  ---
+  duration_ms: 17.027135
+  type: 'test'
+  ...
+# Subtest: direct nested WindowProxy source path works without an outer-frame relay
+ok 100 - direct nested WindowProxy source path works without an outer-frame relay
+  ---
+  duration_ms: 20.635018
+  type: 'test'
+  ...
+# Subtest: HTTPS shim forwards original module HTML before blob navigation
+ok 101 - HTTPS shim forwards original module HTML before blob navigation
+  ---
+  duration_ms: 12.676833
+  type: 'test'
+  ...
+# Subtest: HTTPS shim binds a late source to a null-source extension-world challenge
+ok 102 - HTTPS shim binds a late source to a null-source extension-world challenge
+  ---
+  duration_ms: 11.914635
+  type: 'test'
+  ...
+# Subtest: inline preload accepts only a current nested frame and exports an empty React mount
+ok 103 - inline preload accepts only a current nested frame and exports an empty React mount
+  ---
+  duration_ms: 22.615772
+  type: 'test'
+  ...
+# Subtest: nonce-bound source accepts null MessageEvent.source but never an unknown nonce
+ok 104 - nonce-bound source accepts null MessageEvent.source but never an unknown nonce
+  ---
+  duration_ms: 14.675593
+  type: 'test'
+  ...
+# Subtest: production top receiver accepts a verified shim preload before DOMContentLoaded
+ok 105 - production top receiver accepts a verified shim preload before DOMContentLoaded
+  ---
+  duration_ms: 17.602
+  type: 'test'
+  ...
+# Subtest: Google list-card headings render as valid nested Markdown and omit AI warning
+ok 106 - Google list-card headings render as valid nested Markdown and omit AI warning
+  ---
+  duration_ms: 8.587283
+  type: 'test'
+  ...
+# Subtest: history-disabled pushState preserves two turns when the new tail is not yet captured before the URL changes
+ok 107 - history-disabled pushState preserves two turns when the new tail is not yet captured before the URL changes
+  ---
+  duration_ms: 367.521335
+  type: 'test'
+  ...
+# Subtest: history-disabled pushState preserves two turns when the new tail is already captured before the URL changes
+ok 108 - history-disabled pushState preserves two turns when the new tail is already captured before the URL changes
+  ---
+  duration_ms: 171.45926
+  type: 'test'
+  ...
+# Subtest: history-disabled replaceState preserves two turns when the new tail is not yet captured before the URL changes
+ok 109 - history-disabled replaceState preserves two turns when the new tail is not yet captured before the URL changes
+  ---
+  duration_ms: 119.950207
+  type: 'test'
+  ...
+# Subtest: history-disabled replaceState preserves two turns when the new tail is already captured before the URL changes
+ok 110 - history-disabled replaceState preserves two turns when the new tail is already captured before the URL changes
+  ---
+  duration_ms: 126.143986
+  type: 'test'
+  ...
+# Subtest: history-disabled poll preserves two turns when the new tail is not yet captured before the URL changes
+ok 111 - history-disabled poll preserves two turns when the new tail is not yet captured before the URL changes
+  ---
+  duration_ms: 157.332138
+  type: 'test'
+  ...
+# Subtest: history-disabled poll preserves two turns when the new tail is already captured before the URL changes
+ok 112 - history-disabled poll preserves two turns when the new tail is already captured before the URL changes
+  ---
+  duration_ms: 150.564726
+  type: 'test'
+  ...
+# Subtest: sixteen history-disabled follow-ups preserve every ordered turn through wrapped and missed route observations
+ok 113 - sixteen history-disabled follow-ups preserve every ordered turn through wrapped and missed route observations
+  ---
+  duration_ms: 1143.635752
+  type: 'test'
+  ...
+# cached turn counts after 15 follow-ups: [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]
+# Subtest: production initialization retains a URL-first history-disabled follow-up through pushState
+ok 114 - production initialization retains a URL-first history-disabled follow-up through pushState
+  ---
+  duration_ms: 1238.14932
+  type: 'test'
+  ...
+# Subtest: production initialization retains a URL-first history-disabled follow-up through retained-native
+ok 115 - production initialization retains a URL-first history-disabled follow-up through retained-native
+  ---
+  duration_ms: 1724.64212
+  type: 'test'
+  ...
+# Subtest: a non-writable history hook does not prevent production initialization or native-navigation discovery
+ok 116 - a non-writable history hook does not prevent production initialization or native-navigation discovery
+  ---
+  duration_ms: 1270.799551
+  type: 'test'
+  ...
+# Subtest: history wrappers preserve native return values and cross-origin navigation exceptions
+ok 117 - history wrappers preserve native return values and cross-origin navigation exceptions
+  ---
+  duration_ms: 69.32496
+  type: 'test'
+  ...
+# Subtest: a positive host session change isolates old unmounted turns even when the weak URL stays unchanged
+ok 118 - a positive host session change isolates old unmounted turns even when the weak URL stays unchanged
+  ---
+  duration_ms: 1608.236157
+  type: 'test'
+  ...
+# Subtest: a New thread action keeps an old mounted prefix out of the new history-disabled export
+ok 119 - a New thread action keeps an old mounted prefix out of the new history-disabled export
+  ---
+  duration_ms: 1143.023774
+  type: 'test'
+  ...
+# Subtest: a disjoint replacement host on changed query is not proof that earlier history belongs to it
+ok 120 - a disjoint replacement host on changed query is not proof that earlier history belongs to it
+  ---
+  duration_ms: 67.785602
+  type: 'test'
+  ...
+# Subtest: moving an unchanged owned prefix into a replacement host preserves detached history on a weak follow-up
+ok 121 - moving an unchanged owned prefix into a replacement host preserves detached history on a weak follow-up
+  ---
+  duration_ms: 84.941721
+  type: 'test'
+  ...
+# Subtest: a cloned matching prefix cannot transfer unmounted cache across ambiguous weak-route navigation
+ok 122 - a cloned matching prefix cannot transfer unmounted cache across ambiguous weak-route navigation
+  ---
+  duration_ms: 79.733908
+  type: 'test'
+  ...
+# Subtest: timestamp changes alone cannot authorize unrelated weak-route navigation
+ok 123 - timestamp changes alone cannot authorize unrelated weak-route navigation
+  ---
+  duration_ms: 71.518965
+  type: 'test'
+  ...
+# Subtest: simultaneous equal prompts with repeated data-ved keep their separate answers
+ok 124 - simultaneous equal prompts with repeated data-ved keep their separate answers
+  ---
+  duration_ms: 131.672874
+  type: 'test'
+  ...
+# Subtest: simultaneous equal prompts with repeated id keep their separate answers
+ok 125 - simultaneous equal prompts with repeated id keep their separate answers
+  ---
+  duration_ms: 64.872876
+  type: 'test'
+  ...
+# Subtest: a recycled root with the same data-ved retains the previous prompt snapshot and the new turn
+ok 126 - a recycled root with the same data-ved retains the previous prompt snapshot and the new turn
+  ---
+  duration_ms: 63.690154
+  type: 'test'
+  ...
+# Subtest: repeated anonymous prompts survive a history-disabled follow-up and late date capture without duplicates
+ok 127 - repeated anonymous prompts survive a history-disabled follow-up and late date capture without duplicates
+  ---
+  duration_ms: 80.573532
+  type: 'test'
+  ...
+# Subtest: captured response streaming cannot invalidate the retained prompt proof for the next weak follow-up
+ok 128 - captured response streaming cannot invalidate the retained prompt proof for the next weak follow-up
+  ---
+  duration_ms: 80.922808
+  type: 'test'
+  ...
+# Subtest: a new leading root before the retained anchor cannot transfer unmounted old history
+ok 129 - a new leading root before the retained anchor cannot transfer unmounted old history
+  ---
+  duration_ms: 90.791882
+  type: 'test'
+  ...
+# Subtest: a changed baseline prompt before a later owned anchor cannot authorize weak continuation
+ok 130 - a changed baseline prompt before a later owned anchor cannot authorize weak continuation
+  ---
+  duration_ms: 79.401748
+  type: 'test'
+  ...
+# Subtest: a stable-ID turn remount with corrected metadata refreshes its date without duplicating the turn
+ok 131 - a stable-ID turn remount with corrected metadata refreshes its date without duplicating the turn
+  ---
+  duration_ms: 62.972423
+  type: 'test'
+  ...
+# Subtest: New thread blocks a retained canvas even if its source streams, then accepts a genuinely new canvas node
+ok 132 - New thread blocks a retained canvas even if its source streams, then accepts a genuinely new canvas node
+  ---
+  duration_ms: 1127.255465
+  type: 'test'
+  ...
+# Subtest: a proved history-disabled follow-up retains its existing canvas and conversation export
+ok 133 - a proved history-disabled follow-up retains its existing canvas and conversation export
+  ---
+  duration_ms: 1144.808254
+  type: 'test'
+  ...
+# Subtest: a replacement host in the same viewport cannot falsely complete without its middle turn
+ok 134 - a replacement host in the same viewport cannot falsely complete without its middle turn
+  ---
+  duration_ms: 1295.475384
+  type: 'test'
+  ...
+# Subtest: a host replacement inside the final stable-bottom progress callback cannot be memoized as complete
+ok 135 - a host replacement inside the final stable-bottom progress callback cannot be memoized as complete
+  ---
+  duration_ms: 1156.150591
+  type: 'test'
+  ...
+# Subtest: a thread change during same-viewport host replacement cannot import previous cached turns
+ok 136 - a thread change during same-viewport host replacement cannot import previous cached turns
+  ---
+  duration_ms: 864.487011
+  type: 'test'
+  ...
+# Subtest: hydration rebinds a new descendant viewport after host replacement
+ok 137 - hydration rebinds a new descendant viewport after host replacement
+  ---
+  duration_ms: 1541.518089
+  type: 'test'
+  ...
+# Subtest: hydration rebinds a new descendant viewport within the same host
+ok 138 - hydration rebinds a new descendant viewport within the same host
+  ---
+  duration_ms: 1289.377244
+  type: 'test'
+  ...
+# Subtest: repeated viewport replacements terminate with partial status and restore connected positions
+ok 139 - repeated viewport replacements terminate with partial status and restore connected positions
+  ---
+  duration_ms: 768.48376
+  type: 'test'
+  ...
+# Subtest: reconcile restores a removed FAB and its style with a complete cached conversation
+ok 140 - reconcile restores a removed FAB and its style with a complete cached conversation
+  ---
+  duration_ms: 139.803599
+  type: 'test'
+  ...
+# Subtest: production watchdog preserves history and the same FAB across an already-populated same-route replacement host
+ok 141 - production watchdog preserves history and the same FAB across an already-populated same-route replacement host
+  ---
+  duration_ms: 986.983138
+  type: 'test'
+  ...
+# Subtest: a different mtid tears down prior history before a replacement conversation host activates
+ok 142 - a different mtid tears down prior history before a replacement conversation host activates
+  ---
+  duration_ms: 303.715221
+  type: 'test'
+  ...
+# Subtest: production watchdog repairs a detached FAB and removed style while the host stays mounted
+ok 143 - production watchdog repairs a detached FAB and removed style while the host stays mounted
+  ---
+  duration_ms: 548.537704
+  type: 'test'
+  ...
+# Subtest: production initializes a delayed reopened conversation without history sidebar metadata
+ok 144 - production initializes a delayed reopened conversation without history sidebar metadata
+  ---
+  duration_ms: 360.818214
+  type: 'test'
+  ...
+# Subtest: a response-root mutation is captured even without a traditional segment wrapper
+ok 145 - a response-root mutation is captured even without a traditional segment wrapper
+  ---
+  duration_ms: 279.466681
+  type: 'test'
+  ...
+# Subtest: removing a prompt label schedules a fresh snapshot instead of leaving stale content
+ok 146 - removing a prompt label schedules a fresh snapshot instead of leaving stale content
+  ---
+  duration_ms: 285.290436
+  type: 'test'
+  ...
+# Subtest: timestamp-only attribute changes schedule capture
+ok 147 - timestamp-only attribute changes schedule capture
+  ---
+  duration_ms: 279.876883
+  type: 'test'
+  ...
+# Subtest: queued idle work cannot capture turns after a route reset
+ok 148 - queued idle work cannot capture turns after a route reset
+  ---
+  duration_ms: 280.206099
+  type: 'test'
+  ...
+# Subtest: queued discovery ignores detached canvas roots
+ok 149 - queued discovery ignores detached canvas roots
+  ---
+  duration_ms: 288.184465
+  type: 'test'
+  ...
+# Subtest: production recovery stays inactive after navigating to ordinary Search or empty AI Mode
+ok 150 - production recovery stays inactive after navigating to ordinary Search or empty AI Mode
+  ---
+  duration_ms: 1351.27444
+  type: 'test'
+  ...
+# Subtest: same-route virtualized child replacement preserves detached turns across an empty mount
+ok 151 - same-route virtualized child replacement preserves detached turns across an empty mount
+  ---
+  duration_ms: 985.072052
+  type: 'test'
+  ...
+# Subtest: URL-first thread navigation does not recapture old turns before a delayed same-host replacement
+ok 152 - URL-first thread navigation does not recapture old turns before a delayed same-host replacement
+  ---
+  duration_ms: 674.524084
+  type: 'test'
+  ...
+# Subtest: route ownership releases an in-place turn rewrite but not a timestamp-only refresh
+ok 153 - route ownership releases an in-place turn rewrite but not a timestamp-only refresh
+  ---
+  duration_ms: 629.873266
+  type: 'test'
+  ...
+# Subtest: a new turn node mounted before the URL signal remains eligible despite a reused stable ID
+ok 154 - a new turn node mounted before the URL signal remains eligible despite a reused stable ID
+  ---
+  duration_ms: 276.493733
+  type: 'test'
+  ...
+# Subtest: returning to a previous route can reuse its unchanged original nodes
+ok 155 - returning to a previous route can reuse its unchanged original nodes
+  ---
+  duration_ms: 548.446273
+  type: 'test'
+  ...
+# Subtest: route ownership rejects unchanged side-canvas source and accepts its substantive edit
+ok 156 - route ownership rejects unchanged side-canvas source and accepts its substantive edit
+  ---
+  duration_ms: 632.063645
+  type: 'test'
+  ...
+# Subtest: late inline preload cannot reclaim identical source from a preceding route
+ok 157 - late inline preload cannot reclaim identical source from a preceding route
+  ---
+  duration_ms: 29.55336
+  type: 'test'
+  ...
+# Subtest: rejecting an old inline canvas cannot make its unchanged mixed text turn look newly owned
+ok 158 - rejecting an old inline canvas cannot make its unchanged mixed text turn look newly owned
+  ---
+  duration_ms: 380.808132
+  type: 'test'
+  ...
+# Subtest: DOM captured before its route signal has a visible local review and recovers without reload
+ok 159 - DOM captured before its route signal has a visible local review and recovers without reload
+  ---
+  duration_ms: 882.901204
+  type: 'test'
+  ...
+# Subtest: URL-first navigation never imports retained old DOM and automatically uses replacement content
+ok 160 - URL-first navigation never imports retained old DOM and automatically uses replacement content
+  ---
+  duration_ms: 654.21496
+  type: 'test'
+  ...
+# Subtest: review confirmation rejects changed content without authorizing an unseen export
+ok 161 - review confirmation rejects changed content without authorizing an unseen export
+  ---
+  duration_ms: 648.166514
+  type: 'test'
+  ...
+# Subtest: review confirmation rejects replacement nodes even when their displayed text is identical
+ok 162 - review confirmation rejects replacement nodes even when their displayed text is identical
+  ---
+  duration_ms: 680.962714
+  type: 'test'
+  ...
+# Subtest: review confirmation is invalid after a route change, including a detached old button
+ok 163 - review confirmation is invalid after a route change, including a detached old button
+  ---
+  duration_ms: 695.100453
+  type: 'test'
+  ...
+# Subtest: same-query replaceState thread promotion preserves verified content and the original FAB
+ok 164 - same-query replaceState thread promotion preserves verified content and the original FAB
+  ---
+  duration_ms: 1270.599085
+  type: 'test'
+  ...
+# Subtest: an explicit pushState identity promotion still quarantines retained weak-route DOM
+ok 165 - an explicit pushState identity promotion still quarantines retained weak-route DOM
+  ---
+  duration_ms: 347.9036
+  type: 'test'
+  ...
+# Subtest: Back and Forward recover their original nodes and reject the other retained conversation
+ok 166 - Back and Forward recover their original nodes and reject the other retained conversation
+  ---
+  duration_ms: 1400.164083
+  type: 'test'
+  ...
+# Subtest: recovery controls are removed from ordinary Search and empty AI Mode, and recover when removed
+ok 167 - recovery controls are removed from ordinary Search and empty AI Mode, and recover when removed
+  ---
+  duration_ms: 1270.356405
+  type: 'test'
+  ...
+# Subtest: hidden or unmounted old messages cannot produce a recovery review
+ok 168 - hidden or unmounted old messages cannot produce a recovery review
+  ---
+  duration_ms: 876.852187
+  type: 'test'
+  ...
+# Subtest: removing quarantined messages withdraws recovery without dropping valid virtualized cache
+ok 169 - removing quarantined messages withdraws recovery without dropping valid virtualized cache
+  ---
+  duration_ms: 956.242151
+  type: 'test'
+  ...
+# Subtest: review confirmation rejects a newly inserted hidden segment that was absent from its snapshot
+ok 170 - review confirmation rejects a newly inserted hidden segment that was absent from its snapshot
+  ---
+  duration_ms: 620.686449
+  type: 'test'
+  ...
+# Subtest: a hidden segment already mounted during review remains excluded after confirming visible messages
+ok 171 - a hidden segment already mounted during review remains excluded after confirming visible messages
+  ---
+  duration_ms: 1486.39425
+  type: 'test'
+  ...
+# Subtest: observer discovery cannot silently activate a hidden new turn while visible-message review is pending
+ok 172 - observer discovery cannot silently activate a hidden new turn while visible-message review is pending
+  ---
+  duration_ms: 1401.512642
+  type: 'test'
+  ...
+# Subtest: a previously omitted root becoming visible offers explicit review inside the export panel
+ok 173 - a previously omitted root becoming visible offers explicit review inside the export panel
+  ---
+  duration_ms: 837.133842
+  type: 'test'
+  ...
+# Subtest: v5.0.12 canvas deselections and global options survive the stable-thread upgrade
+ok 174 - v5.0.12 canvas deselections and global options survive the stable-thread upgrade
+  ---
+  duration_ms: 162.093569
+  type: 'test'
+  ...
+# Subtest: migrated deselections survive reload with a different turn token in the same thread
+ok 175 - migrated deselections survive reload with a different turn token in the same thread
+  ---
+  duration_ms: 70.402149
+  type: 'test'
+  ...
+# Subtest: an unrelated thread never inherits the legacy canvas selection
+ok 176 - an unrelated thread never inherits the legacy canvas selection
+  ---
+  duration_ms: 31.400662
+  type: 'test'
+  ...
+# Subtest: canvas deselection made before a verified weak-to-mtid promotion survives reload without changing ownership identity
+ok 177 - canvas deselection made before a verified weak-to-mtid promotion survives reload without changing ownership identity
+  ---
+  duration_ms: 339.367142
+  type: 'test'
+  ...
+# Subtest: canvas deselection made after a verified weak-to-mtid promotion survives reload without changing ownership identity
+ok 178 - canvas deselection made after a verified weak-to-mtid promotion survives reload without changing ownership identity
+  ---
+  duration_ms: 234.099278
+  type: 'test'
+  ...
+# Subtest: distinct simultaneous anonymous turns stay separate with missing dates
+ok 179 - distinct simultaneous anonymous turns stay separate with missing dates
+  ---
+  duration_ms: 118.148584
+  type: 'test'
+  ...
+# Subtest: distinct simultaneous anonymous turns stay separate with equal dates
+ok 180 - distinct simultaneous anonymous turns stay separate with equal dates
+  ---
+  duration_ms: 43.102777
+  type: 'test'
+  ...
+# Subtest: a new anonymous duplicate before an existing node does not take its cached identity
+ok 181 - a new anonymous duplicate before an existing node does not take its cached identity
+  ---
+  duration_ms: 26.593853
+  type: 'test'
+  ...
+# Subtest: simultaneous anonymous duplicates remain distinct through remount and individual date updates
+ok 182 - simultaneous anonymous duplicates remain distinct through remount and individual date updates
+  ---
+  duration_ms: 28.306273
+  type: 'test'
+  ...
+# Subtest: recycling an anonymous node for another prompt retains the old turn alias for remount
+ok 183 - recycling an anonymous node for another prompt retains the old turn alias for remount
+  ---
+  duration_ms: 27.665798
+  type: 'test'
+  ...
+# Subtest: generic control label "Copy prompt" is not fabricated into a prompt
+ok 184 - generic control label "Copy prompt" is not fabricated into a prompt
+  ---
+  duration_ms: 14.928514
+  type: 'test'
+  ...
+# Subtest: generic control label "Copy text" is not fabricated into a prompt
+ok 185 - generic control label "Copy text" is not fabricated into a prompt
+  ---
+  duration_ms: 12.718155
+  type: 'test'
+  ...
+# Subtest: generic control label "Copy message" is not fabricated into a prompt
+ok 186 - generic control label "Copy message" is not fabricated into a prompt
+  ---
+  duration_ms: 12.111331
+  type: 'test'
+  ...
+# Subtest: generic control label "Copy to clipboard" is not fabricated into a prompt
+ok 187 - generic control label "Copy to clipboard" is not fabricated into a prompt
+  ---
+  duration_ms: 12.479415
+  type: 'test'
+  ...
+# Subtest: generic control label "Copy link" is not fabricated into a prompt
+ok 188 - generic control label "Copy link" is not fabricated into a prompt
+  ---
+  duration_ms: 13.582437
+  type: 'test'
+  ...
+# Subtest: generic control label "Copy response" is not fabricated into a prompt
+ok 189 - generic control label "Copy response" is not fabricated into a prompt
+  ---
+  duration_ms: 12.687899
+  type: 'test'
+  ...
+# Subtest: literal prompt text and informative legacy Copy labels remain available
+ok 190 - literal prompt text and informative legacy Copy labels remain available
+  ---
+  duration_ms: 7.433575
+  type: 'test'
+  ...
+# Subtest: a streamed paragraph tail beyond 20,000 characters refreshes cached Markdown
+ok 191 - a streamed paragraph tail beyond 20,000 characters refreshes cached Markdown
+  ---
+  duration_ms: 138.381947
+  type: 'test'
+  ...
+# Subtest: a streamed code tail beyond 20,000 characters refreshes cached Markdown
+ok 192 - a streamed code tail beyond 20,000 characters refreshes cached Markdown
+  ---
+  duration_ms: 84.819396
+  type: 'test'
+  ...
+# Subtest: a delayed link destination update refreshes Markdown even when the response prose is unchanged
+ok 193 - a delayed link destination update refreshes Markdown even when the response prose is unchanged
+  ---
+  duration_ms: 28.699133
+  type: 'test'
+  ...
+# Subtest: a delayed code language update refreshes Markdown even when the response prose is unchanged
+ok 194 - a delayed code language update refreshes Markdown even when the response prose is unchanged
+  ---
+  duration_ms: 22.422712
+  type: 'test'
+  ...
+# Subtest: the normal observer refreshes a changed response link without a manual capture
+ok 195 - the normal observer refreshes a changed response link without a manual capture
+  ---
+  duration_ms: 300.556238
+  type: 'test'
+  ...
+1..195
+# tests 195
+# suites 0
+# pass 194
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28342.66776

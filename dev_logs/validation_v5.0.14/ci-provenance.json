@@ -1,0 +1,52 @@
+{
+  "version": "5.0.14",
+  "sourceSHA256": "515f4f55810941ee87d99325f1a22df6289c61a891dff286f0a0d5d1cabacf34",
+  "sourceCommit": "b704adc77ce6d452530bf56ab540624685aff9a4",
+  "workflowRun": "https://github.com/lowestprime/google-ai-canvas-exporter/actions/runs/48650191148",
+  "workflowRunId": 48650191148,
+  "workflowJobId": 149523195173,
+  "conclusion": "success",
+  "event": "push",
+  "startedAt": "2026-12-10T21:20:18Z",
+  "updatedAt": "2026-12-10T21:23:11Z",
+  "artifacts": [
+    {
+      "id": 16456897151,
+      "name": "exporter-validation-48650191148-1",
+      "size_in_bytes": 18834,
+      "url": "https://api.github.com/repos/lowestprime/google-ai-canvas-exporter/actions/artifacts/16456897151",
+      "archive_download_url": "https://api.github.com/repos/lowestprime/google-ai-canvas-exporter/actions/artifacts/16456897151/zip",
+      "expired": false,
+      "created_at": "2026-12-10T21:23:08Z",
+      "expires_at": "2026-12-24T21:23:08Z",
+      "updated_at": "2026-12-10T21:23:08Z",
+      "digest": "sha256:2cd1e2a44ab1d7b473d85732559cb8d2cb1d22e0b722f67d5073e4950b7f570b",
+      "workflow_run": {
+        "id": 48650191148,
+        "repository_id": 1286527733,
+        "head_repository_id": 1286527733,
+        "head_branch": "codex/v5.0.14-history-disabled",
+        "head_sha": "b704adc77ce6d452530bf56ab540624685aff9a4"
+      }
+    }
+  ],
+  "summary": {
+    "nodeTests": 195,
+    "nodePassed": 195,
+    "nodeFailed": 0,
+    "archivedCaptures": 3,
+    "browserAssertions": 77,
+    "browserPassed": 77,
+    "browserVersion": "151.0.7922.34",
+    "pageErrors": 0,
+    "consoleErrors": 0,
+    "requestsContinuedToNetwork": 0
+  },
+  "browserReports": [
+    "chromium-december.json",
+    "chromium-active-followup.json",
+    "chromium-history-disabled.json"
+  ],
+  "liveGoogleExporterExecution": false,
+  "userscriptManagerExecution": false
+}
